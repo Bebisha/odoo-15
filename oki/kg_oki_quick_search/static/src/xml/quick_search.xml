@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="actionSystray">
+       <div class="">
+        <a role="button" id="action_systray_search" style="cursor: pointer;" title="Search">
+            <i class="fa fa-search"/>
+        </a>
+	   </div>
+   </t>
+</templates>

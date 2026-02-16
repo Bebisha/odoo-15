@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_rebate_transaction" model="ir.ui.view">
+         <field name="name">rebate.report.details.pivot</field>
+         <field name="model">rebate.report.details</field>
+         <field name="arch" type="xml">
+             <pivot string="Rebate" sample="1">
+                 <field name="partner_id" type="row"/>
+                 <field name="name" type="row"/>
+                 <field name="quarter"  type="row"/>
+                 <field name="target"  type="measure" />
+                 <field name="sale"  type="measure" />
+                 <field name="sale_per"  string="Sales Percentage"  type="measure" />
+                 <field name="rebate_per" string="Rebate Percentage"  type="measure" />
+                 <field name="difference"  type="measure" />
+                 <field name="rebate"  type="measure"  />
+             </pivot>
+         </field>
+    </record>
+
+        <record id="view_rebate_transaction_tree" model="ir.ui.view">
+         <field name="name">rebate.report.details.pivot</field>
+         <field name="model">rebate.report.details</field>
+         <field name="arch" type="xml">
+             <tree string="Rebate" sample="1">
+                 <field name="partner_id"/>
+                 <field name="name"/>
+                 <field name="quarter" />
+                 <field name="target" />
+                 <field name="sale" />
+                 <field name="sale_per"  widget="percentage" string="Sales Percentage"/>
+                 <field name="rebate_per" string="Rebate Percentage"/>
+                 <field name="difference" />
+                 <field name="rebate" />
+             </tree>
+         </field>
+    </record>
+
+        <record id="view_rebate_transaction_tree_annual" model="ir.ui.view">
+         <field name="name">rebate.report.details.pivot</field>
+         <field name="model">rebate.report.details</field>
+         <field name="arch" type="xml">
+             <tree string="Rebate" sample="1">
+                 <field name="partner_id"/>
+                 <field name="name"/>
+                 <field name="quarter" />
+                 <field name="target" />
+                 <field name="sale" />
+                 <field name="sale_per" widget="percentage"  string="Sales Percentage"/>
+                 <field name="rebate_per" string="Rebate Percentage"/>
+                 <field name="difference" />
+                 <field name="rebate" />
+                 <field name="q1_quarter" />
+                 <field name="q1_target" />
+                 <field name="q1_sale" />
+                 <field name="q1_sale_per" widget="percentage" string="Sales Percentage"/>
+                 <field name="q1_rebate_per" string="Rebate Percentage"/>
+                 <field name="q1_difference" />
+                 <field name="q1_rebate" />
+                 <field name="q2_quarter" />
+                 <field name="q2_target" />
+                 <field name="q2_sale" />
+                 <field name="q2_sale_per"  widget="percentage" string="Sales Percentage"/>
+                 <field name="q2_rebate_per" string="Rebate Percentage"/>
+                 <field name="q2_difference" />
+                 <field name="q2_rebate" />
+                 <field name="q3_quarter" />
+                 <field name="q3_target" />
+                 <field name="q3_sale" />
+                 <field name="q3_sale_per" widget="percentage"  string="Sales Percentage"/>
+                 <field name="q3_rebate_per" string="Rebate Percentage"/>
+                 <field name="q3_difference" />
+                 <field name="q3_rebate" />
+                 <field name="q4_quarter" />
+                 <field name="q4_target" />
+                 <field name="q4_sale" />
+                 <field name="q4_sale_per" widget="percentage" string="Sales Percentage"/>
+                 <field name="q4_rebate_per" string="Rebate Percentage"/>
+                 <field name="q4_difference" />
+                 <field name="q4_rebate" />
+             </tree>
+         </field>
+    </record>
+
+         <record id="action_rebate_report" model="ir.actions.act_window">
+                <field name="name">Rebate Report</field>
+                <field name="type">ir.actions.act_window</field>
+                <field name="res_model">rebate.report.details</field>
+                <field name="view_mode">tree,pivot</field>
+                <field name="view_id" ref="view_rebate_transaction_tree"/>
+        </record>
+
+        <record id="action_rebate_report_annual" model="ir.actions.act_window">
+                <field name="name">Rebate Report</field>
+                <field name="type">ir.actions.act_window</field>
+                <field name="res_model">rebate.report.details</field>
+                <field name="view_mode">tree,pivot</field>
+                <field name="view_id" ref="view_rebate_transaction_tree_annual"/>
+        </record>
+    <!-- <record id="action_monthly_transactions_all" model="ir.actions.act_window">
+        <field name="name">Transactions</field>
+        <field name="res_model">mothly.transaction</field>
+        <field name="view_mode">pivot</field>
+        <field name="view_id"></field>
+        <field name="context"></field>
+        <field name="help">This report performs analysis on your quotations and sales orders. Analysis check your sales revenues and sort it by different group criteria (salesman, partner, product, etc.) Use this report to perform analysis on sales not having invoiced yet. If you want to analyse your turnover, you should use the Invoice Analysis report in the Accounting application.</field>
+    </record> -->
+
+<!--    <menuitem name="Month Wise Transactions" id="profitability_rpt_menu_id" action="action_profitability_report" sequence="-1"  parent="account.account_reports_management_menu" />-->
+
+
+
+</odoo>

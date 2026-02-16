@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <record id="company_inherit_view_int" model="ir.ui.view">
+            <field name="name">res.company.inherit</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+              <field name="website" position="before">
+                  <field name="fax" />
+                  <field name="lic_no" />
+                  <field  widget="many2many_binary" name="doc_attachment_id"/>
+              </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

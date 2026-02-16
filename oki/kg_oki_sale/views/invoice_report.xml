@@ -1,0 +1,23 @@
+<odoo>
+  <data>
+   
+    <record id="view_invoice_report_inherit" model="ir.ui.view">
+        <field name="name">account.invoice.report.inherit</field>
+        <field name="model">account.invoice.report</field>
+        <field name="inherit_id" ref="account.view_account_invoice_report_search"/>
+        <field name="arch" type="xml">
+            <filter name="status" position="after">
+                <filter string="Brand" name="brand_id" context="{'group_by':'brand_id'}"/>
+                <filter string="Product" name="product_id" context="{'group_by':'product_id'}"/>
+                <filter string="Country of Origin" name="country_of_origin" context="{'group_by':'country_of_origin'}"/>
+                <filter string="DG/NonDG" name="dg_non_dg" context="{'group_by':'dg_non_dg'}"/>
+                <filter string="Country" name="country_id" context="{'group_by':'country_id'}"/>
+                <filter string="State" name="state_id" context="{'group_by':'state_id'}"/>
+                <filter string="City" name="city" context="{'group_by':'city'}"/>
+            </filter>
+         </field>
+    </record> 
+
+
+  </data>
+</odoo>

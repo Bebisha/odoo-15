@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.actions.server" id="stock.action_view_quants"> <!-- Menu + python -->
+        <field name="name">Inventory</field>
+        <field name="model_id" ref="model_stock_quant"/>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="code">
+            action = model.with_context(
+            search_default_internal_loc=1,
+            only_show_name=True,
+            ).action_view_quants()
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="stock.dashboard_open_quants"> <!-- Used in dashboard -->
+        <field name="name">Update Quantity</field>
+        <field name="context">{'search_default_internal_loc': 1,'inventory_mode':True}
+        </field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_id" ref="stock.view_stock_quant_tree_editable"/>
+    </record>
+
+    <record id="kg_view_stock_quantity_history_inherit_id" model="ir.ui.view">
+        <field name="name">stock.quantity.history.form.inherit</field>
+        <field name="model">stock.quantity.history</field>
+        <field name="inherit_id" ref="stock.view_stock_quantity_history"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='inventory_datetime']" position='attributes'>
+                <attribute name="widget">date</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_view_stock_qnt_inv_form_inherit" model="ir.ui.view">
+        <field name="name">stock.quant.form.inherit</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+             <xpath expr="//field[@name='lot_id']" position='after'>
+                <field name="landed_cost" string="Cost"/>
+            </xpath>
+            <xpath expr="//field[@name='inventory_quantity']" position='after'>
+                <field name="update_cost" string="Update Cost" attrs="{'readonly': [('lot_id', '!=', False)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='lot_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_view_stock_qnt_form_inherit" model="ir.ui.view">
+        <field name="name">stock.quant.form.inherit</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position='attributes'>
+                <attribute name="create">false</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position='before'>
+                <field name="default_code" string="Part Number"/>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position='after'>
+                <field name="brand_id" optional="show"/>
+                <field name="vendor_id" optional="show"/>
+                <field name="country_of_origin" optional="show"/>
+                <field name="inventory_quantity_auto_apply" position="move"/>
+                <field name="product_uom_id" position="move"/>
+                <field name="location_id" position="move"/>
+                <field name="lot_id" position="move"/>
+                <field name="total_unit_cost" sum="Total_uc"/>
+                <field name="landed_cost" optional="show"/>
+                <field name="total_cost"  sum="Total_lc"/>
+            </xpath>
+            <field name="lot_id" position="attributes">
+                <attribute name="string">GRV</attribute>
+            </field>
+             <field name="product_uom_id" position="replace">
+                <field name="product_uom_id" optional="show" />
+            </field>
+            <field name="lot_id" position="after">
+                <field name="cost" optional="show" sum="Total_rate" string="Unit Cost"/>
+            </field>
+             <field name="value" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="inventory_quantity_auto_apply" position="replace">
+                <field name="inventory_quantity_auto_apply" string="On Hand Quantity" readonly="0" sum="Total"/>
+            </field>
+            <field name="available_quantity" position="replace">
+                <field name="available_quantity" optional="show" sum="Total"/>
+            </field>
+        </field>
+    </record>
+
+
+    <record id="kg_view_stock_qnt_search_inherit" model="ir.ui.view">
+        <field name="name">stock.quant.form.inherit</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.quant_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='before'>
+                <field name="default_code" string="Part Number"/>
+                <field name="brand_id"/>
+            </xpath>
+            <field name="lot_id" position="attributes">
+                <attribute name="string">GRV</attribute>
+            </field>
+            <filter name="Lot_Serial_number" position="attributes">
+                <attribute name="string">GRV</attribute>
+            </filter>
+            <xpath expr="//filter[@name='transit_loc']" position='after'>
+                <filter name='wh_stock' string="Location WH/OKI"
+                        domain="[('location_id.name' ,'=', 'OKI'),('location_id.usage','=', 'internal')]"/>
+                <filter name='fze_stock' string="Location WH/RHS"
+                        domain="[('location_id.name' ,'=', 'RHS'),('location_id.usage','=', 'internal')]"/>
+<!--                <filter name='tpw_stock' string="Location TPW/Stock"-->
+<!--                        domain="[('location_id.location_id.name' ,'=', 'TPW'),('location_id.usage','=', 'internal')]"/>-->
+            </xpath>
+            <xpath expr="//filter[@name='productgroup']" position='after'>
+                <filter string="Brand" name="productbrand" context="{'group_by': 'brand_id'}"/>
+                <filter string="Vendor" name="vendor" context="{'group_by': 'vendor_id'}"/>
+                <filter string="Product Category" name="product_categ" context="{'group_by': 'product_categ_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="stock_account.stock_valuation_layer_action" model="ir.actions.act_window">
+        <field name="name">Stock Valuation</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.valuation.layer</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_id" ref="stock_account.stock_valuation_layer_tree"/>
+        <field name="domain">[('product_id.type', '=', 'product')]</field>
+        <field name="context">{'search_default_group_by_product_id': 1,'only_show_name':True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face"/>
+            <p>
+                There is no valuation layers. Valuation layers are created when some product moves should impact the
+                valuation of the stock.
+            </p>
+        </field>
+    </record>
+
+    <record id="kg_view_stock_val_form_inherit" model="ir.ui.view">
+        <field name="name">stock.valuation.layer.inherit</field>
+        <field name="model">stock.valuation.layer</field>
+        <field name="inherit_id" ref="stock_account.stock_valuation_layer_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='before'>
+                <field name="default_code" string="Part Number" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='create_date']" position='attributes'>
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='uom_id']" position='attributes'>
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position='attributes'>
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_view_stock_val_search_inherit" model="ir.ui.view">
+        <field name="name">stock.valuation.layer.inherit</field>
+        <field name="model">stock.valuation.layer</field>
+        <field name="inherit_id" ref="stock_account.view_inventory_valuation_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='before'>
+                <field name="default_code" string="Part Number"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock.stock_move_line_action" model="ir.actions.act_window">
+        <field name="name">Product Moves</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">tree,kanban,pivot,form</field>
+        <field name="view_id" ref="stock.view_move_line_tree"/>
+        <field name="context">{'search_default_filter_last_12_months': 1, 'search_default_done': 1,
+            'search_default_groupby_product_id': 1, 'create': 0,'only_show_name':True}
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                There's no product move yet
+            </p>
+            <p>
+                This menu gives you the full traceability of inventory operations on a specific product.
+                You can filter on the product to see all the past movements for the product.
+            </p>
+        </field>
+    </record>
+    <record id="kg_view_tree_form_inherit" model="ir.ui.view">
+        <field name="name">stock.move.line.inherit</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='before'>
+                <field name="default_code" string="Part Number"/>
+            </xpath>
+             <field name="location_dest_id" position="after">
+                <field name="picking_partner_id" string="Customer/Vendor"/>
+            </field>
+            <field name="qty_done" position="after">
+                <field name="in_qty" sum="total" string="IN Qty"/>
+                <field name="out_qty" sum="total" string="OUT Qty"/>
+                <field name="balance_qty" sum="total" string="Balance Qty"/>
+            </field>
+        </field>
+    </record>
+    <record id="kg_view_tree_search_inherit" model="ir.ui.view">
+        <field name="name">stock.move.line.inherit</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.stock_move_line_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='before'>
+                <field name="default_code" string="Part Number"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock.stock_move_action" model="ir.actions.act_window">
+        <field name="name">Stock Moves</field>
+        <field name="res_model">stock.move</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_id" ref="stock.view_move_tree"/>
+        <field name="search_view_id" ref="stock.view_move_search"/>
+        <field name="context">{'search_default_done': 1, 'search_default_groupby_location_id':
+            1,'only_show_name':True}
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No stock move found
+            </p>
+            <p>
+                This menu gives you the full traceability of inventory
+                operations on a specific product. You can filter on the product
+                to see all the past or future movements for the product.
+            </p>
+        </field>
+    </record>
+    <record id="kg_view_stock_move_inherit" model="ir.ui.view">
+        <field name="name">stock.move.inherit</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='before'>
+                <field name="default_code" string="Part Number"/>
+            </xpath>
+             <xpath expr="//field[@name='location_id']" position='after'>
+                <field name="partner_ref" string="Customer/Vendor"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="kg_view_move_search_inherit" model="ir.ui.view">
+        <field name="name">stock.move.inherit</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='before'>
+                <field name="default_code" string="Part Number"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

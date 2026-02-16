@@ -1,0 +1,74 @@
+<odoo>
+
+    <record id="view_boe_tree" model="ir.ui.view">
+        <field name="name">boe.supplier.record.tree</field>
+        <field name="model">boe.supplier.record</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" duplicate="false">
+                <field name="boe_id" string="BOE"/>
+                <field name="shipment_id" />
+                <field name="purchase_id"/>
+                <field name="purchase_date"/>
+                <field name="route" optional="hide"/>
+                <field name="product_id" />
+                <field name="lot_name" string="BOE Reference" optional="hide"/>
+                <field name="qty_done" string="Quantity Done" optional="hide"/>
+                <field name="qty_sold" string="Sold Quantity" optional="hide"/>
+                <field name="remaining" string="Remaining" optional="hide"/>
+                <field name="expiry" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_boe_pivot" model="ir.ui.view">
+        <field name="name">boe.supplier.record.tree</field>
+        <field name="model">boe.supplier.record</field>
+        <field name="arch" type="xml">
+            <pivot>
+                 <field name="boe_id" type="row"/>
+                <field name="shipment_id" type="row"/>
+                <field name="purchase_id" type="row"/>
+                <field name="product_id" type="row"/>
+                <field name="lot_name" string="BOE Reference" type="row"/>
+                <field name="qty_done" type="measure"/>
+                <field name="qty_sold" string="Sold Quantity" type="measure"/>
+                <field name="expiry" type="row"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_boe_wise_filter" model="ir.ui.view">
+        <field name="name">boe.supplier.record.select</field>
+        <field name="model">boe.supplier.record</field>
+        <field name="arch" type="xml">
+            <search string="Search Shipment Advice">
+                <field name="product_id"/>
+                <field name="purchase_id"/>
+                <field name="shipment_id"/>
+                <field name="boe_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_boe_id" string="BoE" domain="[]" context="{'group_by': 'boe_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_boe_action" model="ir.actions.server">
+        <field name="name">BOE Wise Record</field>
+        <field name="model_id" ref="kg_oki_purchase.model_boe_supplier_record"/>
+        <field name="state">code</field>
+<!--        <field name="view_mode">tree,pivot</field>-->
+        <field name="code">
+                action = model.load_boe_wise_tree()
+        </field>
+    </record>
+
+
+
+    <menuitem id="boe_record_menu"
+              name="BOE wise Record" parent="purchase.purchase_report_main"
+              sequence="5" action="action_boe_action"/>
+
+
+</odoo>

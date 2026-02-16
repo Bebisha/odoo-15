@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_sale_acknlgment">
+        <!--        <t t-call="web.external_layout">-->
+        <style>
+            .cust_tab {
+            height: 80px;
+            }
+            .noborder
+            {
+            border:none;
+            }
+            .nobottomborder
+            {
+            border-bottom: none;
+            }
+            .td_overflow
+            {
+            max-width: 60%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            }
+            td
+            {
+            padding-left:1%;
+            }
+            p{
+            line-height:1%
+            }
+            .cell-style
+            {
+            border:1px solid #080707;width:5mm;text-align:center;padding:3px;
+            }
+            .border_style
+            {
+            border-right:1px solid #080707;text-align:left;padding:5px;font-weight:bold
+            }
+
+        </style>
+        <div class="header">
+            <div class="col-2" align="left">
+                <img t-att-src="image_data_uri(request.env.company.logo)"
+                     style="height:40px;width:150px;"
+                     alt="Company Logo"/>
+            </div>
+            <hr/>
+            <div class="col-6" align="left" style="margin-top:-20px;">
+                <t t-esc="request.env.company.name"/>
+            </div>
+            <table width="90%"
+                   style="border-collapse:collapse;margin-left:37px;margin-right:25px; margin-top:15px;font-size:14px;">
+                <tr>
+                    <td width="55%">
+                        <table width="100%">
+                            <tr>
+                                <td>
+                                    <h5>
+                                        <strong>
+                                            <p t-esc="doc.company_id.name"/>
+                                        </strong>
+                                    </h5>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-size:14px">
+                                    <span t-field="doc.company_id.street"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <t t-if="doc.company_id.zip">
+                                    <td style="font-size:14px">P.O Box
+                                        <span t-field="doc.company_id.zip"/>
+                                        <t t-if="doc.company_id.country_id">
+                                            <br/>
+                                            <span style="margin-left:1%" t-field="doc.company_id.country_id.name"/>
+                                        </t>
+                                    </td>
+                                </t>
+                            </tr>
+                        </table>
+                    </td>
+                    <td width="50%" style="padding:0px">
+                        <table width="100%">
+                            <tr>
+                                <td>
+                                    <h6>
+                                        <strong>ORDER ACKNOWLEDGMENT</strong>
+                                    </h6>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td style="font-size:14px">SALES ORDER NO:</td>
+                                <td class="text-left">
+                                    <span style="font-size:14px" t-field="doc.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-size:14px">CUSTOMER NO:</td>
+                                <td style="font-size:14px" class="text-left">
+                                    <span t-field="doc.partner_id.cust_sequence"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            <strong>
+                <p style="margin-left:37px;font-size:14px">TRN:
+                    <span t-field="doc.company_id.vat"/>
+                </p>
+            </strong>
+            <!-- <p style="margin-left:10%">TRN:</p> -->
+            <table width="100%" style="margin-left:37px;margin-right:25px;">
+                <tr>
+                    <th width="50%">
+                        <div style="background-color:black;color:white;width:25%;text-align:left;">
+                            <span style="margin-left:4%">SOLD TO</span>
+                        </div>
+                    </th>
+                    <th width="50%">
+                        <div style="background-color:black;color:white;width:25%;text-align:left">
+                            <span style="margin-left:4%">SHIP TO</span>
+                        </div>
+                    </th>
+                </tr>
+                <tr>
+                    <td width="50%" style="padding:0%">
+                        <table width="100%" style="font-size:14px">
+                            <tr>
+                                <td colspan="3" style="padding:1%">
+                                    <t t-if="doc.customer_type == 'existing'">
+                                        <strong>
+                                            <span t-field="doc.partner_invoice_id.name"/>
+                                        </strong>
+                                    </t>
+                                    <t t-if="doc.customer_type == 'new'">
+                                        <t t-if="doc.customer_name">
+                                            <strong>
+                                                <span t-field="doc.customer_name"/>
+                                            </strong>
+                                            <br/>
+                                        </t>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="10%" class="text-left">TEL</td>
+                                <td width="5%" class="text-left">:</td>
+                                <td>
+                                    <span t-field="doc.partner_invoice_id.phone"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="10%" class="text-left">TRN</td>
+                                <td width="5%" class="text-left">:</td>
+                                <td>
+                                    <span t-field="doc.partner_invoice_id.vat"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left" width="10%">FAX</td>
+                                <td class="text-left" width="5%">:</td>
+                                <td>
+                                    <span t-field="doc.partner_invoice_id.fax"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"></td>
+                                <td class="text-left">
+                                    <t t-if="doc.customer_type == 'existing'">
+                                        <t t-if="doc.partner_id.street">
+                                            <span t-field="doc.partner_id.street"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.street2">
+                                            <span t-field="doc.partner_id.street2"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.city">
+                                            <span t-field="doc.partner_id.city"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.state_id.name">
+                                            <span t-field="doc.partner_id.state_id.name"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.zip">
+                                            <span t-field="doc.partner_id.zip"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.country_id.name">
+                                            <span t-field="doc.partner_id.country_id.name"/>,
+                                        </t>
+                                    </t>
+                                    <t t-if="doc.customer_type == 'new'">
+                                        <t t-if="doc.new_street">
+                                            <span t-field="doc.new_street"/>,
+                                        </t>
+                                        <t t-if="doc.new_street2">
+                                            <span t-field="doc.new_street2"/>,
+                                        </t>
+                                        <t t-if="doc.new_city">
+                                            <span t-field="doc.new_city"/>,
+                                        </t>
+                                        <t t-if="doc.new_state_id.name">
+                                            <span t-field="doc.new_state_id.name"/>,
+                                        </t>
+                                        <t t-if="doc.new_zip">
+                                            <span t-field="doc.new_zip"/>,
+                                        </t>
+                                        <t t-if="doc.new_country_id.name">
+                                            <span t-field="doc.new_country_id.name"/>,
+                                        </t>
+                                    </t>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                    <td width="50%" style="vertical-align: top;padding:0%">
+                        <table width="100%" style="font-size:14px" border="1">
+                            <tr>
+                                <td style="padding:1%" colspan="3">
+                                    <t t-if="doc.customer_type == 'existing'">
+                                        <strong>
+                                            <span t-field="doc.partner_shipping_id.name"/>
+                                        </strong>
+                                        <!--                                                  t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>-->
+                                    </t>
+                                    <t t-if="doc.customer_type == 'new'">
+                                        <t t-if="doc.customer_name">
+                                            <span t-field="doc.customer_name"/>
+                                            <br/>
+                                        </t>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="10%" class="text-left">TEL</td>
+                                <td width="5%" class="text-left">:</td>
+                                <td>
+                                    <span t-field="doc.partner_invoice_id.phone"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="10%" class="text-left">TRN</td>
+                                <td width="5%" class="text-left">:</td>
+                                <td>
+                                    <span t-field="doc.partner_invoice_id.vat"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left" width="10%">FAX</td>
+                                <td class="text-left" width="5%">:</td>
+                                <td>
+                                    <span t-field="doc.partner_invoice_id.fax"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"></td>
+                                <td class="text-left">
+                                    <t t-if="doc.customer_type == 'existing'">
+                                        <t t-if="doc.partner_id.street">
+                                            <span t-field="doc.partner_id.street"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.street2">
+                                            <span t-field="doc.partner_id.street2"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.city">
+                                            <span t-field="doc.partner_id.city"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.state_id.name">
+                                            <span t-field="doc.partner_id.state_id.name"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.zip">
+                                            <span t-field="doc.partner_id.zip"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.country_id.name">
+                                            <span t-field="doc.partner_id.country_id.name"/>,
+                                        </t>
+                                    </t>
+                                    <t t-if="doc.customer_type == 'new'">
+                                        <t t-if="doc.new_street">
+                                            <span t-field="doc.new_street"/>,
+                                        </t>
+                                        <t t-if="doc.new_street2">
+                                            <span t-field="doc.new_street2"/>,
+                                        </t>
+                                        <t t-if="doc.new_city">
+                                            <span t-field="doc.new_city"/>,
+                                        </t>
+                                        <t t-if="doc.new_state_id.name">
+                                            <span t-field="doc.new_state_id.name"/>,
+                                        </t>
+                                        <t t-if="doc.new_zip">
+                                            <span t-field="doc.new_zip"/>,
+                                        </t>
+                                        <t t-if="doc.new_country_id.name">
+                                            <span t-field="doc.new_country_id.name"/>,
+                                        </t>
+                                    </t>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            <p style="margin-left:37px;font-size:14px">Attention :
+                <b>
+                    <span style="margin-left:10px" t-field="doc.attention_id.name"/>
+                </b>
+            </p>
+            <!--            <br/>-->
+        </div>
+        <div class="page" style="margin-left:-10%;margin-right:-10%;margin-top:-5%;padding:0%">
+            <t t-call="web.external_layout">
+
+                <!-- <center><h5><b>ORDER ACKNOWLEDGMENT</b></h5></center> -->
+                <!--       <table width="80%" style="margin-top:5%;border-collapse:collapse;font-family:Times New Roman;font-size:12px;margin-left:10%"> -->
+
+                <table width="90%"
+                       style="border: 1px solid #080707;border-collapse:collapse;font-size:14px;margin-left:37px">
+                    <tr style="background:#b0b0b0">
+                        <th class="cell-style">ORDER DATE</th>
+                        <th class="cell-style">INCOTERMS</th>
+                        <th class="cell-style">SHIP VIA</th>
+                        <th class="cell-style">SHIP FROM</th>
+                        <th class="cell-style">PO REF</th>
+                        <th class="cell-style">TERMS</th>
+                    </tr>
+                    <tr>
+                        <th class="cell-style">
+                            <span t-field="doc.date_order" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                        </th>
+                        <th class="cell-style">
+                            <span t-field="doc.incoterm"/>
+                        </th>
+                        <th class="cell-style">
+                            <span t-field="doc.ship_via"/>
+                        </th>
+                        <th class="cell-style">
+                            <span t-field="doc.ship_from"/>
+                        </th>
+                        <th class="cell-style">
+                            <span t-field="doc.po_ref"/>
+                        </th>
+                        <th class="cell-style">
+                            <t t-if="doc.customer_type=='existing'">
+                                <span t-field="doc.payment_term_id.name"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="doc.new_payment_term"/>
+                            </t>
+                        </th>
+                    </tr>
+                </table>
+                <table width="90%"
+                       style="border-collapse: collapse;font-weight: bold;border: 1px solid #080707;font-size:14px;margin-left:37px">
+
+                    <thead>
+                        <tr style="background:#b0b0b0">
+
+                            <th style="border:1px solid #080707; width:5mm; text-align:center; padding:3px">
+                                <span class="cell-style" style="color:black;">LINE</span>
+                            </th>
+                            <th style="border:1px solid #080707;width:20mm;text-align:center;padding:3px">
+                                <span class="cell-style" style="color:black;">PART NUMBER</span>
+                            </th>
+                            <th style="border:1px solid #080707;width:45mm;text-align:center;padding:3px">
+                                <span class="cell-style" style="color:black;">DESCRIPTION - BRAND</span>
+                            </th>
+                            <th style="border:1px solid #080707;width:5mm;text-align:center;padding:3px">
+                                <span class="cell-style" style="color:black;">U/M</span>
+                            </th>
+                            <th style="border:1px solid #080707;width:10mm;text-align:center;padding:3px">
+                                <span class="cell-style" style="color:black;">QTY</span>
+                            </th>
+                            <th style="border:1px solid #080707;width:15mm;text-align:center;padding:3px">
+                                <span class="cell-style" style="color:black;">PRICE</span>
+                            </th>
+                            <th style="border:1px solid #080707;width:5mm;text-align:center;padding:3px">
+                                <span class="cell-style" style="color:black;">TOTAL</span>
+                            </th>
+                            <th style="border:1px solid #080707;width:15mm;text-align:center;padding:3px">
+                                <span class="cell-style" style="color:black;">EST SHIP DATE</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="i" t-value="1"/>
+                        <t t-foreach="doc.order_line" t-as="line">
+                            <t t-if="not line.display_type">
+                                <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                                    <td style="border-right:1px solid #080707;text-align:center;padding:5px">
+                                        <span t-esc="i"/>
+                                        <t t-set="i" t-value="i+1"/>
+                                    </td>
+                                    <td style="border-right:1px solid #080707;text-align:center;padding:5px">
+                                        <span class="print-style" t-field="line.product_id.default_code"/>
+                                    </td>
+                                    <td style="border-right:1px solid #080707;text-align:center;padding:5px">
+                                        <span class="print-style" t-field="line.name"/>
+                                        <t t-if="line.product_id.brand_id.name">
+                                            -
+                                            <span class="print-style" t-field="line.product_id.brand_id.name"/>
+                                        </t>
+                                    </td>
+                                    <td style="border-right:1px solid #080707;text-align:center;padding:5px">
+                                        <span class="print-style" t-field="line.product_uom.name"/>
+                                    </td>
+                                    <td style="border-right:1px solid #080707;text-align:center;padding:5px">
+                                        <span class="print-style" t-esc="line.product_uom_qty"
+                                              t-options='{"widget": "float", "precision": 0}'/>
+                                    </td>
+                                    <td style="border-right:1px solid #080707;text-align:right;padding:5px">
+
+                                        <t t-if="doc.pricelist_id.currency_id">
+                                            <span t-esc="'%.2f'%(doc.currency_id._convert(line.price_unit, doc.pricelist_id.currency_id, doc.company_id, doc.date_order))"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="'{:,.2f}'.format(line.price_unit)"/>
+                                        </t>
+
+                                    </td>
+                                    <td style="border-right:1px solid #080707;text-align:right;padding:5px">
+
+                                        <t t-if="doc.pricelist_id.currency_id">
+                                            <span t-esc="'%.2f'%(doc.currency_id._convert(line.price_subtotal, doc.pricelist_id.currency_id, doc.company_id, doc.date_order))"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                        </t>
+
+                                    </td>
+                                    <td style="border-right:1px solid #080707;text-align:center;padding:5px">
+                                        <span t-esc="line.est_ship_date"
+                                              t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                        <t t-if="len(doc.order_line)&lt;19">
+                            <tr t-foreach="range(19-len(doc.order_line))" t-as="k" style="height: 20px">
+                                <td style="border-right:1px solid #080707;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #080707;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #080707;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #080707;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #080707;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #080707;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #080707;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #080707;text-align:left;padding:5px"/>
+                            </tr>
+                        </t>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="8" style="border-top:1px solid black; text-align:right;"/>
+                        </tr>
+                    </tfoot>
+
+                </table>
+                <table width="90%"
+                       style="border-collapse: collapse;font-weight: bold;border: 1px solid #080707;font-size:14px;margin-left:37px">
+                    <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                        <td class="border_style">
+                            <span style="font-size:14px" t-if="doc.currency_id"
+                                  t-esc="doc.currency_id.amount_to_text(doc.amount_total)"/>
+                        </td>
+                        <td class="border_style">Gross Total</td>
+                        <td class="border_style">
+
+
+                            <t t-if="doc.pricelist_id.currency_id">
+                                <span t-esc="'%.2f %s' % (doc.currency_id._convert(doc.amount_untaxed, doc.pricelist_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="doc.amount_untaxed"/>
+                            </t>
+                        </td>
+                    </tr>
+                    <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                        <td width="60%" class="border_style"></td>
+                        <td width="20%" class="border_style">Discount</td>
+                        <td width="20%" class="border_style">
+
+                            <t t-if="doc.pricelist_id.currency_id">
+                                <span t-esc="'%.2f %s' % (doc.currency_id._convert(doc.amount_discount, doc.pricelist_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="doc.amount_discount"/>
+                            </t>
+                        </td>
+                    </tr>
+                    <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                        <td class="border_style"></td>
+                        <td class="border_style">Sub Total</td>
+                        <td class="border_style">
+                            <t t-if="doc.pricelist_id.currency_id">
+                                <span t-esc="'%.2f %s' % (doc.currency_id._convert(doc.amount_untaxed, doc.pricelist_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="doc.amount_untaxed"/>
+                            </t>
+
+                        </td>
+                    </tr>
+                    <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                        <td class="border_style"></td>
+                        <td class="border_style">Vat 5%</td>
+                        <td class="border_style">
+                            <t t-if="doc.pricelist_id">
+                                <span t-esc="'%.2f %s' % (doc.currency_id._convert(doc.amount_tax, doc.company_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="doc.amount_tax"/>
+                            </t>
+
+                        </td>
+                    </tr>
+                    <!--                    <tr class="nobottomborder" style="font-weight: normal;font-size:12px;">-->
+                    <!--                        <td class="border_style"></td>-->
+                    <!--                        <td class="border_style">AIR FREIGHT</td>-->
+                    <!--                        <td class="border_style">-->
+                    <!--                            <span t-field="doc.air_freight"/>-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
+                    <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                        <td class="border_style"></td>
+                        <td class="border_style">TOTAL</td>
+                        <td class="border_style">
+                            <t t-if="doc.pricelist_id.currency_id">
+                                <span t-esc="'%.2f %s' % (doc.currency_id._convert(doc.amount_total, doc.pricelist_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>
+                            </t>
+                            <t t-else="">
+                                <span t-field="doc.amount_total"/>
+                            </t>
+
+
+                        </td>
+                    </tr>
+                </table>
+                <h6 align="center" style="color:blue;font-weight:bold">Visit our website www.oki-me.com</h6>
+                <table width="80%" style="border-collapse: collapse;font-weight: bold;font-size:14px;margin-left:10%">
+                    <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                        <td class=" text-center" width="30%">
+                            <span t-field="doc.sudo().user_id.partner_id.name"/>
+                        </td>
+                        <td class="text-center" width="40%">
+                            <img t-att-src="'/kg_oki_sale/static/img/logo.jpg'"/>
+                        </td>
+                        <td class="text-center" width="30%">
+                            <t t-if="doc.team_id.user_id">
+                                <span t-field="doc.sudo().team_id.user_id.partner_id.name"/>
+                                <br/>Sales Manager
+                            </t>
+                        </td>
+                    </tr>
+                </table>
+
+            </t>
+        </div>
+        <!--        </t>-->
+    </template>
+
+
+    <template id="report_saleorder">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_sale.report_sale_acknlgment" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_sale_ack">
+        <t t-call="web.html_container">
+            <t t-set="is_pro_forma" t-value="True"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_sale.report_sale_acknlgment" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

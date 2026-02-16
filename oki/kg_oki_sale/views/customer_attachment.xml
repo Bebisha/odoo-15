@@ -1,0 +1,59 @@
+<odoo>
+    <data>
+        <record model='ir.ui.view' id='customer_document_form_view'>
+            <field name="name">customer.attachmentform</field>
+            <field name="model">customer.attachment</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="customer_attachment_id" widget="many2many_binary" class="oe_inline"
+                                       string="Customer Label"/>
+                            </group>
+                            <group>
+                                <field name="customer_template_id" invisible="1"/>
+                                <field name="exp_date"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='customer_document_tree_view'>
+            <field name="name">customer.attachment.inherit.tree</field>
+            <field name="model">customer.attachment</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="create_date"/>
+                    <field name="create_uid"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="customer_document_inherit_form_view">
+            <field name="name">customer.inherit.attachment.view</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page[3]" position='after'>
+                    <page name="cust_attachment" string="Attachment">
+                        <field name="customer_attachment" required="1">
+                            <tree>
+                                <field name="name"/>
+                                <field name="customer_attachment_id" widget="many2many_binary" class="oe_inline"
+                                       string="Attachment Label"/>
+                                <field name="exp_date"/>
+                                <field name="customer_template_id" invisible="1"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

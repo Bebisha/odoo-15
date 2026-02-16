@@ -1,0 +1,281 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<odoo>
+
+    <record id="kg_project_timeline_tree" model="ir.ui.view">
+        <field name="name">kg.project.timeline.tree</field>
+        <field name="model">kg.project.timeline</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="kg_project_timeline_form" model="ir.ui.view">
+        <field name="name">kg.project.timeline.form</field>
+        <field name="model">kg.project.timeline</field>
+        <field name="arch" type="xml">
+            <form string="Project Timeline">
+                <header>
+                    <button string="In progress" name="button_in_progress" type="object" class="oe_highlight"
+                            states="draft"/>
+                    <button string="Completed" name="button_completed" type="object" class="oe_highlight"
+                            states="in_progress"/>
+                    <button string="Compute" name="button_compute" type="object" class="oe_highlight"
+                            states="draft,in_progress" invisible="1"/>
+                    <button name="create_revision" states="cancel,in_progress" string="Create New Revision"
+                            type="object"/>
+                    <button name="sort_order_lines"
+                            string="Auto Sequence "
+                            groups="kg_project_milestone.timeline_user_access"
+                            type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                                name="action_view_revisions"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-archive-o"
+                                attrs="{'invisible': ['|', ('has_old_revisions', '=', False),('revision_count', '=', 0)]}"
+                        >
+                            <field
+                                    name="revision_count"
+                                    widget="statinfo"
+                                    string="Prev. revisions"
+                            />
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" options="{'no_create': True, 'no_create_edit': True}"
+                                   attrs="{'readonly': [('state','=', 'completed')]}"/>
+                            <field name="company_id"/>
+                            <field name="week_start" required="1"/>
+                            <field name="has_old_revisions" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="start_date" attrs="{'readonly': [('state','=', 'completed')]}"
+                                   options='{"datepicker": {"daysOfWeekDisabled": [0, 6]}}'/>
+                            <field name="current_revision_id"
+                                   attrs="{'invisible': [('current_revision_id', '=', False)]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <notebook>
+                            <page string="Milestone Lines" name="milestone_lines" >
+                                <field name="milestone_line_ids" widget="section_and_note_one2many" mode="tree"
+                                       attrs="{'readonly': [('state','=', 'completed')]}"
+                                       context="{'default_my_id': active_id}">
+                                    <tree string="Milestone Lines" editable="bottom">
+                                        <control>
+                                            <create name="add_line_control" string="Add a Line"/>
+                                            <create name="add_section_control" string="Add a section"
+                                                    context="{'default_display_type': 'line_section'}"/>
+                                        </control>
+                                        <field name="sequence" invisible="1"/>
+                                        <field name="widget_seq" widget="handle" />
+<!--                                        <button title="Refresh" name="refresh_click" type="object" class="fa fa-refresh"-->
+<!--                                                invisible="1"-->
+<!--                                                />-->
+<!--                                        attrs="{'invisible': [('state','=','completed')]}"-->
+                                        <field name="name" widget="section_and_note_text" optional="show"
+                                               attrs="{'readonly': [('state','=','completed')]}"/>
+                                        <field name="milestone_id" domain="[('project_id','=',parent.name)]"
+                                               context="{'default_project_id' : parent.name}"
+                                               attrs="{'readonly': [('state','=','completed')]}"/>
+                                        <field name="display_type" force_save="1" invisible="1"/>
+                                        <field name="description" invisible="1"
+                                               attrs="{'readonly': [('state','=','completed')]}"/>
+                                        <field name="days" attrs="{'readonly': [('state','=','completed')]}"/>
+                                        <field name="line_start_date" attrs="{'readonly': [('state','=','completed')]}"
+                                               options='{"datepicker": {"daysOfWeekDisabled": [6]}}'/><!-- options='{"datepicker": {"daysOfWeekDisabled": [0, 6]}}'-->
+                                        <field name="line_end_date" attrs="{'readonly': [('state','=','completed')]}"
+                                               options='{"datepicker": {"daysOfWeekDisabled": [6]}}'/>
+                                        <field name="completed_date" attrs="{'readonly': [('state','=','completed')]}"
+                                               options='{"datepicker": {"daysOfWeekDisabled": [6]}}'
+                                                optional="hide"/><!-- options='{"datepicker": {"daysOfWeekDisabled": [0, 6]}}'-->
+                                        <field name="overlap" widget="toggle_button"/>
+                                        <field name="is_sub_task" optional="hide"/>
+                                        <field name="user_ids" optional="hide" widget="many2many_tags" invisible="1"/>
+<!--                                         <button title="Add Sub" name="create_subsequence_call" type="object" class="fa fa-plus" invisible="1"/>-->
+                                        <field name="done_date" invisible="1"/>
+                                        <!--                                        <field name="state_1" widget="toggle_button"/>-->
+                                        <field name="state_1" widget="badge"
+                                               decoration-info="state_1 in ('inprogress_b','open')"
+                                               decoration-danger="state_1 in ('inprogress_r','completed_r')"
+                                               decoration-success="state_1 == 'completed_g'"
+                                               decoration-warning="state_1 == 'inprogress_o'"
+                                               />
+                                        <field name="state" invisible="1"/>
+
+                                        <button title="Done" name="done_click" type="object" class="fa fa-check"
+                                                attrs="{'invisible': [('state','=','completed')]}"/>
+                                        <button title="Reset" name="reset_click" type="object" class="fa fa-reply"
+                                                attrs="{'invisible': [('state','!=','completed')]}"/>
+                                    </tree>
+                                </field>
+                            </page>
+<!--                        </notebook>-->
+<!--                        <group>-->
+<!--                        <notebook>-->
+<!--                            <page string="Milestone Lines" name="milestone_lines_2">-->
+<!--                                <field name="milestone_line_ids_new" widget="section_and_note_one2many" mode="tree"-->
+<!--                                       attrs="{'readonly': [('state','=', 'completed')]}" domain="[('is_sub_task','=',True)]"-->
+<!--                                       context="{'default_my_id': active_id}" >-->
+<!--                                    <tree string="Milestone Lines 2" editable="bottom">-->
+<!--                                        <control>-->
+<!--                                            <create name="add_line_control" string="Add a Line"/>-->
+<!--                                            <create name="add_section_control" string="Add a section"-->
+<!--                                                    context="{'default_display_type': 'line_section'}"/>-->
+<!--                                        </control>-->
+<!--                                        <field name="sequence"/>-->
+<!--                                        <field name="widget_seq" widget="handle"/>-->
+<!--                                        <button title="Refresh" name="refresh_click" type="object" class="fa fa-refresh"-->
+<!--                                                attrs="{'invisible': [('state','=','completed')]}"/>-->
+<!--                                        <field name="name" widget="section_and_note_text" optional="show"-->
+<!--                                               attrs="{'readonly': [('state','=','completed')]}"/>-->
+<!--                                        <field name="milestone_id" domain="[('project_id','=',parent.name)]"-->
+<!--                                               context="{'default_project_id' : parent.name}"-->
+<!--                                               attrs="{'readonly': [('state','=','completed')]}"/>-->
+<!--                                        <field name="display_type" force_save="1" invisible="1"/>-->
+<!--                                        <field name="description" invisible="1"-->
+<!--                                               attrs="{'readonly': [('state','=','completed')]}"/>-->
+<!--                                        <field name="days" attrs="{'readonly': [('state','=','completed')]}"/>-->
+<!--                                        <field name="line_start_date" attrs="{'readonly': [('state','=','completed')]}"-->
+<!--                                               options='{"datepicker": {"daysOfWeekDisabled": [6]}}'/>&lt;!&ndash; options='{"datepicker": {"daysOfWeekDisabled": [0, 6]}}'&ndash;&gt;-->
+<!--                                        <field name="line_end_date" attrs="{'readonly': [('state','=','completed')]}"-->
+<!--                                               options='{"datepicker": {"daysOfWeekDisabled": [6]}}'/>&lt;!&ndash; options='{"datepicker": {"daysOfWeekDisabled": [0, 6]}}'&ndash;&gt;-->
+<!--                                        <field name="overlap" widget="toggle_button"/>-->
+<!--                                        <field name="is_sub_task" optional="hide"/>-->
+<!--&lt;!&ndash;                                         <button title="Add Sub" name="create_subsequence_call" type="object" class="fa fa-plus" column_invisible="1"/>&ndash;&gt;-->
+<!--                                        <field name="done_date" invisible="1"/>-->
+<!--                                        &lt;!&ndash;                                        <field name="state_1" widget="toggle_button"/>&ndash;&gt;-->
+<!--                                        <field name="state_1" widget="badge"-->
+<!--                                               decoration-info="state_1 in ('inprogress_b','open')"-->
+<!--                                               decoration-danger="state_1 in ('inprogress_r','completed_r')"-->
+<!--                                               decoration-success="state_1 == 'completed_g'"-->
+<!--                                               decoration-warning="state_1 == 'inprogress_o'"-->
+<!--                                               />-->
+<!--                                        <field name="state" invisible="1"/>-->
+
+<!--                                        <button title="Done" name="done_click" type="object" class="fa fa-check"-->
+<!--                                                attrs="{'invisible': [('state','=','completed')]}"/>-->
+<!--                                        <button title="Reset" name="reset_click" type="object" class="fa fa-reply"-->
+<!--                                                attrs="{'invisible': [('state','!=','completed')]}"/>-->
+<!--                                    </tree>-->
+<!--                                </field>-->
+<!--                            </page>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                           <page string="Timeline" name="milestone_lines_sec" groups="kg_project_milestone.timeline_user_access">
+                                 <div class="o_kg_project_timeline_tree_class">
+
+                                <field name="milestone_line_sec_ids" widget="section_and_note_one2many" mode="tree"
+                                        attrs="{'readonly': [('state','=', 'completed')]}" context="{'default_my_id': active_id}">
+                                     <tree decoration-bf="is_section == True"  string="Milestone Lines" editable="bottom" >
+                                        <control>
+                                            <create name="add_line_control" string="Add a Line"/>
+                                        </control>
+                                         <field name="widget_seq"  widget="handle"/>
+                                         <field name="sequence"/>
+                                         <button title="Refresh" name="refresh_click" type="object" class="fa fa-refresh" attrs="{'invisible': [('state','=','completed')],'invisible': [('is_section','=',True)]}"/>
+                                         <field name="name" widget="section_and_note_text" optional="show"  attrs="{'readonly': [('state','=','completed')]}"/>
+                                         <field name="milestone_id" domain="[('project_id','=',parent.name)]" context="{'default_project_id' : parent.name}" attrs="{'readonly': [('state','=','completed')],'invisible': [('is_section','=',True)]}"/>
+                                         <field name="display_type" force_save="1"  invisible="1"/>
+                                         <field name="is_sunday" invisible="1"/>
+                                         <field name="is_sunday_end" invisible="1"/>
+                                        <field name="description" invisible="1" attrs="{'readonly': [('state','=','completed')],'invisible': [('is_section','=',True)]}"/>
+                                         <field name="days" attrs="{'readonly': [('state','=','completed')],'invisible': [('is_section','=',True)]}"/>
+                                        <field name="line_start_date" attrs="{'readonly': [('state','=','completed')]}" options='{"datepicker": {"daysOfWeekDisabled": [6]}}' decoration-danger="is_sunday == True"/><!-- options='{"datepicker": {"daysOfWeekDisabled": [0, 6]}}'-->
+                                        <field name="line_end_date" attrs="{'readonly': [('state','=','completed')]}" options='{"datepicker": {"daysOfWeekDisabled": [6]}}' decoration-danger="is_sunday_end == True"/><!-- options='{"datepicker": {"daysOfWeekDisabled": [0, 6]}}'-->
+                                         <field name="completed_date" attrs="{'readonly': [('state','=','completed')],'invisible': [('is_section','=',True)]}"
+                                               options='{"datepicker": {"daysOfWeekDisabled": [6]}}'
+                                                optional="hide"/>
+                                        <field name="overlap" widget="toggle_button"  attrs="{'invisible': [('is_section','=',True)]}"/>
+                                        <field name="is_section" optional="hide" />
+                                         <button title="Add Sub" name="create_subsequence_call" type="object" class="fa fa-plus"/>
+                                         <field name="state_1" widget="badge" attrs="{'invisible': [('is_section','=',True)]}"
+                                               decoration-info="state_1 in ('inprogress_b','open')"
+                                               decoration-danger="state_1 in ('inprogress_r','completed_r')"
+                                               decoration-success="state_1 == 'completed_g'"
+                                               decoration-warning="state_1 == 'inprogress_o'"
+                                               />
+                                        <field name="state" invisible="1"/>
+                                         <field name="is_sub_task" optional="hide"/>
+                                         <field name="user_ids" optional="hide" widget="many2many_tags" invisible="1"/>
+                                        <button title="Done" name="done_click" type="object" class="fa fa-check" attrs="{'invisible': ['|', ('state', '=', 'completed'), ('is_section', '=', True)]}"
+/>
+                                        <button title="Reset" name="reset_click" type="object" class="fa fa-reply" attrs="{'invisible': ['|', ('state', '!=', 'completed'), ('is_section', '=', True)]}"/>
+                                    </tree>
+                                 </field>
+                                 </div>
+                             </page>
+
+
+
+
+
+
+                        </notebook>
+<!--                            </group>-->
+
+
+
+
+                    </group>
+
+
+
+                    <group>
+
+                    </group>
+
+
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="kg_project_timeline_menu_action" model="ir.actions.act_window">
+        <field name="name">Project Timelines</field>
+        <field name="res_model">kg.project.timeline</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem name="Project Timelines" groups="project.group_project_manager" parent="project.menu_main_pm"
+              id="kg_project_timeline_menu" action="kg_project_timeline_menu_action" sequence="99"/>
+
+
+    <record id="action_set_milestone_ids" model="ir.actions.server">
+        <field name="name">Update Timeline </field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_kg_project_timeline"/>
+        <field name="binding_model_id" ref="model_kg_project_timeline"/>
+        <field name="groups_id" eval="[(4, ref('kg_project_milestone.timeline_user_access'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+            if records :
+                action = records.update_time_line()
+        </field>
+    </record>
+</odoo>

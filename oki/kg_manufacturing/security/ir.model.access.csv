@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_mrp_bom,sale_mrp_bom,model_sale_mrp_bom,,1,1,1,1
+access_copy_boe,_copy_boe,model_copy_boe,,1,1,1,1
+access_sale_mrp_bom_line,sale_mrp_bom_line,model_sale_mrp_bom_line,,1,1,1,1
+access_sale_mrp_bom_byproduct,sale_mrp_bom_byproduct,model_sale_mrp_bom_byproduct,,1,1,1,1
+access_sale_mrp_production,sale_mrp_production,model_sale_mrp_production,,1,1,1,1
+access_sale_mrp_immediate_production,sale_mrp_immediate_production,model_sale_mrp_immediate_production,,1,1,1,1
+access_sale_mrp_immediate_production_line,sale_mrp_immediate_production_line,model_sale_mrp_immediate_production_line,,1,1,1,1
+access_sale_mrp_unbuild,sale_mrp_unbuild,model_sale_mrp_unbuild,,1,1,1,1
+access_sale_mrp_unbuild_line,sale_mrp_unbuild_line,model_sale_mrp_unbuild_line,,1,1,1,1
+access_sale_stock_warn_insufficient_qty_unbuild,sale_stock_warn_insufficient_qty_unbuild,model_sale_stock_warn_insufficient_qty_unbuild,,1,1,1,1

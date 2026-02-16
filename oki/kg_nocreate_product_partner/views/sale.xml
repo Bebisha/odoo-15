@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- disable partner and product creating option from sale order form    -->
+    <record id="sale_inherit_sale_form_id" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="kg_oki_sale.sale_inherit"/>
+        <field name="arch" type="xml">
+            <!--            <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position='attributes'>-->
+            <!--                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_inherit_sale_form_id_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from rebate conf form -->
+    <record id="sale_inherit_rebate_id" model="ir.ui.view">
+        <field name="name">rebate.conf.form.inherit</field>
+        <field name="model">rebate.conf</field>
+        <field name="inherit_id" ref="kg_oki_rebate.rebate_conf_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  disable partner and product creating option from kitting form  -->
+    <record id="sale_kitting_inherit_rebate_id" model="ir.ui.view">
+        <field name="name">sale.mrp.production.form</field>
+        <field name="model">sale.mrp.production</field>
+        <field name="inherit_id" ref="kg_manufacturing.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/tree/field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from unkitting form  -->
+    <record id="sale_unkitting_inherit_rebate_id" model="ir.ui.view">
+        <field name="name">sale.mrp.unbuild.form</field>
+        <field name="model">sale.mrp.unbuild</field>
+        <field name="inherit_id" ref="kg_manufacturing.sale_mrp_unbuild_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='unbuild_line_ids']/tree/field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

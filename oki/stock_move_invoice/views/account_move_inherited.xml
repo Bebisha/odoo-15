@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="account_move_form_view_inherited" model="ir.ui.view">
+            <field name="name">account.move.form.view.inherited</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='ref']" position="after">
+<!--                    <field name="picking_id" readonly="1" force_save="1"/>-->
+                    <field name="is_commercial"  readonly="1" force_save="1"/>
+                </xpath>
+                 <xpath expr="//field[@name='invoice_origin']" position="after">
+                    <field name="sale_id" string="Sale No" readonly="1" force_save="1"  attrs="{'invisible':[('move_type','!=','out_invoice')]}"/>
+                </xpath>
+                 <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='quantity']" position='before'>
+                         <field name="hs_code" string="HS Code"  attrs="{'readonly':[('parent.state','=','post')],'column_invisible':[('parent.is_commercial','=',False)]}"/>
+                      <field name="coo" string="CoO"   attrs="{'readonly':[('parent.state','=','post')],'column_invisible':[('parent.is_commercial','=',False)]}"/>
+                 </xpath>
+                 <xpath expr="//field[@name='line_ids']/tree/field[@name='quantity']" position='after'>
+                     <field name="hs_code" string="HS Code"  attrs="{'readonly':[('parent.state','=','post')]}"  invisible="1"/>
+                      <field name="coo" string="CoO"   attrs="{'readonly':[('parent.state','=','post')]}" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.menu" id="account.menu_action_account_payments_receivable">
+                <field name="name">Receipts</field>
+        </record>
+    </data>
+</odoo>

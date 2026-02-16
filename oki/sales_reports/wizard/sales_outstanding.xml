@@ -1,0 +1,155 @@
+<odoo>
+
+    <record id="view_sale_outstanding_search" model="ir.ui.view">
+        <field name="name">sales.outstanding.search.expand.filter</field>
+        <field name="model">sales.outstanding</field>
+        <!--            <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>-->
+        <field name="arch" type="xml">
+            <search string="Sale Order No">
+                <field name="so_order_no"/>
+                <field name="po_order_no"/>
+                <field name="part_no"/>
+                <field name="partner_id"  string="Customer"/>
+                <field name="client_order_ref"  string="Client order"/>
+                <field name="so_date"/>
+                <field name="product_id"/>
+                <field name="brand_id"/>
+                <field name="country_origin"/>
+                <filter string="SO Date" name="so_date"/>
+                <group expand="1" string="Group By...">
+                    <filter string="Sale Order" name="so_order" domain="[]" context="{'group_by': 'so_order_no'}"/>
+                    <filter string="Country" name="country_origin" domain="[]"
+                            context="{'group_by': 'country_origin'}"/>
+                </group>
+            </search>
+
+        </field>
+    </record>
+
+    <record id="view_sales_outstanding" model="ir.ui.view">
+        <field name="name">sales.outstanding.tree</field>
+        <field name="model">sales.outstanding</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" duplicate="false" expand="1">
+                <field name="so_date"  optional="show"/>
+                <field name="so_order_no" optional="show"/>
+                <field name="po_order_no" optional="hide"/>
+                <field name="po_date"  optional="show"/>
+                <field name="partner_id"  optional="show"/>
+                <field name="company_id"  optional="show"/>
+                <field name="client_order_ref"  optional="show"/>
+                <field name="part_no"  optional="show"/>
+                <field name="product_id" optional="show"/>
+                <field name="qty_ordered" optional="hide"/>
+                <field name="qty_delved" optional="hide"/>
+                <field name="balance" optional="hide"/>
+                <field name="price" optional="hide"/>
+                <field name="amount" optional="hide"/>
+                <field name="stock_bal" optional="hide"/>
+                <field name="on_orderd" optional="hide"/>
+                <field name="reserved_qty" string='Reserved Qty' optional="hide"/>
+                <field name="to_orderd" optional="hide"/>
+                <field name="shp_date" optional="hide"/>
+                <field name="customer_id" optional="hide"/>
+<!--                <field name="sub_customer"  widget="many2many_tags" optional="hide"/>-->
+                <field name="brand_id"  optional="hide" />
+                <field name="country_origin"  optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <!--    <record id="view_rebate_pivot" model="ir.ui.view">-->
+    <!--        <field name="name">supplier.rebate.tree</field>-->
+    <!--        <field name="model">supplier.rebate</field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <pivot>-->
+    <!--                <field name="partner_id" type="row"/>-->
+    <!--                <field name="target"  type="measure"/>-->
+    <!--                <field name="till_date_billing"  type="measure"/>-->
+    <!--                <field name="balance"  type="measure"/>-->
+    <!--                <field name="open_orders"  type="measure"/>-->
+    <!--                <field name="rebate_per"  type="measure"/>-->
+    <!--                <field name="rebate_amount"  type="measure"/>-->
+    <!--                <field name="achievement"  type="measure"/>-->
+    <!--            </pivot>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+
+    <record id="action_sales_outstanding" model="ir.actions.server">
+        <field name="name">Sales Outstanding</field>
+        <field name="model_id" ref="sales_reports.model_sales_outstanding"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.load_sales_outstanding()
+        </field>
+    </record>
+
+
+    <menuitem id="sales_outstanding_menu"
+              name="Sales Outstanding" parent="sale.menu_sale_report"
+              sequence="5" action="action_sales_outstanding"/>
+
+
+<!--    summary-->
+
+        <record id="view_sale_outstanding_summary_search" model="ir.ui.view">
+        <field name="name">sales.outstanding.search.summary.expand.filter</field>
+        <field name="model">sales.outstanding.summary</field>
+        <field name="arch" type="xml">
+            <search string="Sale Order No">
+                <field name="part_no"/>
+                <field name="product_id"/>
+                <field name="on_hand"/>
+                <field name="reserved"/>
+                <field name="on_orderd" string="On ordered"/>
+                <field name="to_orderd" string="To ordered"/>
+                <field name="brand_id"/>
+                <field name="country_origin"/>
+                <filter string="SO Date" name="so_date"/>
+                <filter name="to_order" string="To Order" domain="[('to_orderd', '&lt;', 0)]"/>
+                <group expand="1" string="Group By...">
+                    <filter string="Brand" name="pr_brand" domain="[]" context="{'group_by': 'brand_id'}"/>
+                    <filter string="Country" name="country_origin" domain="[]"
+                            context="{'group_by': 'country_origin'}"/>
+                </group>
+            </search>
+
+        </field>
+    </record>
+
+    <record id="view_sales_outstanding_summary" model="ir.ui.view">
+        <field name="name">sales.outstanding.summary.tree</field>
+        <field name="model">sales.outstanding.summary</field>
+        <field name="arch" type="xml">
+            <tree create="false"  decoration-danger="to_orderd &lt; 0" edit="false" delete="false" duplicate="false" expand="1">
+                 <field name="part_no"/>
+                <field name="product_id"/>
+                <field name="on_hand"  optional="show"/>
+                <field name="on_orderd"  string="On ordered" optional="show" />
+                <field name="reserved"  optional="show"/>
+                <field name="to_orderd"   string="To ordered" optional="show"/>
+                <field name="brand_id"  optional="show"/>
+                <field name="country_origin"  optional="show"/>
+                <field name="company_id"  optional="show"/>
+                <field name="po_ids"  string="Draft Po" optional="show" widget="many2many_tags"/>
+
+<!--                <button name="create_po" string="Create Po" />-->
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_sales_outstanding_summary" model="ir.actions.server">
+        <field name="name">Sales Outstanding Summary</field>
+        <field name="model_id" ref="sales_reports.model_sales_outstanding_summary"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.load_sales_outstanding_summary()
+        </field>
+    </record>
+
+
+    <menuitem id="sales_outstanding_summary_menu"
+              name="Sales Outstanding Summary" parent="sale.menu_sale_report"
+              sequence="5" action="action_sales_outstanding_summary"/>
+</odoo>

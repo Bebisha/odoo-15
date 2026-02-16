@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product details report form view-->
+    <record id="product_details_wizard_form_id" model="ir.ui.view">
+        <field name="name">product details wizard</field>
+        <field name="model">product.details</field>
+        <field name="arch" type="xml">
+            <form name="Report non uae customers">
+                <div style="text-align:justify" name="info">
+                    <span class="o_form_label">
+                        A specific date period shall be given. Once given, the entire product details in between the
+                        period will be displayed. The displayed details will be of Non UAE Customers.
+                    </span>
+                </div>
+                <hr/>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_xls" string="XLS Report" type="object" class="btn-primary"/>
+                    <button name="action_view_report" string="View" type="object" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View report -->
+    <record id="view_product_details_id" model="ir.ui.view">
+        <field name="name">product.details.tree</field>
+        <field name="model">product.details</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" duplicate="false" expand="1">
+                <field name="part_no" optional="show"/>
+                <field name="description" optional="show"/>
+                <field name="qty" sum="Total" optional="show"/>
+                <field name="cost_amt" sum="Total" optional="show"/>
+                <field name="sale_amt" sum="Total" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Pivot view -->
+    <record id="view_product_details_pivot" model="ir.ui.view">
+        <field name="name">product.details.pivot</field>
+        <field name="model">product.details</field>
+        <field name="arch" type="xml">
+            <pivot string="Non UAE Customers">
+                <field name="part_no" type="col"/>
+                <field name="description" type="row"/>
+                <field name="qty" sum="Total" />
+                <field name="cost_amt" sum="Total"/>
+                <field name="sale_amt" sum="Total"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!--  filter and group by -->
+    <record id="view_product_details_search" model="ir.ui.view">
+        <field name="name">product.details.search.expand.filter</field>
+        <field name="model">product.details</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="part_no"/>
+                <field name="description"/>
+                <group expand="1" string="Group By...">
+                    <filter string="Part No" name="part_no" domain="[]" context="{'group_by': 'part_no'}"/>
+                    <filter string="Description" name="description" domain="[]"
+                            context="{'group_by': 'description'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

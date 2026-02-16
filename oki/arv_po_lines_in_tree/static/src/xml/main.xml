@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="arv_po_lines_in_tree.po_lines_widget">
+        <button class="btn arv-show-po-lines" title="Show PO Lines">
+            <i class="fa fa-plus arv-show-po-lines-fa"/>
+        </button>
+    </t>
+
+    <t t-name="dgz_po_lines_in_tree.po_lines_table">
+        <t t-if="ArvOrderLines">
+            <table class="table table-bordered" style="table-layout:fixed;">
+                <tr>
+                    <th style="text-align:center;">Product</th>
+                    <th style="text-align:center;">Description</th>
+                    <th style="text-align:center;">Quantity</th>
+                    <th style="text-align:center;">Price Unit</th>
+                    <th style="text-align:center;">Tax Amount</th>
+                    <th style="text-align:center;">Subtotal</th>
+                    <th style="text-align:center;">Total</th>
+                </tr>
+                <tr t-foreach="ArvOrderLines" t-as="line">
+                    <td style="text-align:center;">
+                        <t t-esc="line.product_id"/>
+                    </td>
+                    <td>
+                        <t t-esc="line.description"/>
+                    </td>
+                    <td style="text-align:center;">
+                        <t t-esc="line.quantity"/>
+                    </td>
+                    <td style="text-align:center;">
+                        <t t-esc="line.price_unit"/>
+                    </td>
+                    <td style="text-align:center;">
+                        <t t-esc="line.tax"/>
+                    </td>
+                    <td style="text-align:center;">
+                        <t t-esc="line.subtotal"/>
+                    </td>
+                    <td style="text-align:center;">
+                        <t t-esc="line.price_total"/>
+                    </td>
+                </tr>
+            </table>
+        </t>
+        <t t-else="">
+            <table class="table table-bordered">
+                <tr><th style="text-align:center;">No Lines Found</th></tr>
+            </table>
+        </t>
+    </t>
+</templates>

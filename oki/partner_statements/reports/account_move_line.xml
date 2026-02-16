@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+<!--        <record id="account_move_line_form_view" model="ir.ui.view">-->
+<!--            <field name="name">Account Move Line Form View</field>-->
+<!--            <field name="model">account.move.line</field>-->
+<!--            <field name="model">account.move.line</field>-->
+<!--            <field eval="1" name="priority"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <form edit="0" create="0">-->
+<!--                    <sheet>-->
+<!--                        <group name="main_info">-->
+<!--                            <field name="company_id" invisible="1"/>-->
+<!--                            <field name="date"/>-->
+<!--                            <field name="move_id"/>-->
+<!--                            <field name="partner_id"/>-->
+<!--                            <field name="name"/>-->
+<!--                            <field name="quantity"/>-->
+<!--                            <field name="price_unit"/>-->
+<!--                            <field name="discount"/>-->
+<!--                            <field name="price_subtotal"/>-->
+<!--                            <field name="tax_ids" widget="many2many_tags"/>-->
+<!--                            <field name="l10n_ae_vat_amount"/>-->
+<!--                        </group>-->
+<!--                    </sheet>-->
+<!--                </form>-->
+<!--            </field>-->
+<!--        </record>-->
+
+
+      <record id="account_move_line_tree_view" model="ir.ui.view">
+            <field name="name">Account Move Line Tree View</field>
+            <field name="model">account.move.line</field>
+            <field name="arch" type="xml">
+                <tree create="0" edit="0">
+                    <field name="company_id" invisible="1"/>
+                    <field name="date" string="Date"/>
+                    <field name="move_id" string="Inv No"/>
+                    <field name="ref" string="Customer PO Number"/>
+                    <field name="partner_id" string="Customer Name"/>
+                    <field name="code_product" string="Item no"/>
+                    <field name="name" string="Item Name"/>
+                    <field name="quantity" string="Qty"/>
+                    <field name="price_unit" string="Price"/>
+                    <field name="price_subtotal" string="Total Amount"/>
+                    <field name="discount" string="Discount"/>
+                    <field name="price_subtotal" string="Taxable Amt"/>
+                    <field name="l10n_ae_vat_amount" string="Tax Amount"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_account_move_line_filter" model="ir.ui.view">
+            <field name="name">Invoices</field>
+            <field name="model">account.move.line</field>
+            <field name="priority" eval="0" />
+            <field name="arch" type="xml">
+                <search string="Search Payments">
+                    <filter
+                        name="out_invoice_moves"
+                        string="Customer Invoice"
+                        domain="[('move_id.move_type', '=', 'out_invoice')]"
+                    />
+                    <filter
+                        name="out_refund_moves"
+                        string="Customer Credit Note"
+                        domain="[('move_id.move_type', '=', 'out_refund')]"
+                    />
+                    <separator />
+                    <filter
+                        name="in_invoice_moves"
+                        string="Vendor Bill"
+                        domain="[('move_id.move_type', '=', 'in_invoice')]"
+                    />
+                    <filter
+                        name="in_refund_moves"
+                        string="Vendor Credit Note"
+                        domain="[('move_id.move_type', '=', 'in_refund')]"
+                    />
+                    <separator />
+                    <filter name="group_partner_id" string="Customer" icon="terp-partner" context="{'group_by':'partner_id'}"/>
+                    <separator></separator>
+                    <filter string="Date" name="filter_date" date="date"/>
+                    <separator></separator>
+                    <field name="partner_id" />
+                    <field name="move_id" string="Invoice Number"/>
+                    <field name="ref"  string="Customer PO Number"/>
+                    <field name="name" string="Item Name"/>
+                    <field name="code_product"  string="Item No"/>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="action_move_line_form_tree" model="ir.actions.act_window">
+            <field name="name">Invoice Lines</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">account.move.line</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="account_move_line_tree_view"/>
+            <field name="domain">[('display_type','not in',['line_note','line_section']),('exclude_from_invoice_tab', '=', False),('move_id.move_type', 'in', ['out_invoice','in_invoice','out_refund','in_refund'])]</field>
+            <field name="search_view_id" ref="view_account_move_line_filter"/>
+        </record>
+
+        <menuitem id="menu_move_lines"
+            name="Customer Wise Invoice List"
+            action="action_move_line_form_tree"
+            parent="account_reports.account_reports_partners_reports_menu"
+            sequence="500"/>
+
+
+    </data>
+</odoo>

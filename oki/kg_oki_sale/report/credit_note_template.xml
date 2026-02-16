@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_report_credit_note_document">
+         <t t-call="web.external_layout">
+        <div style="font-family: sans-serif;margin:0px;">
+            <!-- <style>
+                .cust_tab {
+                height: 80px;
+                }
+                .noborder
+                {
+                border:none;
+                }
+                .nobottomborder
+                {
+                border-bottom: none;
+                }
+                .td_overflow
+                {
+                max-width: 60%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                }
+            </style> -->
+            <table border="0" width="80%" cellpadding="0" cellspacing="0" style="margin-top:1%;border-collapse:collapse;font-size:14px;margin-left:10%">
+            <tr>
+                <td width="20%"><img t-att-src="'/kg_oki_sale/static/img/credit_logo.JPG'" width="90%"/></td>
+                <td  width="80%"><table width="100%">
+                                <tr><td style="font-weight:bold"><h5><p t-esc="doc.company_id.name"/></h5></td></tr>
+                                <tr><td><span t-field="doc.company_id.street" /></td></tr>
+                                <tr><td>P.O Box<span t-field="doc.company_id.zip" /><span style="margin-left:1%"  t-field="doc.company_id.country_id.name" /></td></tr>
+                                <tr><td>Tel:<span t-field="doc.company_id.phone" /><span style="margin-left:1%">Fax:</span><span t-field="doc.company_id.fax" /></td></tr>
+                                <tr><td>Email:<span t-field="doc.company_id.email" /><span style="margin-left:1%">Website:</span><span t-field="doc.company_id.website" /></td></tr>
+                            </table></td>
+            </tr>
+            </table>
+            <br/>
+            <table width="80%"  style="border-collapse: collapse;border: 1px solid #484848;font-size:14px;margin-left:10%">
+                <tr>
+                    <td  style="font-size:12px;padding-left:1%;border-right: 1px solid #484848;font-weight: bold;" width="30%"><span t-esc="doc.partner_id.name"/></td>
+                    <td class="text-center" style="font-weight: bold;" width="30%"><h4>Tax Credit Note</h4></td>
+                    <td style="font-size:14px;padding-left:1% ;border-left: 1px solid #484848;" width="30%">Invoice No:<span t-esc="doc.name"/></td>
+                </tr>
+                 <tr>
+                    <td  style="font-size:14px;padding-left:1%;border-right: 1px solid #484848;" width="30%">PO Box:<span t-esc="doc.partner_id.zip"/></td>
+                    <td class="text-center" width="20%">TRN:<span t-esc="doc.company_id.vat"/></td>
+                    <td style="font-size:14px;padding-left:1% ;border-left: 1px solid #484848;" width="30%">Date of Invoice:<span t-esc="doc.invoice_date"/></td>
+                </tr>
+                 <tr>
+                    <td  style="font-size:14px;padding-left:1%;border-right: 1px solid #484848;" width="30%"><span t-esc="doc.partner_id.state_id.name"/>,<span t-esc="doc.partner_id.country_id.name"/></td>
+                    <td></td>
+                    <td style="border-left: 1px solid #484848;"></td>
+                </tr>
+                 <tr>
+                    <td  style="font-size:14px;padding-left:1%;border-right: 1px solid #484848;" width="30%"><span t-esc="doc.partner_id.phone"/>,<span t-esc="doc.partner_id.fax"/></td>
+                    <td></td>
+                    <td style="border-left: 1px solid #484848;"></td>
+                </tr>
+                 <tr>
+                    <td  style="font-size:14px;padding-left:1%;border-right: 1px solid #484848;" width="30%">Vat Reg No:<span t-esc="doc.partner_id.vat"/></td>
+                    <td style="border-bottom:none;"></td>
+                    <td style="border-left: 1px solid #484848;"></td>
+                </tr>
+            </table>
+            <table width="80%" style="border-collapse: collapse;font-weight: bold;border: 1px solid #484848;font-size:14px;margin-left:10%">
+                <thead>
+                    <tr style="background:#ddcfcf" >
+                        <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px">
+                            <span class="print-style">S.No</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:45mm;text-align:center;padding:3px">
+                            <span class="print-style">Item Description</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px">
+                            <span class="print-style">Unit</span>
+                        </th>
+                         <th style="border:1px solid #484848;width:10mm;text-align:center;padding:3px">
+                            <span class="print-style">Inv No</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:10mm;text-align:center;padding:3px">
+                            <span class="print-style">Qty</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:center;padding:3px">
+                            <span class="print-style">Unit Price</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:center;padding:3px">
+                            <span class="print-style">Taxable Amt</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:center;padding:3px">
+                            <span class="print-style">Tax%</span>
+                            <span class="print-style">Amt</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="i" t-value="1"/>
+                    <t t-set="qty" t-value="0"/>
+                    <t t-set="subtotal" t-value="0"/>
+                    <t t-set="vat_amt" t-value="0"/>
+                    <t t-foreach="doc.invoice_line_ids" t-as="line">
+                        <t t-if="not line.display_type">
+                            <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                <span t-esc="i"/>
+                                <t t-set="i" t-value="i+1"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                   <span class="print-style" t-field="line.name"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                     <span class="print-style" t-field="line.product_uom_id.name"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                     <!-- <span class="print-style" t-field="line.product_uom_id.name"/> -->
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                     <span class="print-style" t-field="line.quantity"/>
+                                      <t t-set="qty" t-value="qty+line.quantity"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.price_unit)"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                    <t t-set="subtotal" t-value="line.price_subtotal+subtotal"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                    <span t-esc="', '.join(map(lambda x: (x.description or x.name), line.tax_ids))" id="line_tax_ids"/>
+                                   <span t-esc="'{:,.2f}'.format(line.l10n_ae_vat_amount)"/>
+                                    <t t-set="vat_amt" t-value="vat_amt+line.l10n_ae_vat_amount"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </t>
+                    <t t-if="len(doc.invoice_line_ids)&lt;20">
+                        <tr t-foreach="range(25-len(doc.invoice_line_ids))" t-as="k" style="height: 20px" >
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                        </tr>
+                    </t>
+                    <tr class="nobottomborder" style="font-weight: bold;font-size:14px;">
+                                <td colspan="6" style="border-right:1px solid #484848;border-top:1px solid #484848;text-align:left;padding:5px">
+                                    Amount Chargeable (In Words)<br/>
+                                    <span style="font-size:14px" t-if="doc.currency_id" t-esc="doc.currency_id.amount_to_text(doc.amount_total)"/><br/>
+                                    VAT Amount (In Words)<br/>
+                                    <span style="font-size:14px" t-if="doc.currency_id" t-esc="doc.currency_id.amount_to_text(doc.amount_tax)"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;border-top:1px solid #484848;padding:5px">
+                                   Net Total
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;border-top:1px solid #484848;padding:5px" class="text-right">
+                                   <span style="font-size:14px" t-esc="'{:,.2f}'.format(doc.amount_total)"/>
+                                </td>
+                    </tr>
+                </tbody>
+            </table>
+             <br/><br/>
+            <table width="80%" style="border-collapse: collapse;font-weight: bold;font-size:13px;margin-left:10%">
+                <tr>
+                    <td width="30%" class="text-center">_______________________</td>
+                    <td width="30%" class="text-center">_______________________</td>
+                    <td width="30%" class="text-center">_______________________</td>
+                </tr>
+                <tr>
+                    <td width="30%" class="text-center">RECEIVER'S SIGNATURE</td>
+                    <td width="30%" class="text-center">AUTHORISED BY</td>
+                    <td width="30%" class="text-center">PREPARED BY</td>
+                </tr>
+            </table>
+            <br/>
+        </div>
+         </t>
+    </template>
+
+
+    <template id="report_credit_note">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_sale.report_report_credit_note_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_credit_note">
+        <t t-call="web.html_container">
+            <t t-set="is_pro_forma" t-value="True"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_sale.report_report_credit_note_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

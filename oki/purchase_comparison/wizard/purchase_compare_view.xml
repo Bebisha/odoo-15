@@ -1,0 +1,136 @@
+<odoo>
+    <record id="purchase_compare_tree" model="ir.ui.view">
+        <field name="name">purchase.compare.tree</field>
+        <field name="model">purchase.comparison.view</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="supplier_id"/>
+                 <field name="prv1_stock_value" sum="Total"/>
+                <field name="prv_stock_value" sum="Total"/>
+                <field name="cur_stock_value" sum="Total"/>
+                <field name="cur_stock" sum="Total"/>
+                <field name="open_order" sum="Total"/>
+                <field name="total_stock" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+        <record id="purchase_compare_monthly_tree_vertical" model="ir.ui.view">
+        <field name="name">purchase.compare.tree.monthly</field>
+        <field name="model">purchase.comparison.view</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="month"/>
+                <field name="cur_yr_2"  sum="Total"/>
+                <field name="cur_yr_1"  sum="Total"/>
+                <field name="cur_yr" sum="Total"/>
+            </tree>
+        </field>
+        </record>
+    <record id="purchase_compare_monthly_tree" model="ir.ui.view">
+        <field name="name">purchase.compare.tree.monthly</field>
+        <field name="model">purchase.comparison.view</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="supplier_id"/>
+                <field name="jan"/>
+                <field name="jan_p"/>
+                <field name="up_down_1"/>
+                <field name="feb"/>
+                <field name="feb_p"/>
+                <field name="up_down_2"/>
+                <field name="march"/>
+                <field name="march_p"/>
+                <field name="up_down_3"/>
+                <field name="april"/>
+                <field name="april_p"/>
+                <field name="up_down_4"/>
+                <field name="may"/>
+                <field name="may_p"/>
+                <field name="up_down_5"/>
+                <field name="june"/>
+                <field name="june_p"/>
+                <field name="up_down_6"/>
+                <field name="july"/>
+                <field name="july_p"/>
+                <field name="up_down_7"/>
+                <field name="aug"/>
+                <field name="aug_p"/>
+                <field name="up_down_8"/>
+                <field name="sept"/>
+                <field name="sept_p"/>
+                <field name="up_down_9"/>
+                <field name="oct"/>
+                <field name="oct_p"/>
+<!--                <field name="cur_year" attrs="{(}"/>-->
+                <field name="up_down_10"/>
+                <field name="nov"/>
+                <field name="nov_p"/>
+                <field name="up_down_11"/>
+                <field name="dec"/>
+                <field name="dec_p"/>
+                <field name="up_down_12"/>
+
+            </tree>
+        </field>
+    </record>
+    <record id="purchase_compare_quartly_tree" model="ir.ui.view">
+        <field name="name">purchase.compare.tree.quartly</field>
+        <field name="model">purchase.comparison.view</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="supplier_id"/>
+                <field name="q1_p"/>
+                <field name="q1"/>
+                <field name="up_down_q1"/>
+
+                <field name="q2_p"/>
+                <field name="q2"/>
+                <field name="up_down_q2"/>
+
+                <field name="q3_p"/>
+                <field name="q3"/>
+                <field name="up_down_q3"/>
+                 <field name="q4_p"/>
+                <field name="q4"/>
+
+                <field name="up_down_q4"/>
+
+            </tree>
+        </field>
+    </record>
+    <record id="purchase_compare_date_tree" model="ir.ui.view">
+        <field name="name">purchase.compare.tree.date</field>
+        <field name="model">purchase.comparison.view</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="supplier_id"/>
+                <field name="range_total"/>
+
+            </tree>
+        </field>
+    </record>
+
+     <record id="view_po_comp_search_id" model="ir.ui.view">
+        <field name="name">purchase.comparison.view.search</field>
+        <field name="model">purchase.comparison.view</field>
+        <field name="arch" type="xml">
+            <search>
+               <field name="supplier_id" optional="show" />
+<!--                <field name="date_inv" optional="show" />-->
+<!--                <field name="customer_det" optional="show" />-->
+                <group expand="1" string="Group By...">
+                    <filter string="current year values" name="cyr" domain="[('cur_stock_value','>', 0)]"/>
+                    <filter string="Previous year values" name="prv" domain="[('prv_stock_value','>', 0)]"/>
+                    <filter string="2 year back values" name="pyr2" domain="[('prv1_stock_value','>', 0)]"/>
+
+<!--                    <filter string="Current Year" name="current_year" domain="[]" context="{'group_by': 'cur_year'}"/>-->
+<!--                    <filter string="Customer" name="customer_det" domain="[]" context="{'group_by': 'customer_det'}"/>-->
+<!--                    <filter string="Date Invoice" name="date_inv" domain="[]"-->
+<!--                            context="{'group_by': 'date_inv'}"/>-->
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_report_pkl_document">
+         <t t-call="web.external_layout">
+        <div style="font-family: sans-serif;margin:0px;">
+            <style>
+                .cust_tab {
+                height: 80px;
+                }
+                .noborder
+                {
+                border:none;
+                }
+                .nobottomborder
+                {
+                border-bottom: none;
+                }
+                .td_overflow
+                {
+                max-width: 60%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                }
+            </style>
+
+                
+            <table border="0" width="80%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:Times New Roman;font-size:12px;margin-left:10%">
+            <tr><td><img t-att-src="'/kg_oki_sale/static/img/commercial_print.png'" width="100%"/></td></tr>
+            </table>
+            <table border="0" width="80%" cellpadding="0" cellspacing="0" style="margin-top:1%;border-collapse:collapse;;border: 1px solid #484848;margin-left:10%;;border-bottom:none">
+                    <tr>
+                        <td style="padding-left:1%">
+                            <table width="100%" style="border-collapse:collapse;font-size:14px;">
+                                <tr>
+                                    <td class="cust_tab">
+                                        <p style="font-size:15px;">
+                                                <b style="padding-top:2%">Seller/Exporter</b>
+                                                <br/>
+                                                <span t-field="doc.company_id.name"/>
+                                                <br/>
+                                                Warehouse No:
+<!--                                            <span t-field="doc.location_id.warehouse_id.name"/>-->
+                                                <br/>
+                                                <span t-field="doc.company_id.city"/>,
+                                                <span t-field="doc.company_id.state_id.name"/>
+                                                <span t-field="doc.company_id.country_id.name"/>
+                                                <br/>
+                                                Tel : <span t-field="doc.company_id.phone"/>
+                                                <br/>
+                                                Fax : <span t-field="doc.company_id.fax"/>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td style="text-align: left;vertical-align:top">
+                            <table width="100%" style="border-collapse:collapse;font-size:14px;padding-left:15%;">
+                                <tr style="height:100px">
+                                    <td class="noborder" style="vertical-align:top" width="100%" border="0">
+                                        <b >Packing List No:</b><br/>
+                                        <span t-field="doc.invoice_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="noborder" width="100%" border="0">
+                                        <b >Packing List Date:</b><br/>
+                                        <span t-field="doc.date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td style="text-align: left;vertical-align:top">
+                            <table width="100%" style="border-collapse:collapse;font-size:14px;padding-left:15%;">
+                               <tr style="height:100px">
+                                    <td class="noborder" style="vertical-align:top" width="100%" border="0">
+                                        <b >Currency:</b><br/>
+                                        <span t-field="doc.company_id.currency_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="noborder" width="100%" border="0">
+                                       <b >Terms:</b><br/>
+                                        <span t-field="doc.payment_term_id.name"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+            </table>
+
+            <table width="80%" style="border-collapse:collapse;;border: 1px solid #484848;margin-left:10%;border-bottom:none">
+                    <tr style="border-top:none">
+                        <th width="50%">
+                            <div >Consignee</div>
+                        </th>
+                        <th width="50%">
+                            <div >Buyer</div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td width="50%">
+                            <table  width="100%" style="margin-left:10%;font-size:14px" >
+                                <tr><td colspan="2" >
+                            <span t-field="doc.partner_id"
+                                  t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                              </td></tr>
+                              <tr><td>TRN:</td><td><span t-field="doc.partner_id.vat"/></td></tr>
+                               <tr><td>FAX:</td><td><span t-field="doc.partner_id.fax"/></td></tr>
+                              </table>
+
+                        </td>
+                        <td width="50%" style="vertical-align: top;">
+                            <table  width="100%"  style="margin-left:10%;font-size:14px" >
+                                <tr><td >
+                            <span t-field="doc.partner_id"
+                                  t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                              </td></tr>
+                              <tr><td>TRN:</td><td><span t-field="doc.partner_id.vat"/></td></tr>
+                               <tr><td>FAX:</td><td><span t-field="doc.partner_id.fax"/></td></tr>
+                              </table>
+
+                        </td>
+                    </tr>
+                </table>
+
+
+            <table  style="margin-left:5%;border-collapse: collapse;width:80%;font-weight: bold;border: 1px solid #484848;font-size:14px;margin-left:10%">
+                <thead>
+                    <tr  style="border-top:none">
+                        <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px">
+                            <span class="print-style">S.NO</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:40mm;text-align:left;padding:3px">
+                            <span class="print-style">ITEM DESCRIPTION</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:6mm;text-align:left;padding:3px">
+                            <span class="print-style">HS CODE</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:left;padding:3px">
+                            <span class="print-style">COO</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:10mm;text-align:center;padding:3px">
+                            <span class="print-style">TOTAL NO OF PKG</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:left;padding:3px">
+                            <span class="print-style">TOTAL WEIGHT</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="i" t-value="1"/>
+                    <t t-set="tot" t-value="0"/>
+                    <t t-set="tot_pkg" t-value="0"/>
+                    <t t-set="tot_weight" t-value="0"/>
+                    <t t-foreach="doc.line_ids" t-as="line">
+                            <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                    <span t-esc="i"/>
+                                    <t t-set="i" t-value="i+1"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.category"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.hs_code"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span class="print-style" t-field="line.coo"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span class="print-style" t-field="line.no_of_pkg"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span class="print-style" t-field="line.total_weight"/>
+                                </td>
+                            </tr>
+                    </t>
+                     <t t-if="len(doc.line_ids)&lt;20">
+                        <tr t-foreach="range(20-len(doc.line_ids))" t-as="k" style="height: 20px" >
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                        </tr>
+                    </t>
+                            <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                                <td colspan="5" style="border-left:1px solid #484848;border-top:1px solid #484848;border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span class="print-style" t-field="doc.total_pkg"/>
+                                </td>
+                                <td style="border-top:1px solid #484848;border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span class="print-style" t-field="doc.total_weight"/>
+                                </td>
+                            </tr>
+                </tbody>
+            </table>
+            <br/>
+            <table width="80%" style="margin-left:10%">
+                <tr style="font-weight: normal;font-size:12px;height: 30px">
+                        <td>Authorized Name</td>
+                    </tr>
+                    <tr style="font-weight: normal;font-size:12px;height: 30px">
+                        <td>Authorized Signature</td>
+                    </tr>
+            </table>
+            <div class="footer">
+            <table border="0" width="80%" cellpadding="0" cellspacing="0" style="margin-top:2%;border-collapse:collapse;font-family:Times New Roman;font-size:12px;margin-left:10%">
+            <tr><td><img t-att-src="'/kg_oki_sale/static/img/footer.png'" width="100%"/></td></tr>
+            </table>
+                </div>
+        </div>                   
+         </t>
+    </template>
+
+
+    <template id="report_report_pkl_rep">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_accounting.report_report_pkl_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_pkl">
+        <t t-call="web.html_container">
+            <t t-set="is_pro_forma" t-value="True"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_accounting.report_report_pkl_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

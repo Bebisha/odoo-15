@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_quick_search,quick_search,model_quick_search,base.group_user,1,1,1,1
+access_quick_search_purchase_line,quick_search_purchase_line,model_quick_search_purchase_line,base.group_user,1,1,1,1
+access_quick_search_inv_line,quick_search_inv_line,model_quick_search_inv_line,base.group_user,1,1,1,1
+access_quick_search_line,quick_search_line,model_quick_search_line,base.group_user,1,1,1,1
+access_quick_search_git_line,quick_search_git_line,model_quick_search_git_line,base.group_user,1,1,1,1
+access_quick_search_lot_line,quick_search_lot_line,model_quick_search_lot_line,base.group_user,1,1,1,1

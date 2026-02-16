@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="kg_mobile_pos" model="ir.ui.view">
+            <field name="name">Klystron - Mobile POS</field>
+            <field name="type">qweb</field>
+            <field name="key">website.kg_mobile_pos</field>
+            <field name="arch" type="xml">
+                <t name="Mobile POS" t-name="website.kg_mobile_pos">
+                    <t t-call="website.layout">
+                        <div id="wrap" class="oe_structure oe_empty">
+                            <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;0,700;0,800;0,900;1,600;1,700;1,800&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"/>
+                            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"/>
+                            <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.0/dist/jquery.min.js"/>
+                            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"/>
+                            <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+                            <section
+                                    class="kgMobilePOSSection1 s_cover parallax s_parallax_is_fixed bg-black-50 pb96 o_colored_level pt192"
+                                    data-scroll-background-ratio="1" data-snippet="s_cover" data-name="Cover"
+                                    style="background-image: none;">
+                                <span class="s_parallax_bg oe_img_bg"
+                                      style="background-image: url('/kg_website/static/src/img/mobile-pos/mainBG.jpg'); background-position: 50% 0;"/>
+                                <div class="o_we_bg_filter bg-black-50"/>
+                                <div class="s_allow_columns container">
+                                    <h1 style="text-align: center;">
+                                        <font style="font-size: 56px; font-weight: bold;">Unleash the Power of Sales -
+                                            Anywhere, Anytime with Klystron's Mobile POS!
+                                        </font>
+                                        <br/>
+                                    </h1>
+                                    <p class="lead" style="text-align: center;font-size: 32px;">It's time to say goodbye
+                                        to bulky cash registers and hello to effortless transactions! Klystron's mobile
+                                        POS (mPOS) solution puts the power of a point-of-sale system right in your
+                                        pocket.
+                                    </p>
+                                    <p style="text-align: center;" data-original-title="" title=""
+                                       aria-describedby="tooltip249589">
+                                        <a class="btn btn-primary mb-2" href="/contactus" data-original-title=""
+                                           title="" aria-describedby="popover931590">Learn More&amp;nbsp;
+                                        </a>
+                                        <br/>
+                                    </p>
+                                </div>
+                            </section>
+                            <section class="kg-mobile-pos-section-2 s_three_columns pt32 pb32 o_colored_level"
+                                     data-vcss="001" data-snippet="s_three_columns" data-name="Columns"
+                                     style="background-image: none;">
+                                <div class="container text-center">
+                                    <h2 style="font-weight:700;">What can Klystron's mPOS do for you?</h2>
+                                    <br/>
+                                    <div class="row d-flex align-items-stretch">
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/mobile-pos/14.jpg" alt=""
+                                                     loading="lazy" data-original-id="251"
+                                                     data-original-src="/web/image/website.library_image_11"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip621466"/>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/mobile-pos/15.jpg" alt=""
+                                                     loading="lazy" data-original-id="252"
+                                                     data-original-src="/web/image/website.library_image_13"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip791719"/>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/mobile-pos/16.jpg" alt=""
+                                                     loading="lazy" data-original-id="253"
+                                                     data-original-src="/web/image/website.library_image_07"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip209876"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row d-flex align-items-stretch">
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/mobile-pos/17.jpg" alt=""
+                                                     loading="lazy" data-original-id="253"
+                                                     data-original-src="/web/image/website.library_image_07"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip209876"/>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100 rounded"
+                                                 style="border-radius: 1px !important;">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/mobile-pos/18.jpg" alt=""
+                                                     loading="lazy" data-original-id="253"
+                                                     data-original-src="/web/image/website.library_image_07"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip209876"/>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100 rounded"
+                                                 style="border-radius: 1px !important;">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/mobile-pos/19.jpg" alt=""
+                                                     loading="lazy" data-original-id="253"
+                                                     data-original-src="/web/image/website.library_image_07"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip209876"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section
+                                    class="s_call_to_action o_cc o_cc3 pt48 pb24 o_colored_level oe_img_bg o_bg_img_center"
+                                    data-snippet="s_call_to_action" data-name="Call to Action"
+                                    style="background-image: url(&quot;/kg_website/static/src/img/contactus/mainContactus.png&quot;);"
+                                    data-original-id="729"
+                                    data-original-src="/kg_website/static/src/img/contactus/mainContactus.png"
+                                    data-mimetype="image/png" data-resize-width="1167" data-gl-filter="custom"
+                                    data-filter-options="{&quot;brightness&quot;:&quot;-40&quot;}">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="pb16 o_colored_level col-lg-9">
+                                            <h3 style="text-align: center;">
+                                                <strong>Discover your digital future Now!</strong>
+                                            </h3>
+                                        </div>
+                                        <div class="pt8 o_colored_level col-lg-3">
+                                            <p style="text-align: center;" data-original-title="" title=""
+                                               aria-describedby="tooltip585242">
+                                                <a class="btn btn-primary btn-lg mb-2 o_default_snippet_text"
+                                                   href="/contactus">Contact Us
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="pt32 pb32 kg-mobile-pos-img-section kg-mobile-pos-img-section-lg">
+                                <div class="text-center">
+                                    <br/>
+                                    <h2>WHY KLYSTRON'S MPOS IS THE PERFECT SOLUTION FOR YOU</h2>
+                                    <br/>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <img src="/kg_website/static/src/img/mobile-pos/mPos.png" loading="lazy"/>
+                                        </div>
+                                        <div class="col-8">
+                                            <div class="row col-12">
+                                                <div class="col-6">
+                                                    <div class="box-card">
+                                                        <h3>Increased mobility and flexibility</h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="box-card">
+                                                        <h3>Faster checkout times</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row col-12">
+                                                <div class="col-6">
+                                                    <div class="box-card">
+                                                        <h3>Improved customer satisfaction</h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="box-card">
+                                                        <h3>Enhanced customer loyalty</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="pt32 pb32 kg-mobile-pos-img-section kg-mobile-pos-img-section-sm">
+                                <div class="text-center">
+                                    <br/>
+                                    <h2>WHY KLYSTRON'S MPOS IS THE PERFECT SOLUTION FOR YOU?</h2>
+                                    <br/>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="box-card">
+                                                <h3>Increased mobility and flexibility</h3>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="box-card">
+                                                <h3>Faster checkout times</h3>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="box-card">
+                                                <h3>Improved customer satisfaction</h3>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="box-card">
+                                                <h3>Enhanced customer loyalty</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section
+                                    class="s_call_to_action o_cc o_cc3 pt48 pb24 o_colored_level oe_img_bg o_bg_img_center"
+                                    data-snippet="s_call_to_action" data-name="Call to Action"
+                                    style="background-image: url(&quot;/kg_website/static/src/img/contactus/mainContactus.png&quot;);"
+                                    data-original-id="729"
+                                    data-original-src="/kg_website/static/src/img/contactus/mainContactus.png"
+                                    data-mimetype="image/png" data-resize-width="1167" data-gl-filter="custom"
+                                    data-filter-options="{&quot;brightness&quot;:&quot;-40&quot;}">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="pb16 o_colored_level col-lg-9">
+                                            <h3 style="text-align: center;">
+                                                <strong>Ready to unlock the power of mobile selling ?</strong>
+                                            </h3>
+                                        </div>
+                                        <div class="pt8 o_colored_level col-lg-3">
+                                            <p style="text-align: center;" data-original-title="" title=""
+                                               aria-describedby="tooltip585242">
+                                                <a class="btn btn-primary btn-lg mb-2 o_default_snippet_text"
+                                                   href="/contactus">Contact Us
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+        <record id="kg_mobile_pos_page" model="website.page">
+            <field name="is_published">True</field>
+            <field name="url">/mobile-pos</field>
+            <field name="view_id" ref="kg_mobile_pos"/>
+            <field name="track">True</field>
+        </record>
+    </data>
+</odoo>

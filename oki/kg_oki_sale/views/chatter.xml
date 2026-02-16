@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="chatter_box" inherit_id="mail.chatter_composer">
+        <xpath expr="//div[contains(@class,'o_chatter')]" position="attributes">
+            <attribute name="style">width:80%;float:left;</attribute>
+        </xpath>
+<!--        <xpath expr="//div[contains(@class,'o_chatter_sidebar')]" position="attributes">-->
+<!--            <attribute name="style">width:20%;float:right;</attribute>-->
+<!--        </xpath>-->
+    </template>
+</odoo>

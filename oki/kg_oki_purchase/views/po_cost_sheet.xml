@@ -1,0 +1,181 @@
+<odoo>
+    <data>
+
+        <record id="view_cost_sheet_filter" model="ir.ui.view">
+            <field name="name">po.cost.sheet</field>
+            <field name="model">po.cost.sheet</field>
+            <field name="arch" type="xml">
+                <search string="Search">
+                    <field name="name"/>
+                    <field name="git_ids" string="GIT"/>
+                    <field name="picking_type_id"/>
+                    <field name="cost_lines" string="Receipt" filter_domain="[('cost_lines.grv_no', 'ilike', self)]"/>
+                    <group expand="0" string="Group By">
+                        <filter name="group_by_deliver" string="Delivered To" domain="[]"
+                                context="{'group_by': 'picking_type_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="po_cost_sheet_preview">
+            <field name="name">Cost Sheet Tree</field>
+            <field name="model">po.cost.sheet</field>
+            <field name="arch" type="xml">
+                <tree string="Cost Sheet Tree">
+                    <field name="name"/>
+                    <field name="git_ids" widget="many2many_tags"/>
+                    <field name="picking_type_id"/>
+                    <field name="date"/>
+                    <field name="company_id"/>
+                    <field name="state"/>
+                    <!--                    <field name="boe_no"/>-->
+                    <!--                    <field name="location_id"/>-->
+                </tree>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="po_cost_sheet_form">
+            <field name="name">Cost Sheet</field>
+            <field name="model">po.cost.sheet</field>
+            <field name="arch" type="xml">
+                <form string="PO Cost Sheet Form">
+                    <header>
+                        <button name="action_confirm" string="Confirm"
+                                attrs="{'invisible':[('state','in',['confirmed','cancel'])]}"
+                                type="object" class="btn-primary"/>
+                        <button name="action_view_cancel" string="Cancel" type="object"
+                                class="oe_stat_button"
+                                attrs="{'invisible': [('state', '!=','draft')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,cancel" readonly="1"/>
+                    </header>
+                    <sheet>
+                        <field name="git_ids" invisible="1"/>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" name="view_git" type="object"
+                                    icon="fa-sign-in">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">GIT</span>
+                                </div>
+                            </button>
+                            <button name="action_view_landed_cost" type="object"
+                                    class="oe_stat_button" icon="fa-arrows-v"
+                                    attrs="{'invisible': [('state', '=', 'draft')]}">
+                                <field name="landed_cost_count" widget="statinfo" string="Landed Cost"/>
+                            </button>
+
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+
+                                <field name="git_ids" widget="many2many_tags" force_save="1"
+                                       attrs="{'readonly':[('state','!=','draft')]}"
+                                       options="{'no_edit': True, 'no_create': True}"
+                                       domain="[('id', 'in', not_confirm_git)]"/>
+                                <field name="boe_no" invisible="1" force_save="1"
+                                       attrs="{'readonly':[('state','!=','draft')]}"
+                                       domain="[('id', 'in', not_confirm_boe)]"
+                                       options="{'no_edit': True, 'no_create': True}"/>
+                                <field name="not_confirm_boe" widget="many2many_tags" invisible="1"/>
+                                <field name="not_confirm_git" widget="many2many_tags" invisible="1"/>
+                                <field name="picking_type_id" domain="[('code', '=', 'incoming')]"
+                                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+
+                                <field name="currency_id" string="Company Currency" readonly="1" force_save="1"
+                                       attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="spilt_cost_manually" force_save="1"
+                                       attrs="{'readonly':[('state','!=','draft')]}"/>
+                            </group>
+                            <group>
+                                <field name="date" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="location_id" invisible="1" force_save="1"
+                                       attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="company_id" invisible="1" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="secondary_currency_id" force_save="1"
+                                       attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="po_boe_type" readonly="1"/>
+                                <field name="po_boe_no" readonly="1"/>
+                                <field name="total_usd_amount" invisible="1"/>
+                                <field name="total_aed_amount" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Line Items">
+                                <field name="cost_lines" widget="one2many_list"
+                                       attrs="{'readonly':[('state','!=','draft')]}"
+                                       context="{'default_boe_no': boe_no}">
+                                    <tree string="Line Items" editable="bottom">
+                                        <field name="cost_sheet" invisible="1"/>
+                                        <field name="grv_no" required="1"
+                                               domain="[('boe_id','=',boe_no), ('picking_type_code','=','incoming'),('state','=','done')]"/>
+                                        <field name="part_no" optional="show"/>
+                                        <field name="boe_no" invisible="1"/>
+                                        <field name="product_id" required="1"/>
+                                        <field name="name" optional="show"/>
+                                        <field name="warehouse_id"/>
+                                        <field name="qty" required="1"/>
+                                        <field name="currency_id"/>
+                                        <field name="price" force_save="1" string="Price" readonly="1"
+                                               sum="Total Price"/>
+                                        <field name="usd_currency_id" invisible="1"/>
+                                        <field name="usd_org_cost" string="USD Cost" readonly="1" force_save="1"
+                                               sum="Total USD Cost"/>
+                                        <field name="usd_cost" string="Amount" readonly="1" force_save="1"
+                                               sum="Total USD Amount"
+                                               optional="hide"/>
+                                        <field name="aed_price" string="AED Cost" optional="hide" sum="Total AED Cost"/>
+                                        <field name="aed_cost" optional="show" sum="Total AED Amount"/>
+                                        <field name="import_cost" optional="show"/>
+                                        <field name="total_cost" optional="show" sum="Total Cost"/>
+                                        <field name="total_amount" optional="show" sum="Total Amount"/>
+                                        <field name="landed_cost"
+                                               attrs="{'readonly':[('parent.spilt_cost_manually','=',False)]}"
+                                               optional="show" sum="Total"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                        <notebook>
+                            <page string="Service Supplier Details">
+                                <field name="supplier_lines" widget="one2many_list"
+                                       attrs="{'readonly':[('state','!=','draft')]}">
+                                    <tree string="Service Suppliers" editable="bottom">
+                                        <field name="sup_cost_id" invisible="1"/>
+                                        <field name="supplier_id" context="{'is_shipping':True}"
+                                               domain="[('is_shipping_partner','=',True)]"/>
+                                        <field name="product_id" required="1" domain="[('landed_cost_ok','=',True)]"/>
+                                        <field name="name" required="1"/>
+                                        <field name="amount"/>
+                                    </tree>
+                                </field>
+                                <group>
+                                    <group></group>
+                                    <group class="oe_subtotal_footer oe_right">
+                                        <field name="service_total" nolabel="1" colspan="2"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="po_cost_sheet_menu_action" model="ir.actions.act_window">
+            <field name="name">Cost Sheet</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">po.cost.sheet</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create The First Cost Sheet</p>
+            </field>
+        </record>
+        <menuitem id="po_cost_sheet_menu" parent="purchase.menu_procurement_management" name="Cost Sheet"
+                  action="po_cost_sheet_menu_action" sequence="12"/>
+    </data>
+</odoo>

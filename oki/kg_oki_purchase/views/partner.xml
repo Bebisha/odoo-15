@@ -1,0 +1,21 @@
+<odoo>
+    <data>
+
+        <record id="view_category_property_vendor_form_inh" model="ir.ui.view">
+            <field name="name">partner.over.credit.limit.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_partner_property_form"/>
+            <field name="arch" type="xml">
+                <field name="property_supplier_payment_term_id" position="after">
+                    <field string="Shipping Vendor"  name="is_shipping_partner" />
+                    <field string="Ship to Vendor"  name="is_ship_to_partner" />
+                    <field name="is_partner_oki"/>
+                    <field name="is_llc"/>
+                    <field name="vendor_contacts" string="Vendor level Contact" widget="many2many_tags" context="{'default_parent_id': active_id}"/>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

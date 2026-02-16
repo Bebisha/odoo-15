@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="shipment_advice_summery_form" model="ir.ui.view">
+		<field name="name">shipment.advice.summary.form</field>
+		<field name="model">shipment.advice.summary</field>
+		<field name="arch" type="xml">
+			<form string="Shipment Advice" class="o_purchase_advice">
+<!-- 				<header>
+					<button name="action_confirm" class="oe_highlight" states="draft" string="Confirm" type="object"/>
+					<button name="action_done" states="open" class="oe_highlight" string="Close" type="object"
+					        confirm="A receipt will be created for the products that are inspected. Are you sure to continue?"/>
+					<button name="action_create_invoice" states="done" string="Create Invoice" type="object"/>
+					<button name="action_cancel" states="draft,open,done" string="Cancel" type="object"/>
+					<button name="action_reset" states="cancel" string="Reset to Draft" type="object"/>
+					<field name="state" widget="statusbar" statusbar_visible="draft,open,done" readonly="1"/>
+				</header> -->
+				<sheet>
+<!-- 					<div class="oe_button_box" name="button_box">
+						<button class="oe_stat_button" name="action_view_stock_moves" type="object"
+						        icon="fa-exchange" attrs="{'invisible': [('state', '!=', 'done')]}">
+							<div class="o_field_widget o_stat_info">
+								<span class="o_stat_text">Stock Moves</span>
+							</div>
+						</button>
+						<button class="oe_stat_button" name="action_view_pickings" type="object"
+						        icon="fa-truck" attrs="{'invisible': [('state', 'not in', ('open', 'done'))]}">
+							<div class="o_field_widget o_stat_info">
+								<span class="o_stat_text">Receipts</span>
+							</div>
+						</button>
+						<button class="oe_stat_button" name="action_view_purchase" type="object"
+						        icon="fa-credit-card" attrs="{'invisible': [('state', 'not in', ('open', 'done'))]}">
+							<div class="o_field_widget o_stat_info">
+								<span class="o_stat_text">Purchases</span>
+							</div>
+						</button>
+						<button class="oe_stat_button" name="action_view_invoices" type="object"
+						        icon="fa-money" attrs="{'invisible': [('state', 'not in', ('open', 'done'))]}">
+							<div class="o_field_widget o_stat_info">
+								<span class="o_stat_text">Vendor Bills</span>
+							</div>
+						</button>
+					</div> -->
+
+					<div class="oe_title">
+						<span class="o_form_label">Shipment Advice Summary</span>
+						<h1>
+							<field name="shipment_id" readonly="1"/>
+						</h1>
+					</div>
+					<group>
+						<group>
+							<field name="product_id"  readonly="1"/>
+							<field name="product_packaging_id"  readonly="1" invisible="1"/>
+							<!-- <field name="company_id" groups="base.group_multi_company"
+							       attrs="{'readonly': [('state','!=', 'draft')]}"/>
+							<field name="departure_date" attrs="{'readonly': [('state','!=', 'draft')]}"/>
+							<field name="arrival_date" required="1" attrs="{'readonly': [('state','!=', 'draft')]}"/>
+							<field name="expected_date"  attrs="{'readonly': [('state','!=', 'draft')]}"/> -->
+							<field name="scrapped_package_qty"/>
+							<field name="reason"/>
+						</group>
+						<group>
+							<field name="shipped_packaging_qty"  readonly="1"/>
+							<field name="received_packaging_qty"   force_save="1" />
+							<field name="inspected_qty"   force_save="1"  invisible="1"/>
+							<field name="inspection_status" invisible="1"/>
+						</group>
+					</group>
+					<notebook>
+						<page string="BOE Reference and Expiry" name="products">
+							<field name="summary_lines" attrs="{'readonly':[('inspection_status','=','inspected')]}">
+								<tree string="Shipment products" editable="bottom">
+									<field name="product_id"/>
+									<field name="lot_name" string="BOE Reference" force_save="1"/>
+									<field name="qty_done" />
+									<field name="inspected_qty"  invisible="1" attrs="{'readonly':[('parent.inspection_status','=','inspected')],'column_invisible':[('parent.inspection_status','!=','inspecting')]}"/>
+									<field name="remaining_qty" invisible="1"/>
+									<field name="expiry_date" />
+									<!-- <field name="lot_id" domain="[('product_id','=',product_id)]"/> -->
+									<field name="production_date" />
+
+									<!-- <field name="purchase_id" options="{'no_edit': True, 'no_create': True}"
+									       attrs="{'readonly': [('state','!=', 'draft')]}"/>
+									<field name="purchase_line_id" options="{'no_edit': True, 'no_create': True}"
+									       attrs="{'readonly': [('state','!=', 'draft')]}"/>
+									<field name="product_packaging_id" options="{'no_edit': True, 'no_create': True}"
+									       attrs="{'readonly': [('state','!=', 'draft')]}"/>
+									<field name="open_packaging_qty" force_save="1"/>
+									<field name="shipped_packaging_qty"
+									       attrs="{'readonly': [('state','!=', 'draft')]}"/>
+									<field name="received_packaging_qty" readonly="1"/>
+									<field name="inspected_packaging_qty"
+									       attrs="{'readonly': [('state','not in', ('draft', 'open'))]}"/>
+									<field name="is_inspected"/> -->
+									<!-- <field name="state" invisible="1"/> -->
+								</tree>
+							</field>
+						</page>
+					</notebook>
+				</sheet>
+			</form>
+		</field>
+	</record>
+
+
+
+<!--	<record id="shipment_advice_form1" model="ir.ui.view">-->
+<!--		<field name="name">shipment.advice.form</field>-->
+<!--		<field name="model">shipment.advice</field>-->
+<!--		<field name="arch" type="xml">-->
+<!--			<form string="Shipment Advice" class="o_purchase_advice">-->
+<!--				<header>-->
+					<!-- <field name="invoice_status" invisible="1"/>
+					<button name="action_confirm" class="oe_highlight" states="draft" string="Confirm" type="object"/> -->
+<!--					<button name="inspection_confirm" string="Confirm" class="oe_highlight" type="object"></button>-->
+					<!-- <button name="action_done" states="open" class="oe_highlight" string="Close" type="object"
+					        confirm="A receipt will be created for the products that are inspected. Are you sure to continue?"/>
+					<button name="action_create_invoice" attrs="{'invisible': [('invoice_status', '=', False)]}"  string="Create Invoice" type="object"/>
+					<button name="action_cancel" states="draft,open,done" string="Cancel" type="object"/>
+					<button name="action_reset" states="cancel" string="Reset to Draft" type="object"/>
+					<field name="state" widget="statusbar" statusbar_visible="draft,open,done" readonly="1"/> -->
+<!--				</header>-->
+<!--				<sheet>-->
+
+<!--					<div class="oe_title">-->
+<!--						<span class="o_form_label">Shipment Advice</span>-->
+<!--						<h1>-->
+<!--							<field name="name" readonly="1"/>-->
+<!--						</h1>-->
+<!--					</div>-->
+<!--					<notebook>-->
+<!--						<page string="Shipment Summary" name="summary">-->
+<!--							<field name="shipment_summary_lines" >-->
+<!--								<tree string="Shipment Advice Summary">-->
+<!--									<field name="product_id" readonly="1"/>-->
+<!--									<field name="product_packaging_id" readonly="1"/>-->
+<!--									<field name="shipped_packaging_qty" readonly="1" force_save="1"/>-->
+<!--									<field name="received_packaging_qty" force_save="1"/>-->
+<!--									&lt;!&ndash; <field name="inspected_qty" force_save="1"/> &ndash;&gt;-->
+<!--									<field name="scrapped_package_qty"/>-->
+<!--									<field name="reason" />-->
+
+<!--								</tree>-->
+<!--							</field>-->
+<!--							<field name="notes" class="oe_inline" placeholder="Additional notes ..."/>-->
+<!--							<div class="oe_clear"/>-->
+<!--						</page>-->
+<!--					</notebook>-->
+<!--				</sheet>-->
+
+<!--			</form>-->
+<!--		</field>-->
+<!--	</record>-->
+
+
+<!-- 	<record id="view_shipment_advice_filter" model="ir.ui.view">
+		<field name="name">shipment.advice.summary</field>
+		<field name="model">shipment.advice.summary</field>
+		<field name="arch" type="xml">
+			<search string="Search Shipment Advice">
+				<field name="name" string="Shipment Advice"
+				       filter_domain="['|', '|', ('name', 'ilike', self), ('shipment_no', 'ilike', self), ('bill_no', 'ilike', self)]"/>
+				<field name="user_id"/>
+				<filter name="my_shipment_advices" string="My Shipments" domain="[('user_id', '=', uid)]"/>
+				<separator/>
+				<filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+				<filter string="Open" name="open" domain="[('state', '=', 'open')]"/>
+				<filter string="Closed" name="done" domain="[('state', '=', 'done')]"/>
+				<filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+				<separator/>
+				<filter name="departure_date" string="Departure Date" date="departure_date"/>
+				<filter name="arrival_date" string="Arrival Date" date="arrival_date"/>
+				<group expand="0" string="Group By">
+					<filter string="Status" name="user" domain="[]" context="{'group_by': 'state'}"/>
+					<filter string="Responsible User" name="user" domain="[]" context="{'group_by': 'user_id'}"/>
+					<filter string="Company" name="company_wise" domain="[]" context="{'group_by': 'user_id'}"
+					        groups="base.group_multi_company"/>
+				</group>
+			</search>
+		</field>
+	</record> -->
+
+	<record id="shipment_advice_summary_tree" model="ir.ui.view">
+		<field name="name">shipment.advice.tree</field>
+		<field name="model">shipment.advice.summary</field>
+		<field name="priority" eval="1"/>
+		<field name="arch" type="xml">
+			<tree string="Shipment Advice" default_order="id desc">
+				<field name="shipment_id" string="Reference" readonly="1"/>
+				<field name="product_id"/>
+				<field name="product_packaging_id"/>
+				<field name="shipped_packaging_qty"/>
+				<field name="received_packaging_qty"/>
+				<field name="state"/>
+			<!-- 	<field name="company_id" readonly="1" options="{'no_create': True}"
+				       groups="base.group_multi_company" optional="show"/>
+				<field name="user_id" optional="show"/>
+				<field name="shipment_no" optional="show"/>
+				<field name="container_no" optional="show"/>
+				<field name="bill_no" optional="show"/>
+				<field name="state"/> -->
+			</tree>
+		</field>
+	</record>
+
+	<record id="shipment_advs_summary_action" model="ir.actions.act_window">
+		<field name="name">Shipment Advice Summary</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">shipment.advice.summary</field>
+		<field name="view_mode">tree,form</field>
+		<field name="view_id" ref="shipment_advice_summary_tree"/>
+		<field name="domain">[]</field>
+		<!-- <field name="search_view_id" ref="view_shipment_advice_filter"/> -->
+		<field name="context">{}</field>
+		<field name="help" type="html">
+			<p class="o_view_nocontent_smiling_face">
+				There is no shipment advice summary to show. Let's create one!
+			</p>
+		</field>
+	</record>
+
+
+<!--	<menuitem id="shipment_advs_smry_menu" name="Shipment Advice Summary" sequence="21"-->
+<!--	          parent="kg_sarya_inventory.shipment_advice_root_menu"-->
+<!--	          action="shipment_advs_summary_action" groups="stock.group_stock_manager,stock.group_stock_user"/>-->
+
+</odoo>

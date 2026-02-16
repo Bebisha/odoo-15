@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <template id="custom_report_invoice_document" inherit_id="account.report_invoice_document">
+
+        <xpath expr="//p[@name='incoterm']" position="after">
+            <div>
+                <br/>
+                <br/>
+                <br/>
+                <center><p>*** This invoice is electronically generated and does not need a signature. ***</p></center>
+            </div>
+        </xpath>
+    </template>
+</odoo>

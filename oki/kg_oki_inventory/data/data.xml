@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="warehose_fze" model="stock.warehouse">
+            <field name="name">FZE Warehouse</field>
+            <field name="code" >FZE</field>
+        </record>
+
+        <record id="warehose_third_party" model="stock.warehouse">
+            <field name="name">Third Party Warehouse</field>
+            <field name="code" >TPW</field>
+            <field name="is_third_party" >True</field>
+        </record>
+    </data>
+</odoo>

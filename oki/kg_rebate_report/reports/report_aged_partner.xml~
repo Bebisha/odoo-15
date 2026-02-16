@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="costwise_report_documents">
+        <t t-call="web.html_container">
+            <div class="header">
+                    <div class="row mb8">
+                        <div class="col-6">
+                            <img width="50%" t-att-src="logo" alt="Logo"/>
+                        </div>
+                        <div class="col-6 text-right mb4">
+                            <div name="company_address" class="float-right mb4">
+                                <span t-esc="company_details"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h2 align="center">
+                    <span >REBATE</span>
+                    <br/>
+<!--                    <span style="font-size:15px;" t-if="appointments">AS OF :-->
+<!--                        <span t-esc="date_end"/>-->
+<!--                    </span>-->
+                </h2>
+
+<!--                <div class="row">-->
+<!--                    <div class="col-6 text-right mb4">-->
+<!--                        <div name="company_address">-->
+<!--                            <span t-esc="company_details" style="font-size:11px;width:100%"></span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                </div>-->
+
+<!--                <div class="row">-->
+<!--                    <table class="table table-condensed" style="font-size:11px;width:100%">-->
+<!--                         <tbody>-->
+<!--                            <tr style="font-size:10px;">-->
+<!--                                <td colspan="4">-->
+<!--                                    <span t-esc="date_end"/>-->
+<!--                                </td>-->
+<!--                                <td colspan="4">-->
+<!--                                    <strong>Prepared by :</strong>-->
+<!--                                    <span t-esc="user.name"/>-->
+<!--                                </td>-->
+<!--                            </tr>-->
+<!--                         </tbody>-->
+<!--                    </table>-->
+<!--                </div>-->
+
+<!--                <t t-set="total" t-value="total+price_subtotal_total" />-->
+<!--            </div>-->
+            <!--            </t>-->
+        </t>
+    </template>
+</odoo>

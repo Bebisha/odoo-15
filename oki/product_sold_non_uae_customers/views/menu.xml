@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu Action -->
+    <record id="product_sold_details_wizard_action" model="ir.actions.act_window">
+        <field name="name">Non UAE Customer Sales</field>
+        <field name="res_model">product.details</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="product_sold_details_menu_id"
+              action="product_sold_details_wizard_action"
+              parent="account.account_reports_management_menu"
+              sequence="0" name="Non UAE Customer Sales"/>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <!-- wizard view -->
+        <record id="sales_wizard_view" model="ir.ui.view">
+            <field name="name">Sales Wizard</field>
+            <field name="model">reorder.report.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+<!--                        <field name="product_category" required="1"/>-->
+                        <field name="supplier_id" options="{'no_create': True}" domain="[('supplier_rank','&gt;', 0),('parent_id', '=', False)]"/>
+                        <field name="brand_id" options="{'no_create': True}"  widget="many2many_tags"/>
+                    </group>
+                    <group>
+                        <group name="main_info">
+                            <field name="date_from" required="1"/>
+                        </group>
+                        <group name="date_to">
+                            <field name="date_to" required="1"/>
+                        </group>
+                    </group>
+                    <!--                        <field name="date_start" invisible="1"/>-->
+                    <!--                        <field name="date_end" string="As on"/>-->
+                    <!--                        <field name="period_length"/>-->
+                    <!--                        <field name="currency_id" invisible="1"/>-->
+                    <!--                        <field name="change_currency_rate" invisible="1"/>-->
+                    <!--                        <field name="new_currency_id" attrs="{'invisible': [('change_currency_rate', '=', False)]}"/>-->
+                    <!--                        <field name="currency_symbol" invisible="1"/>-->
+                    <!--                        <field name="currency_new_symbol" invisible="1"/>-->
+                    <!--                        <field name="currency_rate" attrs="{'invisible': [('change_currency_rate', '=', False)]}"/>-->
+                    <!--                    </group>-->
+                    <!--                    <group name="aging_report">-->
+                    <!--                        <field name="show_aging_buckets" invisible="0"/>-->
+                    <!--                    </group>-->
+                    <!--                    <group name="multiple_partners">-->
+                    <!--                        <field name="filter_partners_non_due" invisible="1"/>-->
+                    <!--                    </group>-->
+                    <footer>
+<!--                        <button name="print_xlsx" string="Excel" type="object" class="oe_highlight"/>-->
+                        <button name="create_view" string="View" type="object" default_focus="1" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="sales_report_action" model="ir.actions.act_window">
+            <field name="name">Reorder Report</field>
+            <field name="res_model">reorder.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+        <menuitem id="menu_sales_reports"
+                  name="Re-order Report"
+                  action="sales_report_action"
+                  parent="purchase.purchase_report_main"
+                  sequence="3"/>
+    </data>
+</odoo>

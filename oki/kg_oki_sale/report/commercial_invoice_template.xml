@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_commercial_invoice_document">
+         <t t-call="web.external_layout">
+        <div style="font-family: sans-serif;margin:0px;">
+            <style>
+                .cust_tab {
+                height: 80px;
+                }
+                .noborder
+                {
+                border:none;
+                }
+                .nobottomborder
+                {
+                border-bottom: none;
+                }
+                .td_overflow
+                {
+                max-width: 60%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                }
+            </style>
+            <table border="0" width="80%" cellpadding="0" cellspacing="0" style="margin-top:1%;border-collapse:collapse;font-family:Times New Roman;font-size:12px;margin-left:10%">
+            <tr><td><img t-att-src="'/kg_oki_sale/static/img/commercial_print.png'" width="100%"/></td></tr>
+            </table>
+            <table border="0" width="80%" cellpadding="0" cellspacing="0" style="margin-top:1%;border-collapse:collapse;font-family:Times New Roman;font-size:14px;margin-left:10%">
+                <thead>
+                    <tr>
+                        <th width="30%"/>
+                        <th width="40%"/>
+                        <th width="30%"/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding-left:1%">
+                            <table width="100%" style="border-collapse:collapse;font-size:13px;">
+                                <tr>
+                                    <td class="cust_tab">
+                                        <p style="font-size:15px;">
+                                                <b style="padding-top:2%">To:</b>
+                                                <br/>
+                                                <span t-field="doc.company_id.name"/>
+                                                <br/>
+                                                <span t-field="doc.company_id.street"/>
+                                                <br/>
+                                                <span t-field="doc.company_id.city"/>,
+                                                <span t-field="doc.company_id.state_id.name"/>
+                                                <span t-field="doc.company_id.country_id.name"/>
+                                                <span t-field="doc.company_id.phone"/>
+                                                <br/>
+                                                TRN : <span t-field="doc.partner_id.vat"/>
+                                            <!-- </div> -->
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td class="text-center" style="text-align: center;vertical-align:top">
+                            <b style="font-size:24px;">COMMERCIAL INVOICE</b>
+                        </td>
+                        <td>
+                            <table width="100%" style="border-collapse:collapse;font-size:13px;padding-left:15%;">
+                                <tr >
+                                    <td class="noborder" width="100%" border="0">
+                                        <b style="padding-left:2%">INVOICE:</b>
+                                        <span t-field="doc.name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="noborder" width="100%" border="0">
+                                        <b style="padding-left:2%">INVOICE DATE:</b>
+                                        <span t-field="doc.invoice_date"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="noborder" width="100%" border="0">
+                                        <b style="padding-left:2%">LPO REF AS PER OKI INV</b>
+                                        <!-- <span t-field="doc.invoice_date"/> -->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="noborder" width="100%" border="0">
+                                        <b style="padding-left:2%">CURRENCY</b>
+                                        <span t-field="doc.currency_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="noborder" width="100%" border="0">
+                                        <b style="padding-left:2%">Payment Terms</b>
+                                        <span t-field="doc.invoice_payment_term_id.name"/>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                     <td class="noborder" width="100%" border="0">
+                                        <b style="padding-left:2%">OKI REF:</b>
+                                        <span t-field="doc.payment_reference"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+
+            <!-- itemlist -->
+            <table class="table table-condensed" style="margin-left:5%;border-collapse: collapse;width:80%;margin-top:3px;font-weight: bold;font-family:Times New Roman;border: 1px solid #484848;font-size:14px;margin-left:10%">
+                <thead>
+                    <tr style="font-size:10px;">
+                        <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px">
+                            <span class="print-style">SL</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:20mm;text-align:left;padding:3px">
+                            <span class="print-style">Part No</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:45mm;text-align:left;padding:3px">
+                            <span class="print-style">Item Name</span>
+                        </th>
+                         <th style="border:1px solid #484848;width:45mm;text-align:left;padding:3px">
+                            <span class="print-style">COO</span>
+                        </th>
+                         <th style="border:1px solid #484848;width:45mm;text-align:left;padding:3px">
+                            <span class="print-style">HS Code</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px">
+                            <span class="print-style">Quantity</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:10mm;text-align:center;padding:3px">
+                            <span class="print-style">Price</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:left;padding:3px">
+                            <span class="print-style">Total</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="i" t-value="1"/>
+                    <t t-set="tot" t-value="0"/>
+                    <t t-foreach="doc.invoice_line_ids" t-as="line">
+                            <tr class="nobottomborder" style="font-weight: normal;font-size:12px;">
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                    <span t-esc="i"/>
+                                    <t t-set="i" t-value="i+1"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.product_id.default_code"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.name"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.hs_code"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.coo"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.quantity"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.price_unit)"/>
+                                    <!-- <span class="print-style" t-field="line.price_unit"/> -->
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                    <t t-set="tot" t-value="tot+line.price_subtotal"/>
+                                </td>
+                            </tr>
+                    </t>
+                     <t t-if="len(doc.invoice_line_ids)&lt;20">
+                        <tr t-foreach="range(25-len(doc.invoice_line_ids))" t-as="k" style="height: 20px" >
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+
+                        </tr>
+                    </t>
+                    <tr class="nobottomborder" style="font-weight: normal;font-size:14px;"><th style="border-right:1px solid #484848;text-align:center;padding:5px" colspan="7">Grand Total</th><td style="border-right:1px solid #484848;text-align:right;padding:5px"><span t-esc="'{:,.2f}'.format(tot)"/></td></tr>
+                    <tr class="nobottomborder" style="font-weight: normal;font-size:12px;"><td style="border-right:1px solid #484848;text-align:left;padding:5px" colspan="8"><b>VAT: RECIPIENT IS REQUIRED TO ACCOUNT FOR TAX, AND A REFERENCE TO THE RELEVENT PROVISION OF THE DECREE-LAW"   </b>
+</td></tr>
+                </tbody>
+            </table>
+        <table border="0" width="80%" cellpadding="0" cellspacing="0" style="margin-top:1%;border-collapse:collapse;font-family:Times New Roman;font-size:12px;margin-left:10%">
+                <tr><th style="text-align:left;font-size:14px;">Prepared By</th><th style="text-align:right;font-size:14px;">Authorized By</th></tr>
+                <tr><td style="text-align:left;font-size:12px;"><span t-field="doc.user_id.name"/></td><td style="text-align:right;font-size:12px;"></td></tr>
+        </table>
+
+
+        </div>                   
+         </t>
+    </template>
+
+
+    <template id="report_commercial_invoice_rep">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_sale.report_commercial_invoice_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_commercial_invoice">
+        <t t-call="web.html_container">
+            <t t-set="is_pro_forma" t-value="True"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_sale.report_commercial_invoice_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

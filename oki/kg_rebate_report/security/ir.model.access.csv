@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rebate_statement_wizard,rebate_statement_wizard,model_rebate_statement_wizard,base.group_user,1,1,1,1
+access_supplier_rebate,supplier_rebate,model_supplier_rebate,base.group_user,1,1,1,1
+access_po_rebate_statement_wizard,po_rebate_statement_wizard,model_po_rebate_statement_wizard,base.group_user,1,1,1,1
+access_rebate_report_details,rebate_report_details,model_rebate_report_details,base.group_user,1,1,1,1

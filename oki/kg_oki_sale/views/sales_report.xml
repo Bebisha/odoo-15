@@ -1,0 +1,21 @@
+<odoo>
+  <data>
+
+    <record id="view_sale_report_inherit" model="ir.ui.view">
+        <field name="name">sale.report.inherit</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <filter name="industry_id" position="after">
+                <filter string="Brand" name="brand_id" context="{'group_by':'brand_id'}"/>
+            </filter>
+         </field>
+    </record>
+
+    <record id="sale.action_order_report_all" model="ir.actions.act_window">
+            <field name="view_mode">graph,pivot,tree</field>
+            <field name="context">{'search_default_Sales':1}</field>
+    </record>
+
+  </data>
+</odoo>

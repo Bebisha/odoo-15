@@ -1,0 +1,11 @@
+ <odoo>
+<data noupdate="1">
+        <record id="seq_unkitting" model="ir.sequence">
+            <field name="name">Unkitting</field>
+            <field name="code">mrp.unbuild</field>
+            <field name="prefix">UNK</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+ </odoo>

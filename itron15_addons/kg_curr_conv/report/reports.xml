@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+
+<!--        <record id="kg_print_and_send_invoice" model="ir.actions.report">-->
+<!--           <field name="name">Invoice</field>-->
+<!--           <field name="model">account.move</field>-->
+<!--           <field name="report_type">qweb-pdf</field>-->
+<!--           <field name="report_name">kg_curr_conv.kg_print_and_send_invoice_header</field>-->
+<!--           <field name="report_file">kg_curr_conv.kg_invoice_with_header</field>-->
+<!--            <field name="print_report_name">(object._get_report_base_filename())</field>-->
+<!--            <field name="attachment_use" eval="True"/>-->
+<!--            <field name="binding_model_id" ref="model_account_move"/>-->
+<!--        </record>-->
+
+        <record id="kg_print_invoice" model="ir.actions.report">
+           <field name="name">Invoice</field>
+           <field name="model">account.move</field>
+           <field name="report_type">qweb-pdf</field>
+           <field name="report_name">kg_curr_conv.kg_invoice_with_header</field>
+           <field name="report_file">kg_curr_conv.kg_invoice_with_header</field>
+           <field name="print_report_name">(object._get_report_base_filename())</field>
+        </record>
+
+
+        <record id="po_with_logo" model="ir.actions.report">
+           <field name="name">PO</field>
+           <field name="model">purchase.order</field>
+           <field name="report_type">qweb-pdf</field>
+           <field name="report_name">kg_curr_conv.kg_po_with_logo</field>
+           <field name="report_file">kg_curr_conv.kg_po_with_logo</field>
+           <field name="print_report_name">(object._get_report_base_filename())</field>
+        </record>
+
+        <record id="so_with_logo" model="ir.actions.report">
+           <field name="name">SO</field>
+           <field name="model">sale.order</field>
+           <field name="report_type">qweb-pdf</field>
+           <field name="report_name">kg_curr_conv.kg_so_with_logo</field>
+           <field name="report_file">kg_curr_conv.kg_so_with_logo</field>
+           <field name="print_report_name">(object._get_report_base_filename())</field>
+        </record>
+    </data>
+</odoo>

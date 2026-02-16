@@ -1,0 +1,53 @@
+<odoo>
+    <record id="payable_summary_tree_search" model="ir.ui.view">
+        <field name="name">payable_summary_tree.filter</field>
+        <field name="model">shipment.advice.line</field>
+        <field name="arch" type="xml">
+            <search string="Purchase Order No">
+                <field name="vendor_id"/>
+                <field name="inv_no" />
+                <field name="date" string="Invoice Date"/>
+                <field name="purchase_id"/>
+                <field name="amount_st" force_save="1"/>
+                <field name="state" sum="State"/>
+                <filter string="Invoice Date" name="date"/>
+                <group expand="1" string="Group By...">
+                    <filter string="Vendor" name="vendor_id" domain="[]" context="{'group_by': 'vendor_id'}"/>
+                    <filter string="Purchase" name="purchase_id" context="{'group_by': 'purchase_id'}"/>
+                    <filter string="State" name="state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+
+        </field>
+    </record>
+
+            <record model="ir.ui.view" id="payable_summary_tree">
+            <field name="name">Payable Summary Tree</field>
+            <field name="model">shipment.advice.line</field>
+            <field name="arch" type="xml">
+                <tree string="Cost Sheet Tree">
+                    <field name="vendor_id"/>
+                    <field name="inv_no" string="Invoice No"/>
+                    <field name="date" string="Invoice Date"/>
+                    <field name="purchase_id"/>
+                    <field name="amount_st" sum="Total"/>
+                    <field name="state" sum="State"/>
+
+                </tree>
+            </field>
+            </record>
+
+        <record id="action_payable_summary" model="ir.actions.act_window">
+            <field name="name">Payable Summary</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">shipment.advice.line</field>
+            <field name="view_mode">tree</field>
+            <field name="domain">[]</field>
+        </record>
+
+
+    <menuitem id="payable_summary_menu_purchase"
+              name="Payable Summary" parent="purchase.purchase_report_main"
+              sequence="5" action="action_payable_summary"/>
+
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_delivery_adv" model="ir.actions.report">
+            <field name="name"></field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-html</field>
+            <field name="print_report_name">'Delivery Advice'</field>
+            <field name="report_name">kg_oki_accounting.report_delivery_advise</field>
+            <field name="report_file">kg_oki_accounting.report_delivery_advise</field>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_oki"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

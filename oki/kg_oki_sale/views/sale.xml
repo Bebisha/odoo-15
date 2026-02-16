@@ -1,0 +1,481 @@
+<odoo>
+    <data>
+
+        <record id="sale_order_inherit_form_order_line_tree" model="ir.ui.view">
+            <field name="name">sale.order.form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <field name="invoice_status" position="after">
+                    <field name="delivery_status" optional="hide"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="sale_order_inherit_form_order_line_id" model="ir.ui.view">
+            <field name="name">sale.order.form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']" position='after'>
+                    <group>
+                        <group>
+                        </group>
+                        <group>
+                            <button name="action_remove_vat" type="object" string="Remove Vat" class="oe_highlight"
+                                    style="float: right;"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="GRV Details" style="width:50%">
+                            <field name="grv_line_ids" nolabel="1" style="height:200px;overflow:auto;" readonly="1"
+                                   force_save="1">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="date"/>
+                                    <field name="grv"/>
+                                    <field name="landed_cost"/>
+                                    <field name="balance_qty"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <group string="Last Price History" style="width:50%">
+                            <field name="lsp_line_ids" nolabel="1" style="height:200px;overflow:auto;" readonly="1"
+                                   force_save="1">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="date"/>
+                                    <field name="invoice_no"/>
+                                    <field name="qty"/>
+                                    <field name="unit_price"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </group>
+                </xpath>
+
+                <xpath expr="//field[@name='sale_order_option_ids']" position='after'>
+                    <group>
+                        <group string="GRV Details" style="width:50%">
+                            <field name="grv_option_ids" nolabel="1" style="height:200px;overflow:auto;" readonly="1"
+                                   force_save="1">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="date"/>
+                                    <field name="grv"/>
+                                    <field name="landed_cost"/>
+                                    <field name="balance_qty"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <group string="Last Price History" style="width:50%">
+                            <field name="lsp_option_ids" nolabel="1" style="height:200px;overflow:auto;" readonly="1"
+                                   force_save="1">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="date"/>
+                                    <field name="invoice_no"/>
+                                    <field name="qty"/>
+                                    <field name="unit_price"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_sale_order_tree_inherit" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='sales']" position="after">
+                    <filter string="Approved" name="approval_status"
+                            domain="[('state','=','approved')]"/>
+
+                </xpath>
+                <xpath expr="//filter[@name='my_quotation']" position="after">
+                    <filter string="Pending FZE Po" name="pending_fze_po"
+                            domain="[('create_fze','=',True),('po_created','=',False)]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_inherit_id_llc_cust_id" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position='after'>
+                    <field name="llc_cust_id" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='order_line']" position='before'>
+                    <field name="is_show_actual_cost" invisible="1"/>
+                </xpath>
+                  <xpath expr="//field[@name='order_line']/tree/field[@name='purchase_price']" position='attributes'>
+                   <attribute name="attrs">{'column_invisible':[('parent.is_show_actual_cost','=', False)]}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+
+        <record id="sale_order_inherit_btn" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <field name="state" position="replace">
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,sale,approved"/>
+                </field>
+                <xpath expr="//button[@name='action_quotation_send']" position='after'>
+                    <button name="action_order_actmnt" states="draft" type="object" string="Order Acknowledgment"
+                            class="btn-primary"/>
+                    <button name="action_pro_forma_invoice_sale" states="draft" type="object" string="PRO-FORMA Invoice"
+                            class="btn-primary"/>
+                    <button name="action_approve" states="sale" groups="account.group_account_manager" type="object"
+                            string="Approve"
+                            class="btn-primary"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='partner_details']" position='attributes'>
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@name='preview_sale_order']" position="before">
+                    <button name="action_so_po" string="PO" class="btn-primary" type="object" icon="fa-pencil-square-o"
+                            attrs="{'invisible': [('po_ref', '=', False)]}"/>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position='attributes'>
+                    <attribute name="context">{'partner_id':parent.partner_id,
+                        'quantity':product_uom_qty, 'pricelist':parent.pricelist_id, 'uom':product_uom, 'company_id':
+                        parent.company_id}
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='qty_delivered']" position="attributes">
+                    <attribute name="attrs">{'column_invisible': [('parent.state', 'not in', ['sale', 'done', 'approved'])]}
+
+                    </attribute>
+                </xpath>
+
+
+                <xpath expr="//group[@name='partner_details']" position='after'>
+                    <group name="partner_details" attrs="{'invisible':[('customer_type','=','new')]}">
+                        <field name="customer_type" attrs="{'readonly':[('state','not in',['draft','sent'])]}"
+                               widget='radio' options="{'horizontal': true}"/>
+                        <field name="partner_id" required="0" widget="res_partner_many2one"
+                               domain="[('customer_rank','&gt;', 0),('is_company','=',True)]"
+                               context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}"
+                               attrs="{'required':[('customer_type','=','existing')]}"
+                               options="{'always_reload': True, 'no_create': True}"/>
+
+                        <field name="attention_id" domain="[('parent_id','=', partner_id)]"
+                               attrs="{'readonly':[('state','not in',['draft','sent'])]}"/>
+                        <field name="client_order_ref"/>
+                        <field name="partner_invoice_id" invisible="1"
+                               context="{'default_type':'invoice'}" options="{&quot;always_reload&quot;: True}"/>
+                        <field name="partner_shipping_id" invisible="1"
+                               context="{'default_type':'delivery'}" options="{&quot;always_reload&quot;: True}"/>
+                        <field name="fiscal_position_id" options="{'no_create': True}"/>
+
+                        <field name="qtn_reference" string="Quotation Reference" readonly="1"
+                               attrs="{'invisible':['|',('qtn_reference','=',False),('state','=','draft')]}"/>
+                        <field name="so_reference" string="Sale Order Reference" readonly="1"
+                               attrs="{'invisible':['|',('so_reference','=',False),('state','!=','draft')]}"/>
+                    </group>
+                    <group name="new_partner_details"
+                           attrs="{'invisible':[('customer_type','=','existing')],'readonly':[('state','not in',['draft','sent'])]}">
+                        <field name="customer_type" attrs="{'readonly':[('state','not in',['draft','sent'])]}"
+                               widget='radio' options="{'horizontal': true}"/>
+                        <field name="customer_name" attrs="{'readonly':[('state','not in',['draft','sent'])]}"/>
+                        <span class="o_form_label o_td_label" name="address_name">
+                            <!--<field name="type" class="font-weight-bold"/>-->
+                            <b>Address</b>
+                        </span>
+                        <div class="o_address_format">
+                            <field name="new_street" attrs="{'readonly':[('state','not in',['draft','sent'])]}"
+                                   placeholder="Street..." class="o_address_street"/>
+                            <field name="new_street2" attrs="{'readonly':[('state','not in',['draft','sent'])]}"
+                                   placeholder="Street 2..." class="o_address_street"/>
+                            <field name="new_city" attrs="{'readonly':[('state','not in',['draft','sent'])]}"
+                                   placeholder="City" class="o_address_city"/>
+                            <field name="new_state_id" attrs="{'readonly':[('state','not in',['draft','sent'])]}"
+                                   class="o_address_state" placeholder="State"
+                                   options="{'no_open': True, 'no_quick_create': True}"/>
+                            <field name="new_zip" attrs="{'readonly':[('state','not in',['draft','sent'])]}"
+                                   placeholder="ZIP" class="o_address_zip"/>
+                            <field name="new_country_id" readonly="1"
+                                   placeholder="Country" class="o_address_country"
+                                   options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                        </div>
+                    </group>
+                    <field name="approve_status" invisible="1"/>
+                    <field name="compute_status" invisible="1"/>
+                    <field name="approve_state" invisible="1"/>
+                    <field name="po_created" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='payment_term_id']" position='replace'>
+                    <field name="is_change_currency" invisible="1"/>
+                    <field name="is_show_actual_cost"  invisible="1" />
+<!--                    <field name="currency_rate"-->
+<!--                           attrs="{'invisible':[('is_change_currency','=',False)],'readonly':[('state','not in',['draft','sent'])]}"/>-->
+                    <field name="payment_term_id" options="{'no_open':True,'no_create': True}"
+                           attrs="{'required':[('customer_type','=','new')]}"/>
+                    <field name="new_payment_term" string="Payment Term"
+                           attrs="{'invisible':[('customer_type','=','existing')],'readonly':[('state','not in',['draft','sent'])]}"/>
+                    <field name="pdc_terms" attrs="{'readonly':[('state','not in',['draft','sent'])]}"/>
+                    <field name="ship_via" attrs="{'readonly':[('state','not in',['draft','sent'])]}"/>
+                    <field name="ship_from" attrs="{'readonly':[('state','not in',['draft','sent'])]}"/>
+
+                    <field name="picking_type_id" domain="[('code','=','outgoing'),('company_id','=',company_id)]"
+                           attrs="{'readonly':[('state','not in',['draft','sent'])]}" force_save="1"
+                           string="Warehouse" invisible="1"/>
+                    <field name="show_image" attrs="{'readonly':[('state','not in',['draft','sent'])]}"/>
+                    <field name="po_ref" string="PO Reference"/>
+
+                    <field name="limit_amount" invisible="1"/>
+                    <field name="approve_activity" invisible="1"/>
+                    <field name="is_approve" invisible="1"/>
+                    <field name="is_new_customer" invisible="1"/>
+                </xpath>
+                <field name="source_id" position="after">
+                    <field name="vendor_id" string="Reffered By(Vendor)"
+                           options="{'no_quick_create':True,'no_create_edit':True,'no_open': True,}"
+                           attrs="{'readonly':[('state','not in',['draft','sent'])]}"/>
+                    <field name="reference" string="Reference"
+                           attrs="{'readonly':[('state','not in',['draft','sent'])]}"/>
+
+
+                </field>
+                <field name="pricelist_id" position="replace">
+                    <field name="pricelist_id" options="{'no_open':True,'no_create': True}"
+                           attrs="{'required':['|',('customer_type','=','existing'),('customer_type','=','new')]}"/>
+
+                </field>
+
+                <xpath expr="//field[@name='order_line']/tree/field[@name='price_subtotal']" position='after'>
+                    <field name="saleperson_cost" string="Salesperson Cost" optional="hide"/>
+                    <field name="vat_readonly" invisible="1"/>
+                    <field name="availability" string="Availability" optional="show"
+                           attrs="{'column_invisible': [('parent.state', 'in', ['sale','approved'])]}"/>
+                    <field name="est_ship_date" string="Est.Ship Date"
+                           attrs="{'column_invisible': [('parent.state', 'not in', ['sale','approved'])]}"/>
+                    <field name="so_partner_id" string="Partner" optional="hide"
+                           attrs="{'readonly': [('parent.state', '=', 'sale')]}"/>
+
+                    <field name="open_qty" string="Open qty" optional="hide"/>
+                    <field name="brand_id" invisible="1"/>
+                    <field name="ignored_remaining" string="Ignored"  invisible="1"/>
+                    <button name="ignore_remaining" type="object" string="Ignore"
+                            attrs="{'invisible':[('ignored_remaining','=',True)]}"/>
+
+                </xpath>
+
+                <xpath expr="//notebook/page[@name='other_information']/group/group[@name='sale_info']/field[@name='fiscal_position_id']"
+                       position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree/field[@name='product_packaging_id']"
+                       position='attributes'>
+                    <attribute name="optional">hide</attribute>
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']"
+                       position='attributes'>
+                    <attribute name="width">150px</attribute>
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='name']"
+                       position='attributes'>
+                    <attribute name="width">250px</attribute>
+                    <!--                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>-->
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']"
+                       position='attributes'>
+                    <attribute name="width">70px</attribute>
+                    <attribute name="string">Price</attribute>
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom_qty']"
+                       position='attributes'>
+                    <attribute name="width">70px</attribute>
+                    <attribute name="string">Qty</attribute>
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='customer_lead']"
+                       position='attributes'>
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+
+
+                <xpath expr="//field[@name='order_line']/tree/field[@name='tax_id']"
+                       position='attributes'>
+                    <attribute name="attrs">{'invisible':[('vat_readonly','=',True)],'readonly': [('state', '=',
+                        'sale')]}
+                    </attribute>
+
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree/field[@name='price_subtotal']" position="replace">
+                    <field name="price_subtotal" options="{'currency_field': False,'no_marker': True}"/>
+                </xpath>
+
+
+                <xpath expr="//page[@name='other_information']/group/group[@name='sales_person']/field[@name='client_order_ref']"
+                       position='attributes'>
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='client_order_ref']" position="after">
+                    <xpath expr="//field[@name='incoterm']" position="move"/>
+                </xpath>
+
+                <xpath expr="//field[@name='discount_rate']" position="after">
+                    <field name="amount_words"/>
+                </xpath>
+                <xpath expr="//field[@name='amount_words']" position="after">
+                    <xpath expr="//button[@name='action_open_delivery_wizard']" position="move"/>
+
+                </xpath>
+
+
+                <!--                <xpath expr="//field[@name='validity_date']" position="attributes">-->
+                <!--                    <attribute name="required">1</attribute>-->
+                <!--                </xpath>-->
+
+            </field>
+        </record>
+
+
+        <record id="sale_margin_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_margin.sale_margin_sale_order_line_form"/>
+            <field name="arch" type="xml">
+
+                <field name="margin" position="attributes">
+                    <attribute name="groups">sales_team.group_sale_manager</attribute>
+                </field>
+                <field name="margin_percent" position="attributes">
+                    <attribute name="groups">sales_team.group_sale_manager</attribute>
+                </field>
+            </field>
+        </record>
+
+
+        <record id="sale_inherit_stock" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="stock_move_invoice.view_sale_order_form_hide_inh"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_quotation_send']" position='before'>
+                    <button name="approve_quotation" type="object" string="Approve"
+                            attrs="{'invisible':[('approve_status','=',False)]}"
+                            help="Approve quotation if sales total exceeded configured amount"/>
+                    <field name="is_created_customer" invisible="1"/>
+                    <field name="approve_status" invisible="1"/>
+                    <button name="create_customer" type="object" string="Create Customer"
+                            attrs="{'invisible':['|',('customer_type','=','existing'),('is_created_customer','=',True)]}"/>
+                    <button name="%(kg_oki_sale.action_view_sale_po_wizard)d" invisible="1"
+                            string="Create Purchase Order"
+                            type="action" class="btn-primary"
+                    />
+                    <!--                    not using the below button option-->
+                    <button name="credit_approve" groups="account.group_account_manager" type="object"
+                            string="Credit Approve"
+                            invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_inherit_id_llc_cust" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='po_ref']" position='after'>
+                    <field name="llc_cust_id" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_sale_setting_form" model="ir.ui.view">
+            <field name="name">res.config.settings.inherit</field>
+            <field name="model">res.config.settings</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='sale_ebay']" position='before'>
+                    <h2>Approve Quotation</h2>
+                    <div class="col-12 col-lg-6 o_setting_box"
+                         id="approval_qtn"
+                         title="These users can approve the quotation once  amount exceeded.">
+                        <group style="margin-left:10%">
+                            <field name="approve_users_ids" widget="many2many_tags" string="Approve users"
+                                   domain="[('company_id', '=', company_id)]"/>
+                            <field name="quotation_limit" string="Approval Limit"/>
+                        </group>
+                    </div>
+                    <h2>FZE PO Margin</h2>
+                    <div class="col-12 col-lg-6 o_setting_box"
+                         id="fze_po_margin"
+                         title="Margin added.">
+                        <group style="margin-left:10%">
+                            <field name="po_margin" string="Margin(%)"/>
+                        </group>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_inherit_stock_policy" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock"/>
+            <field name="arch" type="xml">
+                <field name="picking_policy" position="replace">
+                    <field name="picking_policy" invisible="1"/>
+                    <field name="shipping_policy"/>
+                    <field name="air_freight"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="sale_mng_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_management.sale_order_form_quote"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='optional_products']/field[@name='sale_order_option_ids']/tree/field[@name='product_id']"
+                       position='after'>
+                    <field name="order_id" invisible="1"/>
+                    <field name="original_product_id" string="Actual Product" domain="[('order_id','=', order_id)]"/>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_sales_order_line_filter_inherit" model="ir.ui.view">
+            <field name="name">sale.order.list.brand</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <field name="order_line" string="Brand" filter_domain="[('order_line.brand_id','ilike',self)]"/>
+                    <field name="order_line" string="Part Number"
+                           filter_domain="[('order_line.product_id','ilike',self)]"/>
+                    <field name="po_reference" string="Purchase Number"
+                           filter_domain="[('po_reference','ilike',self)]"/>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

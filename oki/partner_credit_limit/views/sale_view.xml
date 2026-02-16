@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+
+
+        <record id="sale_inherit_warning" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position='before'>
+                    <field name="is_credit_exceeded" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('is_credit_exceeded', '=', False)]}">
+                        Credit limit exceeded for this customer
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

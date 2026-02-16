@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="account_payment_inherit_inherit_form_id" model="ir.ui.view">
+            <field name="name">account.payment.form.inherit</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <field name="partner_bank_id" position="before">
+                    <field name="check_num"  string="Check Number" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                    <field name="check_date"  attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                    <field name="available_cust_bank_ids"  invisible="1"/>
+                    <field name="cust_bank_id" options="{'no_create': True,'no_create_edit': True, 'no_open': True}" string="Customer Bank Account" domain="[('id','in',available_cust_bank_ids)]" attrs="{'readonly': [('state', '!=', 'draft')],'invisible':[('payment_type', '!=', 'inbound')]}"/>
+                </field>
+                <xpath expr="//group[@name='group2']" position="after">
+                    <group>
+                        <label for="payment_difference"/>
+                        <div>
+                            <field name="payment_difference"/>
+                            <field name="payment_difference_handling" widget="radio" nolabel="1"
+                                   attrs="{'invisible': [('payment_difference','=',0)],'readonly': [('state', '=', 'posted')]}"/>
+                            <div attrs="{'invisible': ['|', ('payment_difference_handling','=','open'),('payment_difference','=',0)]}">
+                                <label for="writeoff_account_id" string="Post Difference In" class="oe_edit_only"/>
+                                <field name="writeoff_account_id" string="Post Difference In"
+                                       options="{'no_create': True}"
+                                       attrs="{'required': [('payment_difference_handling', '=', 'reconcile')]}"/>
+                                <label for="writeoff_label" class="oe_edit_only" string="Label"/>
+                                <field name="writeoff_label"
+                                       attrs="{'required': [('payment_difference_handling', '=', 'reconcile')]}"/>
+                            </div>
+                        </div>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="kg_view_account_payment_form_inherit" model="ir.ui.view">
+            <field name="name">kg.account.payment.form.inherit</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_type']" position='attributes'>
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

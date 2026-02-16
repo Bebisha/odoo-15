@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="git_preview">
+            <field name="name">Goods In Transit Tree</field>
+            <field name="model">goodsin.transit</field>
+            <field name="arch" type="xml">
+                <tree string="Goods In Transit Tree">
+                    <field name="name"/>
+                    <field name="supplier"/>
+                    <field name="invoice_date"/>
+                    <field name="est_shipment_date"/>
+                    <field name="est_date_delivery"/>
+                    <field name="est_date_arrival"/>
+                    <field name="actual_ship_date"/>
+                </tree>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="git_form">
+            <field name="name">Goods in Transit</field>
+            <field name="model">goodsin.transit</field>
+            <field name="arch" type="xml">
+                <form string="Goods In Transit Form">
+                    <header>
+                        <button name="button_confirm"
+                                class="oe_highlight"
+                                attrs="{'invisible': [('state', '=', 'confirmed')]}"
+                                string="Create Bill of Entry"
+                                type="object"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed" readonly="1"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_boe" type="object" class="oe_stat_button"
+                                    icon="fa-pencil-square-o" string="Bill of Entry"
+                                    attrs="{'invisible': [('state', '=', 'draft')]}">
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="supplier"/>
+                                <field name="invoice_date"/>
+                                <field name="est_shipment_date"/>
+                                <field name="purchase_id" readonly="1" force_save="1"/>
+                                <field name="boe_id" readonly="1" force_save="1"/>
+                            </group>
+                            <group>
+                                <field name="est_date_delivery"/>
+                                <field name="est_date_arrival"/>
+                                <field name="actual_ship_date"/>
+                                <field name="company_id" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Products">
+                                <field name="transit_ids" widget="one2many_list">
+                                    <tree string="Products" editable="bottom">
+                                        <field name="goods_id" invisible="1"/>
+                                        <field name="product_id"/>
+                                        <field name="name"/>
+                                        <field name="qty"/>
+                                        <field name="uom_id"/>
+                                        <field name="price_unit"/>
+                                        <field name="tax_ids" widget="many2many_tags"/>
+                                        <field name="subtotal" readonly="1" force_save="1"/>
+                                        <!--                                        <field name="state" invisible="1"/>-->
+                                        <!--                                        <field name="sub_total" readonly="1" force_save="1"/>-->
+                                    </tree>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right">
+                                    <field name="total"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="goods_in_transit_menu_action" model="ir.actions.act_window">
+            <field name="name">Goods In Transit</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">goodsin.transit</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create The Goods In Transit</p>
+            </field>
+        </record>
+        <menuitem id="instruction_menu" parent="purchase.menu_procurement_management" name="GIT"
+                  action="goods_in_transit_menu_action"/>
+    </data>
+</odoo>

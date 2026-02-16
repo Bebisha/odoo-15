@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+
+        <record id="stock_ageing_dynamic_python_action" model="ir.actions.server">
+            <field name="name">Stock Ageing Dynamic Report</field>
+            <field name="model_id" ref="stock_ageing_dynamic.model_stock_ageing_dynamic"/>
+            <field name="binding_model_id" ref="stock_ageing_dynamic.model_stock_ageing_dynamic"/>
+            <field name="binding_view_types">form</field>
+            <field name="state">code</field>
+            <field name="code">action = model.action_stock_ageing_report()</field>
+        </record>
+
+        <menuitem name="Stock Ageing Report-View" id="stock_ageing_dynamic" action="stock_ageing_dynamic_python_action"
+                  parent="stock.menu_warehouse_report"/>
+
+
+
+    </data>
+</odoo>
+
+
+

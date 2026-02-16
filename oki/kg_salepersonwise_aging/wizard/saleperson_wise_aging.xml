@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <!-- wizard view -->
+        <record id="salespersonwise_aging_wizard_view" model="ir.ui.view">
+            <field name="name">Salesperson wise Aging Report</field>
+            <field name="model">salesperson.aging.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group name="main_info">
+                        <field name="sales_person" widget="selection"/>
+                         <field name="date_end" string="As on"/>
+                         <field name="period_length" string="Period Length (days)"/>
+                        <field name="is_detailed" string="Detailed"/>
+                         <field name="date_start"  invisible="1"/>
+                         <field name="date_from"  invisible="1"/>
+                         <field name="currency_id"  invisible="1"/>
+                         <field name="company_id"  invisible="1"/>
+                    </group>
+                    <footer>
+                        <button name="check_report" string="Print" type="object" default_focus="1" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+	 <record id="action_menu_aging_report" model="ir.actions.act_window">
+		<field name="name">Salesperson wise Aging</field>
+		<field name="res_model">salesperson.aging.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+
+
+	  <menuitem id="menu_aging_report"
+		name="Salespersonwise Aging"
+		action="action_menu_aging_report"
+		parent="account_reports.account_reports_partners_reports_menu"
+		sequence="3"/>
+    </data>
+</odoo>

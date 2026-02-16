@@ -1,0 +1,33 @@
+<odoo>
+    <data>
+
+
+        <record id="picking_layer_form_inherit" model="ir.ui.view">
+            <field name="name">stock.valuation.layer.inherit</field>
+            <field name="model">stock.valuation.layer</field>
+            <field name="inherit_id" ref="stock_account.stock_valuation_layer_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='stock_move_id']" position="after">
+                    <field name="picking_id" attrs="{'invisible': [('stock_move_id', '=', False)]}"/>
+                    <field name="store_picking" invisible="1"/>
+                    <field name="lot_ids" widget="many2many_tags"
+                           attrs="{'invisible': [('stock_move_id', '=', False)]}"/>
+                    <field name="boe_id"/>
+                    <field name="purchase_id"/>
+                    <field name="rate"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="picking_layer_inherit" model="ir.ui.view">
+            <field name="name">stock.valuation.layer.inherit</field>
+            <field name="model">stock.valuation.layer</field>
+            <field name="inherit_id" ref="stock_account.view_inventory_valuation_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group" position="inside">
+                    <filter string='Picking' name="group_by_store_picking" context="{'group_by': 'store_picking'}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

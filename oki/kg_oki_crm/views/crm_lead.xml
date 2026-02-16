@@ -1,0 +1,36 @@
+<odoo>
+    <data>
+
+
+        <record id="crm_lead_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.form.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <!--             <field name="partner_id" position="after">
+                                <field name="vendor_id" domain="[('supplier_rank','&gt;', 0)]"/>
+                            </field>
+                        <xpath expr="//group[@name='opportunity_partner']/field[@name='partner_id']" position='after'>
+                            <field name="vendor_id" domain="[('supplier_rank','&gt;', 0)]"/>
+                        </xpath> -->
+
+                <xpath expr="//page[@name='extra']/group/group[@name='categorization']/field[@name='referred']"
+                       position='after'>
+                    <field name="vendor_id" string="Referred By(Vendor)"
+                           options="{'no_quick_create':True,'no_create_edit':True,'no_open': True,}"
+                           domain="[('supplier_rank','&gt;', 0)]"/>
+                </xpath>
+                <xpath expr="//page[@name='lead']/group/group[@name='Misc']/field[@name='referred']" position='after'>
+                    <field name="vendor_id" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True,}"
+                           string="Referred By(Vendor)" domain="[('supplier_rank','&gt;', 0)]"/>
+                </xpath>
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="shipping_policy"/>
+                </xpath>
+            </field>
+
+        </record>
+
+
+    </data>
+</odoo>

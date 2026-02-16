@@ -1,0 +1,115 @@
+.accounting-head{font-family: Montserrat;font-size: 42px;font-weight: 700;line-height: 76px;letter-spacing: 0px;text-align: left;color:#ffffff;}
+.AccountingBG{background: linear-gradient(216.04deg, #714B67 13.84%, #C47FB1 83.53%);position:relative;}
+.AccountingHeadImg{width:170px;height:46px;}
+.accounting-sub-head{font-family: 'DM Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 26px;color:#ffffff}
+.accounting-contactus-btn{border:none;width: 130px;height: 38px;background: #FFFFFF;border-radius: 4px;}
+.accounting-contactus-btn:hover{-ms-transform:scale(1.04);-webkit-transform:scale(1.04);transform:scale(1.04)}
+#ac_btn_contact_span{font-family: 'DM Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 25px;text-align: center;color: #A26A93;}
+.ac-roundshape{position: absolute;top: 50px;right: 26px;width: 350px;}
+.ac-forms{width: 615px;position: absolute;bottom: -70px;right: 0px;}
+.accounting-subhead{font-family: 'DM Sans';font-style: normal;font-weight: 700;font-size: 36px;line-height: 48px;color: #01A3A0;}
+.accounting-Content{font-family: 'DM Sans';font-style: normal;font-weight: 400;font-size: 16px;line-height: 32px;letter-spacing: 0.3px;color: #90A3B4;}
+.ac-chartacc-img{float:right;height:407px;margin-top:30px;}
+.ac-arch-bg-img{position:absolute;width:424px;z-index:-1;top:20px;left:125px;}
+.ac-GridDisplay-content{padding-left:150px;}
+.ac-tickmark-img{margin-right: 10px;}
+.ac-span-points{display:block;padding-bottom:5px;}
+.ac-learnmore-btn{font-family: 'DM Sans';font-style: normal;font-weight: 700;font-size: 16px;line-height: 21px;color: #714b67c4;}
+.ac-right-arror-img{margin-left:5px;}
+.accounting-head-blue{font-family: 'DM Sans';font-style: normal;font-weight: 700;font-size: 48px;line-height: 52px;text-align: center;letter-spacing: 0.3px;color: #01A3A0;}
+.ac-tile-section{background-color:#EFFBFF}
+.accounting-tile-head-blue{font-family: 'DM Sans';font-style: normal;font-weight: 600;font-size: 20px;text-align:center;line-height: 32px;letter-spacing: 0.2px;color: #01A3A0;}
+#client-testimonial-carousel {min-height: 200px;}
+.ac-testimonials-content{text-align:justify;font-family: 'DM Sans';font-style: italic;font-weight: 400;font-size: 16px;line-height: 32px;color: #90A3B4;}
+.ac-carousel-indicators {list-style: none;text-align:center;color:#00000082;}
+.ac-carousel-indicators li {display: inline;padding:5px;cursor:pointer;}
+.client-review-stars{color:#FAAD13;}
+.AccountingBG-last{position:relative;;padding:70px;background: linear-gradient(270.04deg, #714B67 0.05%, #A26A93 97.84%);border-radius: 8px;height:360px;}
+.accounting-head-last{position:absolute;top:140px;font-family: Montserrat;font-size: 34px;font-weight: 700;line-height: 45px;letter-spacing: 0px;text-align: left;color:#ffffff;}
+.ac-circle-img{width:413px;position:absolute;right:0px;bottom:0px;}
+.ac-book-now-btn{border:none;position:absolute;width:204px !important;height:57px !important;top:145px;right:95px;border-radius:5px;z-index:10}
+.ac-book-now-btn span{font-family: 'DM Sans';font-style: normal;font-weight: 500;font-size: 16px;line-height: 21px;text-align: center;letter-spacing: 0.3px;color: #714B67;}
+.ac-2div{padding-top:128px;}
+.ac-lastdiv{padding-top:105px;}
+
+@media only screen and (max-width: 1200px) {
+.ac-chartacc-img{width:565px;height:375px;}
+.ac-arch-bg-img{width:365px;top:30px;}
+.accounting-Content{line-height:normal;}
+.ac-forms{width:580px;}
+.ac-roundshape{top:270px;right:200px;}
+}
+@media only screen and (max-width: 955px) {
+.ac-chartacc-img{width:100%;height:100%;}
+.ac-arch-bg-img{width:360px;top:30px;}
+.ac-GridDisplay-content{padding-left:0px;}
+.accounting-Content{line-height:normal;}
+.accounting-head-last{font-size:22px;}
+.ac-book-now-btn{width: 170px !important;height: 50px !important;}
+}
+@media only screen and (max-width: 770px) {
+.ac-book-now-btn{top:245px;}
+}
+@media only screen and (max-width: 605px) {
+.ac-arch-bg-img{width:212px;top:50px;}
+.AccountingBG-last{display:none;}
+.ac-last-vio-div{display:none;}
+.ac-2div{padding-top:0px;}
+.ac-lastdiv{padding-top:0px;}
+.kg-odoo-certificates img{ width:380px !important; margin-top: -60px !important;}
+}
+
+.solution-btn {
+    font-family: Rubik;
+    font-size: 16px;
+    color: #000;
+    border: none;
+    border-radius: 1rem;
+    width: 392px;
+    height: 345px;
+    background-color: #fff;
+    outline: 0;
+    padding: 27px;
+    box-shadow: -6px -6px 45px rgba(138, 134, 134, 0.1), 6px 6px 45px rgba(181, 176, 176, 0.1);
+}
+
+
+
+.kg-companies-imgs img{
+    width:200px;
+}
+
+.ac-tile-section img{
+    width:200px;
+}
+.kg-odoo-certificates img{
+    width:500px;
+    margin-top: -90px;
+}
+
+.odoo_products h2 {
+    text-align: center;
+    font-size: 40px;
+    line-height: 1.5;
+}
+
+.card_odoo_products {
+    text-align: center;
+    background: #fff;
+    box-shadow: 0 0 33px 0 #0000001a;
+    padding: 35px 20px;
+    border-radius: 21px;
+    margin-top: 25px;
+    height: 100%;
+}
+
+.card_odoo_products h6 {
+    color: #000;
+}
+
+.card_odoo_products p {
+    margin-bottom: 0;
+    color: #606060 !important;
+    font-size: 16px !important;
+    line-height: 1.7;
+}

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_delivery_advise_document">
+         <t t-call="web.external_layout">
+        <div style="font-family: sans-serif;margin:0px;">
+            <style>
+                .cust_tab {
+                height: 80px;
+                }
+                .noborder
+                {
+                border:none;
+                }
+                .nobottomborder
+                {
+                border-bottom: none;
+                }
+                .td_overflow
+                {
+                max-width: 60%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                }
+                td
+                {
+                border: 1px solid #484848;
+                }
+            </style>
+            <table border="0" width="80%" cellpadding="0" cellspacing="0" style="margin-top:2%;border-collapse:collapse;font-family:Times New Roman;font-size:12px;margin-left:10%">
+            <tr><td><img t-att-src="'/kg_oki_sale/static/img/commercial_print.png'" width="100%"/></td></tr>
+            </table>           
+            <h5 class="text-center"><b>DELIVERY ADVICE</b></h5>
+            <table width="80%"  style="margin-left:10%;font-size:14px"><tr><td style="border-right:none" width="35%">Date:<span t-field="doc.invoice_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/></td><td style="border-right:none;border-left:none" width="35%">F/Z Lic No:<span t-field="doc.company_id.lic_no"/></td><td style="border-left:none" width="30%">DA#:<span t-field="doc.name"/></td></tr></table>
+            <table  width="80%" cellpadding="0" cellspacing="0" style="border: 1px solid #484848;margin-left:10%;font-size:14px">
+                    <tr style=";border: 1px solid #484848;">
+                        <td class="text-left" style="padding:5px" rowspan="2">
+                            The Director Importer<br/>
+                            Dept of Ports &amp; Customs.<br/>
+                            Jebel Ali,Dubai,United Arab Emirates<br/>
+                        </td>
+                        <td  class="text-center">Import Code</td>
+                        <td  class="text-center">E MIRSAL 2 CODE Code</td>
+                        <td  class="text-center">Rep.Card No.</td>
+                    </tr>
+                    <tr  class="text-center" style="height: 30px;border: 1px solid #484848">
+                        <td><span t-field="doc.import_code"/></td>
+                        <td><span t-field="doc.e_mirsal_2_code"/></td>
+                        <td><span t-field="doc.rep_card_no"/></td>
+                    </tr>
+                    <tr  class="text-left">
+                        <td colspan="4" style="padding:5px"><span>Please authorise  release of the below mentioned goods from our warehouse to</span><span style="color:red;margin-left:1px"><span t-field="doc.partner_id.name"/>,<span t-field="doc.partner_id.zip"/>,<span t-field="doc.partner_id.city"/>,<span t-field="doc.partner_id.state_id.name"/><span t-field="doc.partner_id.country_id.name"/></span></td>
+                    </tr>
+            </table>
+            <table border="1" class="text-center" width="80%" cellpadding="0" cellspacing="0" style="margin-left:10%;border-collapse:collapse;font-size:14px;border-top:none">
+                    <tr style="height: 30px;font-weight:bold">
+                        <td colspan="2">Marks &amp; Number</td>
+                        <td width="10%">Type</td>
+                        <td width="10%">Qty</td>
+                        <td>Weight(KGS)</td>
+                        <td>Volume(CBM)</td>
+                        <td colspan="2" width="50%">Description of Goods</td>
+                    </tr>
+                    <tr style="height: 25px">
+                        <td colspan="2"><span t-field="doc.marks_number"/></td>
+
+                        <td></td>
+                        <td><span t-field="doc.pkl_id.total_pkg"/></td>
+                        <td><span t-field="doc.pkl_id.total_weight"/></td>
+                        <td></td>
+                        <td colspan="2" width="50%" rowspan="10" style="vertical-align:center">
+                            <table style="width:100%">
+                                <tr >
+                                    <th style="border-right:1px solid #484848;">Sl.No</th>
+                                    <th style="border-right:1px solid #484848;">Item Name</th>
+                                    <th style="border-right:1px solid #484848;">Qty</th>
+                                </tr>
+                                <t t-set="i" t-value="1"/>
+                                <t t-foreach="doc.invoice_line_ids" t-as="line">
+                            <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                                <td style="border-bottom:none;border-right:1px solid #484848;text-align:center;padding:5px">
+                                    <span t-esc="i"/>
+                                    <t t-set="i" t-value="i+1"/>
+                                </td>
+                                <td style="border-bottom:none;border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.product_id.name"/>
+                                </td>
+
+                                <td style="border-bottom:none;border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span class="print-style" t-field="line.quantity"/>
+                                </td>
+                            </tr>
+                        </t>
+                                <t t-if="len(doc.invoice_line_ids)&lt;11">
+                        <tr t-foreach="range(11-len(doc.invoice_line_ids))" t-as="k" style="height: 20px" >
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                        </tr>
+                    </t>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr style="height: 25px;">
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr style="height: 25px;">
+                        <td colspan="3">Payment Method</td>
+                        <td colspan="3">Mark Where approprate</td>
+                    </tr>
+                    <tr style="height: 25px;">
+                        <td colspan="2">CDR Cash</td>
+                        <td colspan="2">CDR Bank Deposit</td>
+                        <td colspan="2">Deposit</td>
+                    </tr>
+                    <tr style="height: 25px;">
+                        <td colspan="2">Credit A/C</td>
+                        <td colspan="2">Stand G*</td>
+                        <td colspan="2">Bank G*</td>
+                    </tr>
+                    <tr style="height: 25px;">
+                        <td colspan="2">FTI</td>
+                        <td colspan="2">Alcohol</td>
+                        <td colspan="2">Other</td>
+                    </tr>
+                    <tr style="height: 25px;"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr style="height: 25px;"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr style="height: 25px;">
+                        <td colspan="2">Ref A/C NO*</td>
+                        <td colspan="4"></td>
+                    </tr>
+                    <tr style="height: 25px;">
+                        <td colspan="6" style="background-color:yellow">BOE REF#AS PER ATTACHED HS CODE SUMMARY</td>
+                    </tr>
+                    <tr style="height: 25px;">
+                        <td colspan="2"></td>
+                        <td colspan="4">Mark where appororiate</td>
+                        <td><b>Exit Point</b></td>
+                        <td><b>Destination</b></td>
+                    </tr>
+                    <tr style="height: 25px;">
+                        <td colspan="2"></td>
+                        <td colspan="4"></td>
+                        <td style="background-color:yellow"><b>JEBEL ALI  FZE</b></td>
+                        <td style="background-color:yellow"><b>DUBAI</b></td>
+                    </tr>
+                    <tr style="height: 25px;">
+                        <td><b>Import *</b></td>
+                        <td>Import Re Export</td>
+                        <td></td>
+                        <td colspan="2">Temporary Exit</td>
+                        <td></td>
+                        <td><b>Country of Origin</b></td>
+                        <td><b>Value in AED</b></td>
+                    </tr>
+                     <tr style="height: 25px;">
+                        <td colspan="1">Export</td>
+                        <td colspan="5">Free Zone Internal Transfer </td>
+                        <td style="background-color:yellow"><b></b></td>
+                        <td style="background-color:yellow"><b></b></td>
+                    </tr>
+                    <tr style="height: 90px;">
+                        <td class="text-left" colspan="6" rowspan="4" style="vertical-align:top">For Customs Use</td>
+                        <td class="text-left" colspan="2"> </td>
+                    </tr>
+                     <tr style="height: 90px;">
+                        <td class="text-left" style="vertical-align:bottom" colspan="2">Licensee /Agent Stamp &amp; Signature</td>
+                    </tr>
+                     <tr style="height: 30px;">
+                        <td class="text-left" style="vertical-align:bottom" colspan="2">I /We declare the details given herein to be true and compleate</td>
+                    </tr>
+                     <tr style="height: 90px;">
+                        <td class="text-left" style="vertical-align:bottom" colspan="2">Importers Stamp and Signature </td>
+                    </tr>
+            </table>
+            <div t-attf-class="footer o_boxed_footer">
+            <table border="0" width="80%" cellpadding="0" cellspacing="0" style="margin-top:2%;border-collapse:collapse;font-family:Times New Roman;font-size:12px;margin-left:10%">
+            <tr><td><img t-att-src="'/kg_oki_sale/static/img/footer.png'" width="100%"/></td></tr>
+            </table>
+            `</div>
+
+        </div>                   
+         </t>
+    </template>
+
+
+    <template id="report_delivery_advise_rep">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_accounting.report_delivery_advise_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_delivery_advise">
+        <t t-call="web.html_container">
+            <t t-set="is_pro_forma" t-value="True"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_accounting.report_delivery_advise_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

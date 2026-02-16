@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="action_report_pyment_voucher_journal" model="ir.actions.report">
+            <field name="name">Payment Voucher</field>
+            <field name="model">journal.voucher</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="print_report_name">'DO - %s' % (object.name)</field>
+            <field name="report_name">kg_oki_accounting.report_payment_voucher</field>
+            <field name="report_file">kg_oki_accounting.report_payment_voucher</field>
+            <field name="binding_model_id" ref="kg_oki_accounting.model_journal_voucher"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

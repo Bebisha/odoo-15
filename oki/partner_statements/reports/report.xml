@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="action_print_partner_statement" model="ir.actions.report">
+            <field name="name">Customer/Vendor Statement</field>
+            <field name="model">customer.vendor.statement.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="print_report_name">'Customer/Vendor Statement- %s' % (object.partner_id.name)</field>
+            <field name="report_name">partner_statements.vendor_statement_documents</field>
+            <field name="report_file">partner_statements.report_aged_partner</field>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

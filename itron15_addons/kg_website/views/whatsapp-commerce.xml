@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="kg_whatsapp_commerce" model="ir.ui.view">
+            <field name="name">Klystron - Whatsapp Commerce</field>
+            <field name="type">qweb</field>
+            <field name="key">website.kg_whatsapp_commerce</field>
+            <field name="arch" type="xml">
+                <t name="Whatsapp Commerce" t-name="website.kg_whatsapp_commerce">
+                    <t t-call="website.layout">
+                        <div id="wrap" class="oe_structure oe_empty">
+                            <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;0,700;0,800;0,900;1,600;1,700;1,800&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"/>
+                            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"/>
+                            <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.0/dist/jquery.min.js"/>
+                            <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+                            <section
+                                    class="s_cover parallax s_parallax_is_fixed bg-black-50 pb96 o_colored_level pt192"
+                                    data-scroll-background-ratio="1" data-snippet="s_cover" data-name="Cover"
+                                    style="background-image: none;">
+                                <span class="s_parallax_bg oe_img_bg"
+                                      style="background-image: url('/kg_website/static/src/img/whatsapp/mainBG.jpg'); background-position: 50% 0;"/>
+                                <div class="o_we_bg_filter bg-black-50"/>
+                                <div class="s_allow_columns container">
+                                    <h1 style="text-align: center;">
+                                        <font style="font-size: 56px; font-weight: bold;">Boost Your Sales Growth With
+                                            <br/>
+                                            Whatsapp Commerce
+                                        </font>
+                                        <br/>
+                                    </h1>
+                                    <p class="lead" style="text-align: center;font-size: 32px;">Gone are the days of
+                                        clunky online stores and impersonal communication. Enter WhatsApp Commerce: the
+                                        revolutionary trend transforming the way businesses connect with customers and
+                                        drive sales. Here at Klystron, we'll equip you with the tools and expertise to
+                                        make the most of this exciting opportunity.
+                                    </p>
+                                    <p style="text-align: center;" data-original-title="" title=""
+                                       aria-describedby="tooltip249589">
+                                        <a class="btn btn-primary mb-2" href="/contactus" data-original-title=""
+                                           title="" aria-describedby="popover931590">Learn More
+                                        </a>
+                                        <br/>
+                                    </p>
+                                </div>
+                            </section>
+                            <section class="kg-whatsapp-section-2 s_three_columns pt32 pb32 o_colored_level"
+                                     data-vcss="001" data-snippet="s_three_columns" data-name="Columns"
+                                     style="background-image: none;">
+                                <div class="container text-center">
+                                    <h2 style="font-weight:700;">Why WhatsApp Commerce?</h2>
+                                    <p style="font-size:24px;">Imagine a world where closing deals feels as easy as a
+                                        friendly chat. With WhatsApp, the most popular messaging app globally, you can:
+                                    </p>
+                                    <br/>
+                                    <div class="row d-flex align-items-stretch">
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/whatsapp/connect_customer.png"
+                                                     alt="Connect with customers on their turf"
+                                                     loading="lazy" data-original-id="251"
+                                                     data-original-src="/kg_website/static/src/img/whatsapp/connect_customer.png"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip621466"/>
+                                                <div class="card-body text-justify">
+                                                    <span style="font-size: 18px;font-weight:700;">
+                                                        Connect with customers
+                                                    </span>
+                                                    <br/>
+                                                    <br/>
+                                                    <p style="font-size:24px;">Whatsapp boasts an impressive 98% open rate, ensuring your
+                                                        messages get seen.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/whatsapp/communication.png" alt="Simplify
+                                                        Communication
+                                                        turf"
+                                                     loading="lazy" data-original-id="252"
+                                                     data-original-src="/kg_website/static/src/img/whatsapp/communication.png"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip791719"/>
+                                                <div class="card-body text-justify">
+                                                    <span style="font-size: 18px;font-weight:700;">Simplify
+                                                        Communication
+                                                        turf
+                                                    </span>
+                                                    <br/>
+                                                    <br/>
+                                                    <p>Engage in real-time conversations, answer questions, and build
+                                                        relationships with your customers.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/whatsapp/products-style.png" alt="Showcase products
+                                                        in style"
+                                                     loading="lazy" data-original-id="253"
+                                                     data-original-src="/kg_website/static/src/img/whatsapp/products-style.png"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip209876"/>
+                                                <div class="card-body text-justify">
+                                                    <span style="font-size: 18px;font-weight:700;">Showcase products
+                                                        in style
+                                                    </span>
+                                                    <br/>
+                                                    <br/>
+                                                    <p>Share high-quality images, videos, and product descriptions,
+                                                        keeping your customers informed and engaged.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 pb16 col">
+                                            <div class="card bg-white h-100">
+                                                <img class="card-img-top rounded-circle"
+                                                     src="/kg_website/static/src/img/whatsapp/transaction.png"
+                                                     alt="Streamline transactions"
+                                                     loading="lazy" data-original-id="253"
+                                                     data-original-src="/kg_website/static/src/img/whatsapp/transaction.png"
+                                                     data-mimetype="image/jpeg" data-original-title="" title=""
+                                                     aria-describedby="tooltip958477"/>
+                                                <div class="card-body text-justify">
+                                                    <span style="font-size: 18px;font-weight:700;">
+                                                        Streamline transactions
+                                                    </span>
+                                                    <br/>
+                                                    <br/>
+                                                    <p>Facilitate secure payments directly within the Whatsapp chat,
+                                                        removing friction from the buying process.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="pt32 pb32 kg-whatsapp-last-section">
+                                <div class="container text-center">
+                                    <br/>
+                                    <h2 style="font-weight:700;">Why choose Klystron?</h2>
+                                    <br/>
+                                    <p style="font-size:24px;">We understand the power of Whatsapp Commerce, but also the complexities of
+                                        integrating it seamlessly into your business. Klystron empowers you with:
+                                    </p>
+                                    <br/>
+                                    <img src="/kg_website/static/src/img/whatsapp/whtsapp.jpg" alt="Whatsapp"
+                                         loading="lazy"/>
+                                </div>
+                            </section>
+                            <section
+                                    class="s_call_to_action o_cc o_cc3 pt48 pb24 o_colored_level oe_img_bg o_bg_img_center"
+                                    data-snippet="s_call_to_action" data-name="Call to Action"
+                                    style="background-image: url(&quot;/kg_website/static/src/img/contactus/mainContactus.png&quot;);"
+                                    data-original-id="729"
+                                    data-original-src="/kg_website/static/src/img/contactus/mainContactus.png"
+                                    data-mimetype="image/png" data-resize-width="1167" data-gl-filter="custom"
+                                    data-filter-options="{&quot;brightness&quot;:&quot;-40&quot;}">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="pb16 o_colored_level col-lg-9">
+                                            <h3 style="text-align: center;">
+                                                <strong>Ready to transform your business using Whatsapp Commerce
+                                                </strong>
+                                            </h3>
+                                        </div>
+                                        <div class="pt8 o_colored_level col-lg-3">
+                                            <p style="text-align: center;" data-original-title="" title=""
+                                               aria-describedby="tooltip585242">
+                                                <a class="btn btn-primary btn-lg mb-2 o_default_snippet_text"
+                                                   href="/contactus">Contact Us Now!
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+        <record id="kg_whatsapp_commerce_page" model="website.page">
+            <field name="is_published">True</field>
+            <field name="url">/whatsapp-commerce</field>
+            <field name="view_id" ref="kg_whatsapp_commerce"/>
+            <field name="track">True</field>
+        </record>
+    </data>
+</odoo>

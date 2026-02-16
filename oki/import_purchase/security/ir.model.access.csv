@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gen_purchase_new,gen_purchase_new,model_gen_purchase,,1,1,1,1
+

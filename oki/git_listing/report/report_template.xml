@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="git_statement_documents">
+            <t t-call="web.html_container">
+                <div class="page" style="font-size:14px;">
+                    <div class="row mb8" style="font-size:14px;">
+                        <div class="col-6" style="font-size:14px;">
+                            <img width="50%" t-att-src="logo" alt="Logo" style="width:70px;height:70px"/>
+                        </div>
+                        <div class="col-6 text-right mb4" style="font-size:14px;">
+                            <div name="company_address" class="float-right mb4" style="font-size:14px;">
+                                <span t-raw="company_details" style="font-size:14px;"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 align="left" style="font-size:14px;">
+                        <span>From:
+                            <span t-esc="from_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                            To:
+                            <span t-esc="to_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                        </span><br/>
+                        <span>Date:
+                            <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y %H:%M')"/>
+                        </span>
+                    </h4>
+
+                    <div class="oe_structure" style="font-size:14px;"/>
+                    <div class="row" style="font-size:14px;">
+                        <t t-if="r_type == 'summary'">
+                            <h2 align="center" style="font-size:18px;">
+                                <span>Goods In Transit Listing: Summary</span>
+                                <br/>
+                            </h2>
+                            <table class="table table-condensed text-center"
+                                   style="font-size:14px;width:100%;border-collapse: collapse;border: 1px solid #484848">
+                                <thead style="font-size:16px;">
+                                    <tr>
+                                        <th style="text-align:left;border:1px solid #484848;">SN</th>
+                                        <th style="text-align:left;border:1px solid #484848;">GIT Doc No</th>
+                                        <th style="text-align:left;border:1px solid #484848;">Container Title</th>
+                                        <th style="text-align:left;border:1px solid #484848;">LCL/FCL</th>
+                                        <th style="text-align:left;border:1px solid #484848;">Eta Date</th>
+                                        <th style="text-align:left;border:1px solid #484848;">State</th>
+                                        <th style="text-align:right;border:1px solid #484848;">Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody style="font-size:14px;">
+                                    <t t-set="i" t-value="1"/>
+                                    <t t-foreach="data" t-as="data">
+                                        <tr>
+                                            <td style="text-align:left;border:1px solid #d4d8e1;">
+                                                <span t-esc="i"/>
+                                            </td>
+                                            <t t-set="i" t-value="i+1"/>
+                                            <td style="text-align:left;border:1px solid #d4d8e1;">
+                                                <span t-esc="data['git_no']"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1;">
+                                                <span t-esc="data['con_title']"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1;">
+                                                <span t-esc="data['lcl']"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1;">
+                                                <span t-esc="data['ar_date']"
+                                                      t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1;">
+                                                <span t-esc="data['state']"/>
+                                            </td>
+                                            <td style="text-align:right;border:1px solid #d4d8e1;">
+                                                <span t-esc="'{:,.2f}'.format(float(data['value']))"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <h2 align="center" style="font-size:18px;">
+                                <span>Goods In Transit Listing: Detailed</span>
+                                <br/>
+                            </h2>
+                            <table class="table table-condensed text-center"
+                                   style="font-size:14px;width:100%;border-collapse: collapse;border: 1px solid #484848">
+                                <thead style="font-size:16px;">
+                                    <tr>
+                                        <th style="text-align:left;border:1px solid #484848">
+                                            <span>SN</span>
+                                        </th>
+                                        <th style="text-align:left;border:1px solid #484848" width="9%">GIT Doc No</th>
+                                        <th style="text-align:left;border:1px solid #484848">Container Title</th>
+                                        <th style="text-align:left;border:1px solid #484848">Supplier Name</th>
+                                        <th style="text-align:left;border:1px solid #484848">LCL/FCL</th>
+                                        <th style="text-align:left;border:1px solid #484848" width="8%">ETA</th>
+                                        <th style="text-align:left;border:1px solid #484848">Part No</th>
+                                        <th style="text-align:left;border:1px solid #484848">Item Name</th>
+                                        <th style="text-align:left;border:1px solid #484848">LPO No</th>
+                                        <th style="text-align:left;border:1px solid #484848">LPO Qty</th>
+                                        <th style="text-align:left;border:1px solid #484848">Price</th>
+                                        <th style="text-align:left;border:1px solid #484848">GIT Qty</th>
+                                        <th style="text-align:left;border:1px solid #484848">GRV Qty</th>
+                                        <th style="text-align:left;border:1px solid #484848">Blnc Qty</th>
+                                    </tr>
+                                </thead>
+                                <tbody style="font-size:14px;">
+                                    <t t-set="i" t-value="1"/>
+                                    <t t-foreach="data" t-as="data">
+                                        <tr>
+                                            <td style="text-align:left;border:1px solid #d4d8e1">
+                                                <span t-esc="i"/>
+                                                <t t-set="i" t-value="i+1"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1">
+                                                <span t-esc="data['git_no']"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1">
+                                                <span t-esc="data['con_title']"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1">
+                                                <span t-esc="data['supplier']"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1">
+                                                <span t-esc="data['lcl']"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1">
+                                                <span t-esc="data['eta']"
+                                                      t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1">
+                                                <span t-esc="data['part_no']"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1">
+                                                <span t-esc="data['item_name']"/>
+                                            </td>
+                                            <td style="text-align:left;border:1px solid #d4d8e1">
+                                                <span t-esc="data['lpo_no']"/>
+                                            </td>
+                                            <td style="text-align:right;border:1px solid #d4d8e1">
+                                                <span t-esc="data['lpo_qty']"/>
+                                            </td>
+                                            <td style="text-align:right;border:1px solid #d4d8e1">
+                                                <span t-esc="'{:,.2f}'.format(float(data['value']))"/>
+                                            </td>
+                                            <td style="text-align:right;border:1px solid #d4d8e1">
+                                                <span t-esc="data['git_qty']"/>
+                                            </td>
+                                            <td style="text-align:right;border:1px solid #d4d8e1">
+                                                <span t-esc="data['grv_qty']"/>
+                                            </td>
+                                            <td style="text-align:right;border:1px solid #d4d8e1">
+                                                <span t-esc="data['diff']"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

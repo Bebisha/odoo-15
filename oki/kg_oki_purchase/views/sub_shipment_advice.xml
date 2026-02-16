@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sub_shipment_advice_form" model="ir.ui.view">
+        <field name="name">sub.shipment.advice.form</field>
+        <field name="model">sub.shipment.advice</field>
+        <field name="arch" type="xml">
+            <form string="Shipment Advice" class="o_purchase_advice">
+                <header>
+                    <button name="action_confirm" class="oe_highlight" states="draft" string="Confirm" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,closed" readonly="1"/>
+                </header>
+                <sheet>
+<!--                    <div class="oe_button_box" name="button_box">-->
+<!--                        <button class="oe_stat_button" name="action_view_stock_moves" type="object"-->
+<!--                                icon="fa-exchange" attrs="{'invisible': [('state', '!=', 'done')]}">-->
+<!--                            <div class="o_field_widget o_stat_info">-->
+<!--                                <span class="o_stat_text">Stock Moves</span>-->
+<!--                            </div>-->
+<!--                        </button>-->
+<!--                    </div>-->
+                    <div class="oe_title">
+                        <span class="o_form_label">Sub Goods In Transit</span>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id"
+                                   attrs="{'readonly': [('state','!=', 'draft')]}"/>
+                             <field name="company_id" groups="base.group_multi_company"
+                                   attrs="{'readonly': [('state','!=', 'draft')]}"/>
+                        </group>
+                        <group>
+                            <field name="date" attrs="{'readonly': [('state','!=', 'draft')]}"
+                                   required="1"/>
+                            <field name="git_id" />
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Products" name="products">
+<!--                            <button name="autopopulate_purchase_line" attrs="{'invisible':[('state','!=','draft')]}" string="Load products based on po" class="oe_highlight" type="object"/>-->
+                            <field name="shipment_lines">
+                                <tree string="Shipment products" editable="bottom">
+                                    <field name="shipment_id" invisible="1"/>
+                                    <field name="product_id" options="{'no_edit': True, 'no_create': True}"
+                                           attrs="{'readonly': [('parent.state','!=', 'draft')]}"/>
+                                    <field name="purchase_id" options="{'no_edit': True, 'no_create': True}"
+                                           attrs="{'readonly': [('parent.state','!=', 'draft')]}"/>
+                                     <field name="vendor_id" readonly="1" force_save="1"/>
+                                    <field name="purchase_line_id" options="{'no_edit': True, 'no_create': True}"
+                                           attrs="{'readonly': [('parent.state','!=', 'draft')]}"/>
+<!--                                    <field name="open_packaging_qty" force_save="1"/>-->
+                                    <field name="shipped_packaging_qty"
+                                           attrs="{'readonly': [('parent.state','!=', 'draft')]}"/>
+<!--                                    <field name="received_packaging_qty" readonly="1"/>-->
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sub_shipment_advice_filter" model="ir.ui.view">
+        <field name="name">sub.shipment.advice.select</field>
+        <field name="model">sub.shipment.advice</field>
+        <field name="arch" type="xml">
+            <search string="Search Shipment Advice">
+                <field name="name" />
+                <field name="user_id"/>
+                <filter name="my_sub_shipment_advices" string="My Shipments" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmed" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Closed" name="done" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="user" domain="[]" context="{'group_by': 'state'}"/>
+                    <filter string="Responsible User" name="user" domain="[]" context="{'group_by': 'user_id'}"/>
+                    <filter string="Company" name="company_wise" domain="[]" context="{'group_by': 'user_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sub_shipment_advice_tree" model="ir.ui.view">
+        <field name="name">sub.shipment.advice.tree</field>
+        <field name="model">sub.shipment.advice</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+            <tree string="Shipment Advice" decoration-success="state=='done'" decoration-muted="state=='cancel'"
+                  default_order="id desc">
+                <field name="name" string="Reference" readonly="1"/>
+                <field name="company_id" readonly="1" options="{'no_create': True}"
+                       groups="base.group_multi_company" optional="show"/>
+                <field name="user_id" optional="show"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sub_shipment_advice_action" model="ir.actions.act_window">
+        <field name="name">Sub Goods In Transit</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sub.shipment.advice</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="sub_shipment_advice_tree"/>
+        <field name="domain">[]</field>
+        <field name="search_view_id" ref="view_sub_shipment_advice_filter"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                There is no subshipment advice to show. Let's create one!
+            </p>
+        </field>
+    </record>
+
+
+<!--    <menuitem id="sub_shipment_advice_menu1" name="Sub GIT" sequence="13"-->
+<!--              parent="purchase.menu_procurement_management"-->
+<!--              action="sub_shipment_advice_action"  invisible="1" groups="stock.group_stock_manager,stock.group_stock_user"/>-->
+
+
+
+</odoo>

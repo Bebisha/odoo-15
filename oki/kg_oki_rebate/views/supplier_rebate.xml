@@ -1,0 +1,177 @@
+<odoo>
+  <data>
+
+    <record id="supplier_rebate_conf_tree" model="ir.ui.view">
+        <field name="name">supplier.rebate.conf.tree</field>
+        <field name="model">supplier.rebate.conf</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+<!--                <field name="seq_name" />-->
+                <field name="partner_id" />
+                <field name="year" />
+                <field name="q1_target" />
+                <field name="q2_target"/>
+                <field name="q3_target"/>
+                <field name="q4_target"/>
+                <field name="target"/>
+<!--                <field name="date_end" />-->
+            </tree>
+        </field>
+    </record>
+
+    <record id="supplier_rebate_conf_form" model="ir.ui.view">
+        <field name="name">supplier.rebate.conf.form</field>
+        <field name="model">supplier.rebate.conf</field>
+        <field name="arch" type="xml">
+            <form string="Rebate Form">
+                <header>
+                    <button name="action_confirm" data-hotkey="v" string="Confirm" type="object" attrs="{'invisible': [('state', 'not in', ['draft'])]}"/>
+                    <button name="action_close"  string="Close" type="object" attrs="{'invisible': [('state', 'not in', ['confirmed'])]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" required="1"   attrs="{'readonly':[('state','!=','draft')]}"/>
+                        </h1>
+                    </div>
+                    <group name="supplier_rebate_conf main">
+                        <group name="partner">
+<!--                            <field name="seq_name" string="Sequence" readonly="1"/>-->
+                            <field name="partner_id" domain="[('supplier_rank','>', 0)]" attrs="{'readonly':[('state','!=','draft')]}" required="1"/>
+                                    <field name="q1_target"  attrs="{'readonly':[('state','!=','draft')]}" string="Q1 Target" required="1"/>
+                                    <field name="q2_target"  attrs="{'readonly':[('state','!=','draft')]}" string="Q2 Target" required="1"/>
+                                    <field name="target"   attrs="{'readonly':[('state','!=','draft')]}" string="Target" readonly="1" force_save="1"/>
+                        </group>
+                         <group name="date_dtls">
+                             <field name="year" required="1"   attrs="{'readonly':[('state','!=','draft')]}"/>
+                              <field name="q3_target" required="1" string="Q3 Target"  attrs="{'readonly':[('state','!=','draft')]}"/>
+                             <field name="q4_target" required="1" string="Q4 Target"  attrs="{'readonly':[('state','!=','draft')]}"/>
+                        </group>
+                    </group>
+                    <group string="REBATE %">
+                        <group>
+                            <field name="q1_rebate_per" widget="percentage" required="1"   attrs="{'readonly':[('state','!=','draft')]}" string="Q1 Rebate %"/>
+                            <field name="q1_rebate_per"  widget="percentage" required="1"   attrs="{'readonly':[('state','!=','draft')]}"  string="Q2 Rebate %"/>
+                            <field name="annual_rebate_per" widget="percentage" required="1"   attrs="{'readonly':[('state','!=','draft')]}"  string="Annual Rebate %"/>
+                        </group>
+                        <group>
+                            <field name="q3_rebate_per" widget="percentage" required="1"   attrs="{'readonly':[('state','!=','draft')]}" string="Q3 Rebate %"/>
+                            <field name="q4_rebate_per" widget="percentage" required="1"   attrs="{'readonly':[('state','!=','draft')]}" string="Q4 Rebate %"/>
+                        </group>
+                    </group>
+                     <group string="ACHIEIVEMENT">
+                        <group style="margin-left:-0.5%">
+                            <field name="achive_amt" string="REBATE 100%"/>
+                        </group>
+<!--                        <group>-->
+<!--                            <field name="achive_amt_130"   string="REBATE 130%"/>-->
+<!--                        </group>-->
+                         <div class="row o_form_editable">
+                            <div class="column">
+                                <div class="row">
+<!--                                <div class="col-sm-12"></div>-->
+                                <div class="col-sm-2"> REBATE</div>
+                                     <div class="col-sm-3" style="margin-left:7%">
+                                        <field name="achive_per_120" attrs="{'readonly':[('state','!=','draft')]}" class="oe_inline" />
+                                     </div>
+                                     <div class="col-sm-3">
+                                            %
+                                     </div>
+                                    <div class="col-sm-3">
+                                         <field name="achive_amt_120" readonly="1" force_save="1" class="oe_inline" />
+                                    </div>
+                                </div>
+                            </div>
+                         </div>
+                          <div class="row o_form_editable">
+                             <div class="column">
+                                <div class="row">
+<!--                                <div class="col-sm-12"></div>-->
+                                <div class="col-sm-2"> REBATE</div>
+                                     <div class="col-sm-3" style="margin-left:7%">
+                                        <field name="achive_per_130" attrs="{'readonly':[('state','!=','draft')]}" class="oe_inline" />
+                                     </div>
+                                     <div class="col-sm-3">
+                                            %
+                                     </div>
+                                    <div class="col-sm-3">
+                                         <field name="achive_amt_130" readonly="1" force_save="1" class="oe_inline" />
+                                    </div>
+                                </div>
+                            </div>
+                         </div>
+
+                    </group>
+                     <notebook invisible="1">
+                        <page string="Rebate Configuration" name="rebate_line">
+                            <field name="rebate_line_ids"   attrs="{'readonly':[('state','!=','draft')]}">
+                                <tree>
+<!--                                    <field name="brand_dtls" width="20%"/>-->
+<!--                                    <field name="quarter"/>-->
+                                     <field name="target" string="Target" required="1"/>
+                                    <field name="achive_per"  string="Achive Percentage" />
+                                    <field name="rebate_per"  string="Rebate Percentage" />
+                                    <field name="rebate_amount"   string="Rebate Amount"/>
+                                </tree>
+                            </field>
+                        </page>
+                     </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+      <record id="supplier_rebate_conf_line_form" model="ir.ui.view">
+        <field name="name">supplier.rebate.conf.line.form</field>
+        <field name="model">supplier.rebate.conf.line</field>
+        <field name="arch" type="xml">
+            <form string="Rebate Line Form">
+                <sheet>
+                    <group name="supplier_rebate_conf_line main">
+                        <group name="brand">
+                            <field name="target" string="Target" required="1"/>
+<!--                            <field name="rebate_per" string="Rebate %" widget="Percentage"/>-->
+<!--                              <field name="rebate_amount" string="Rebate Amount"/>-->
+                        </group>
+                    </group>
+                         <group name="total_dtls">
+                            <field name="achive_per" string="Achivement (100%)"   widget="Percentage" required="1"/>
+                             <field name="achive_amt" string="Achivement Amount" />
+                        </group>
+                     <group name="total_dtls">
+                            <field name="achive_per_120" string="Achivement (120%)"   widget="Percentage" required="1"/>
+                             <field name="achive_amt_120" string="Achivement Amount" />
+                        </group>
+                     <group name="total_dtls">
+                            <field name="achive_per_130" string="Achivement (130%)"   widget="Percentage" required="1"/>
+                             <field name="achive_amt_130" string="Achivement Amount" />
+                        </group>
+
+                </sheet>
+            </form>
+        </field>
+      </record>
+
+        <record id='action_supplier_rebate_conf' model='ir.actions.act_window'>
+            <field name="name">Rebate Configuration</field>
+            <field name="res_model">supplier.rebate.conf</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No rebate configuration Yet
+                </p>
+            </field>
+        </record>
+
+        <menuitem action="action_supplier_rebate_conf" name="Rebate" parent="purchase.menu_purchase_config" id="menu_supplier_rebate_conf" sequence="3"/>
+  </data>
+</odoo>

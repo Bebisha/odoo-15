@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--     <template id="itron_external_header_po">-->
+    <!--        <t t-if="not o" t-set="o" t-value="doc"/>-->
+
+    <!--        <t t-if="not company">-->
+    <!--            &lt;!&ndash; Multicompany &ndash;&gt;-->
+    <!--            <t t-if="company_id">-->
+    <!--                <t t-set="company" t-value="company_id"/>-->
+    <!--            </t>-->
+    <!--            <t t-elif="o and 'company_id' in o">-->
+    <!--                <t t-set="company" t-value="o.company_id.sudo()"/>-->
+    <!--            </t>-->
+    <!--            <t t-else="else">-->
+    <!--                <t t-set="company" t-value="res_company"/>-->
+    <!--            </t>-->
+    <!--        </t>-->
+    <!--        <div class="header">-->
+    <!--            <div class="col-xs-12" style="line-height:13pt;">-->
+    <!--                <div class="col-xs-6" style="float: left;">-->
+    <!--                    <t>-->
+    <!--                        <img t-attf-src="data:image/*;base64,{{o.company_id.logo}}" height="80px" width="250px"/>-->
+    <!--                    </t>-->
+    <!--                </div>-->
+    <!--                <div class="col-xs-6" style="float: right;">-->
+    <!--                    <div class="float-right" align="right" style="font-size: 12pt;line-height: 23px;">-->
+    <!--                        <br/>-->
+    <!--                        <span class="text-left"-->
+    <!--                              style="font-size: 18pt;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;"-->
+    <!--                              t-field="o.company_id.name"/>-->
+    <!--                        <br/>-->
+    <!--                        <t t-if="o.company_id.zip">PO Box #-->
+    <!--                            <span t-field="o.company_id.zip"/>-->
+    <!--                            ,-->
+    <!--                        </t>-->
+    <!--                        <t t-if="o.company_id.street">-->
+    <!--                            <span t-field="o.company_id.street"/>-->
+    <!--                        </t>-->
+    <!--                        <br/>-->
+    <!--                        <t t-if="o.company_id.street2">-->
+    <!--                            <span t-field="o.company_id.street2"/>-->
+    <!--                            ,-->
+    <!--                        </t>-->
+    <!--                        <t t-if="o.company_id.city">-->
+    <!--                            <span t-field="o.company_id.city"/>-->
+    <!--                        </t>-->
+    <!--                        <br/>-->
+    <!--                        <t t-if="o.company_id.state_id">-->
+    <!--                            <span t-field="o.company_id.state_id.name"/>-->
+    <!--                            ,-->
+    <!--                        </t>-->
+    <!--                        <t t-if="o.company_id.country_id">-->
+    <!--                            <span t-field="o.company_id.country_id.name"/>-->
+    <!--                        </t>-->
+    <!--                        <br/>-->
+    <!--                        <t t-if="o.company_id.email">-->
+    <!--                            <span style="color:#900C3F;">-->
+    <!--                                <i class="fa fa-envelope"/>-->
+    <!--                            </span>-->
+    <!--                            :-->
+    <!--                            <span t-field="o.company_id.email"/>-->
+    <!--                        </t>-->
+    <!--                        <br/>-->
+    <!--                        <t t-if="o.company_id.phone">-->
+    <!--                            <span style="color:#900C3F;">-->
+    <!--                                <i class="fa fa-phone"/>-->
+    <!--                            </span>-->
+    <!--                            :-->
+    <!--                            <span t-field="o.company_id.phone"/>-->
+    <!--                        </t>-->
+    <!--                        <br/>-->
+    <!--                        <t t-if="o.company_id.vat">-->
+    <!--                            <span>VATIN # :</span>-->
+    <!--                            <span t-field="o.company_id.vat"/>-->
+    <!--                        </t>-->
+    <!--                    </div>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </div>-->
+
+
+    <!--        <div class="article " t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"-->
+    <!--             t-att-data-oe-lang="o and o.env.context.get('lang')">-->
+    <!--            <t t-call="web.address_layout"/>-->
+    <!--            <t t-raw="0"/>-->
+    <!--        </div>-->
+
+
+    <!--        <div class="footer">-->
+    <!--            <div class="text-center">-->
+    <!--                <div class="col-xs-12" align="center" style="line-height:12px;">-->
+    <!--                    <span t-field="o.company_id.name"/>,Office #<span t-field="o.company_id.street"/>,<span-->
+    <!--                        t-field="o.company_id.street2"/>,<span t-field="o.company_id.city"/>,-->
+    <!--                    PO Box #<span t-field="o.company_id.zip"/>,-->
+    <!--                    <span t-field="o.company_id.state_id.name"/>-->
+    <!--                </div>-->
+    <!--                <div class="col-xs-12" align="center" style="line-height:12px;">-->
+    <!--                    <span style="color:#900C3F;">-->
+    <!--                        <i class="fa fa-envelope"/>-->
+    <!--                    </span>-->
+    <!--                    :<span t-field="o.company_id.email"/>,-->
+    <!--                    <span style="color:#900C3F;">-->
+    <!--                        <i class="fa fa-phone"/>-->
+    <!--                    </span>-->
+    <!--                    :-->
+    <!--                    <span t-field="o.company_id.phone"/>-->
+    <!--                </div>-->
+    <!--            </div>-->
+    <!--        </div>-->
+    <!--    </template>-->
+
+
+    <template id="sales_statement_documents">
+        <t t-call="web.html_container">
+            <!--             <div class="header" style="margin-top:3%">-->
+            <div class="row mb8">
+                <div class="col-6">
+                    <img width="50%" t-att-src="logo" alt="Logo" style="height:70px"/>
+                    <br/>
+                </div>
+                <div class="col-6 text-right mb4">
+                    <div name="company_address" class="float-right mb4">
+                        <span t-raw="company_address"></span>
+                    </div>
+                </div>
+            </div>
+            <!--                </div>-->
+
+            <h5 align="left">
+                <span>From:
+                    <span t-esc="from_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                    To:
+                    <span t-esc="to_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                </span>
+                <br/>
+                <span>Date:
+                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y %H:%M')"/>
+                </span>
+            </h5>
+
+            <div class="oe_structure"/>
+            <div class="row">
+                <t t-if="r_type == 'summary'">
+                    <h2 align="center">
+                        <span>Invoice Listing:Summary</span>
+                        <br/>
+                    </h2>
+                    <table class="table table-condensed text-center"
+                           style="font-size:11px;width:100%;border-collapse: collapse;border: 1px solid #484848">
+                        <thead>
+                            <tr style="font-size:14px;">
+                                <th style="text-align:left;border:1px solid #484848;">SN</th>
+                                <th style="text-align:left;border:1px solid #484848;">Date</th>
+                                <th style="text-align:left;border:1px solid #484848;">Inv No</th>
+                                <th style="text-align:left;border:1px solid #484848;">Code</th>
+                                <th style="text-align:left;border:1px solid #484848;">Customer</th>
+                                <th style="text-align:right;border:1px solid #484848;">Discount</th>
+                                <th style="text-align:right;border:1px solid #484848;">Amount</th>
+                                <th style="text-align:right;border:1px solid #484848;">Cost</th>
+                                <th style="text-align:right;border:1px solid #484848;">Profit</th>
+                                <th style="text-align:right;border:1px solid #484848;">Profit %</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-set="i" t-value="1"></t>
+                            <t t-foreach="data" t-as="data">
+                                <tr style="font-size:14px;">
+                                    <td style="text-align:left;border:1px solid #484848;">
+                                        <span t-esc="i"/>
+                                    </td>
+                                    <t t-set="i" t-value="i+1"></t>
+                                    <td style="text-align:left;border:1px solid #484848;">
+                                        <span t-esc="data['date']"
+                                              t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                    </td>
+                                    <td style="text-align:left;border:1px solid #484848;">
+                                        <span t-esc="data['inv_no']"/>
+                                    </td>
+                                    <td style="text-align:left;border:1px solid #484848;">
+                                        <span t-esc="data['code']"/>
+                                    </td>
+                                    <td style="text-align:left;border:1px solid #484848;">
+                                        <span t-esc="data['customer']"/>
+                                    </td>
+                                    <td style="text-align:right;border:1px solid #484848;">
+                                        <span t-esc="'{:,.2f}'.format(float(data['discount']))"/>
+                                    </td>
+                                    <td style="text-align:right;border:1px solid #484848;">
+                                        <span t-esc="'{:,.2f}'.format(float(data['amount']))"/>
+                                    </td>
+                                    <td style="text-align:right;border:1px solid #484848;">
+                                        <span t-esc="'{:,.2f}'.format(float(data['cost']))"/>
+                                    </td>
+                                    <td style="text-align:right;border:1px solid #484848;">
+                                        <span t-esc="'{:,.2f}'.format(float(data['profit']))"/>
+                                    </td>
+                                    <td style="text-align:right;border:1px solid #484848;">
+                                        <span t-esc="'{:,.2f}'.format(float(data['profit_per']))"/>
+                                    </td>
+                                </tr>
+
+                            </t>
+                        </tbody>
+                    </table>
+                    <table class="table table-condensed text-center"
+                           style="font-size:11px;width:100%;border:1px solid #484848;">
+                        <tr style="font-size:14px;">
+                            <th style="width:40%"></th>
+                            <th style="text-align:right;width:30%">
+                                <span>Grand Total</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right;width:30%">
+                                <span t-esc="'{:,.2f}'.format(float(g_total))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right">
+                                <span>Gross Sales</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right">
+                                <span t-esc="'{:,.2f}'.format(float(amount_total))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right">
+                                <span>Less Discount</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right">
+                                <span t-esc="'{:,.2f}'.format(float(less_discount))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right">
+                                <span>Add Freight</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right">
+                                <span t-esc="'{:,.2f}'.format(float(add_freight))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right">
+                                <span>Total Sales</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right">
+                                <span t-esc="'{:,.2f}'.format(float(total_sale))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right">
+                                <span>Less Return</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right">
+                                <span t-esc="'{:,.2f}'.format(float(less_return))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right">
+                                <span>Net Sales</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right">
+                                <span t-esc="'{:,.2f}'.format(float(net_sale))"/>
+                            </th>
+                        </tr>
+                    </table>
+                </t>
+                <t t-else="">
+                    <h2 align="center">
+                        <span>Invoice Listing:Detailed</span>
+                        <br/>
+                    </h2>
+                    <table class="table table-condensed text-center"
+                           style="font-size:11px;width:100%;border-collapse: collapse;border: 1px solid #484848">
+                        <thead>
+                            <tr style="font-size:14px;">
+                                <th style="text-align:left;border:1px solid #484848">
+                                    <span>SN</span>
+                                </th>
+                                <th style="text-align:left;border:1px solid #484848;">
+                                    <span>Date</span>
+                                </th>
+                                <th style="text-align:left;border:1px solid #484848;">Invoice No</th>
+                                <th style="text-align:left;border:1px solid #484848;">Customer</th>
+                                <th style="text-align:left;border:1px solid #484848;">Part No</th>
+                                <th style="text-align:left;border:1px solid #484848;">Item Name</th>
+                                <th style="text-align:left;border:1px solid #484848;">Location</th>
+                                <th style="text-align:left;border:1px solid #484848;">Quantity</th>
+                                <th style="text-align:left;border:1px solid #484848;">Price</th>
+                                <th style="text-align:left;border:1px solid #484848;">Amount</th>
+                                <th style="text-align:left;border:1px solid #484848;">DO No</th>
+                                <th style="text-align:left;border:1px solid #484848;">PO No</th>
+                                <th style="text-align:left;border:1px solid #484848;">GRV</th>
+                                <th style="text-align:left;border:1px solid #484848;">BOE No</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-set="i" t-value="1"></t>
+
+                            <t t-foreach="data" t-as="data">
+                                <t t-if="data['type']=='line'">
+                                    <tr style="font-size:14px;">
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="i"/>
+                                            <t t-set="i" t-value="i+1"></t>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['date']"
+                                                  t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['inv_no']"/>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['cust']"/>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['part_no']"/>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['name']"/>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['location']"/>
+                                        </td>
+                                        <td style="text-align:right;border:1px solid #484848;">
+                                            <span t-esc="'{:,.2f}'.format(float(data['qty']))"/>
+                                        </td>
+                                        <td style="text-align:right;border:1px solid #484848;">
+                                            <span t-esc="'{:,.2f}'.format(float(data['price']))"/>
+                                        </td>
+                                        <td style="text-align:right;border:1px solid #484848;">
+                                            <span t-esc="'{:,.2f}'.format(float(data['amount']))"/>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['do']"/>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['po']"/>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['lot_name']"/>
+                                        </td>
+                                        <td style="text-align:left;border:1px solid #484848;">
+                                            <span t-esc="data['boe']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-else="">
+                                    <tr style="font-size:14px;">
+                                        <th style="text-align:center;border:1px solid #484848;border-collapse: collapse;"
+                                            colspan="5">
+                                            <span t-esc="data['name']"/>
+                                        </th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th style="text-align:right;border:1px solid #484848;border-collapse: collapse;">
+                                            <span t-esc="'{:,.2f}'.format(float(data['total']))"/>
+                                        </th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th style="border:1px solid #484848;border-collapse: collapse;"></th>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+                    <table class="table table-condensed text-center"
+                           style="font-size:11px;width:100%;border:1px solid #484848;border-collapse: collapse;">
+                        <tr style="font-size:14px;">
+                            <th style="width:40%"></th>
+                            <th style="text-align:right;width:30%;">
+                                <span>Grand Total</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right;width:30%;">
+                                <span t-esc="'{:,.2f}'.format(float(g_total))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span>Gross Sales</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span t-esc="'{:,.2f}'.format(float(amount_total))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span>Less Discount</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span t-esc="'{:,.2f}'.format(float(less_discount))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span>Credit Sales</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span t-esc="'{:,.2f}'.format(float(credit_sale))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span>Add Freight</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span t-esc="'{:,.2f}'.format(float(add_freight))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span>Total Sales</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span t-esc="'{:,.2f}'.format(float(total_sale))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span>Less Return</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span t-esc="'{:,.2f}'.format(float(less_return))"/>
+                            </th>
+                        </tr>
+                        <tr style="font-size:14px;">
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span>Net Sales</span>
+                            </th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th style="text-align:right;">
+                                <span t-esc="'{:,.2f}'.format(float(net_sale))"/>
+                            </th>
+                        </tr>
+                    </table>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

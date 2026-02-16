@@ -1,0 +1,11 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_rebate" model="ir.sequence">
+            <field name="name">Rebate Master</field>
+            <field name="code">rebate.conf</field>
+            <field name="prefix">RB</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="action_print_rebate_report" model="ir.actions.report">
+            <field name="name">Rebate Report</field>
+            <field name="model">rebate.statement.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="print_report_name">'Rebate Report'</field>
+            <field name="report_name">kg_rebate_report.rebate_report_documents</field>
+            <field name="report_file">kg_rebate_report.report_aged_partner</field>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

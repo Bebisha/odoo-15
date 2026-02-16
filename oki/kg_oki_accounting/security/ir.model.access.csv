@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pkl_data,pkl_data,model_pkl_data,,1,1,1,1
+access_pkl_data_line,pkl_data_line,model_pkl_data_line,,1,1,1,1
+access_hs_data,hs_data,model_hs_data,,1,1,1,1
+access_hs_data_line,hs_data_line,model_hs_data_line,,1,1,1,1
+access_journal_voucher_user,access.journal.voucher.model,model_journal_voucher,base.group_user,1,1,1,1
+access_journal_voucher_line_user,access.journal.voucher.line.model,model_journal_voucher_line,base.group_user,1,1,1,1

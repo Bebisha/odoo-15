@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<menuitem id="menu_action_account_form" name="Account Type" action="account.action_account_type_form" groups="account.group_account_readonly" sequence="1" parent="account.account_account_menu"/>
+
+	<data>
+		<record id="account_type_inherit" model="ir.ui.view">
+        <field name="name">account.account.type.inherit</field>
+        <field name="model">account.account.type</field>
+        <field name="inherit_id" ref="account.view_account_type_form"/>
+        <field name="arch" type="xml">
+        	<field name="include_initial_balance" position="before">
+        		<field name="internal_group"/>
+        	</field>
+        </field>
+    	</record>
+	</data>
+</odoo>

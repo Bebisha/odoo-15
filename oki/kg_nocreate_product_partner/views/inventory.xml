@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- disable partner and product creating option from stock picking form   -->
+    <record id="stock_picking_form_view_inherited_id" model="ir.ui.view">
+        <field name="name">stock.picking.form.view.inherited</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_id']"
+                   position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from replenish tree   -->
+    <record model="ir.ui.view" id="inventory_replanish_tree_view_inherit_nocreate">
+        <field name="name">stock.warehouse.orderpoint.tree.editable</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.view_warehouse_orderpoint_tree_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+    <!-- disable partner and product creating option from scrap form   -->
+    <record model="ir.ui.view" id="inventory_scrap_form_view_inherit_nocreate">
+        <field name="name">stock.scrap.form</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='owner_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from landed cost form -->
+    <record id="landed_cost_form_view_inherited" model="ir.ui.view">
+        <field name="name">stock.landed.cost.form_inherited</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='cost_lines']/tree/field[@name='product_id']"
+                   position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from BOM reference form  -->
+    <record id="bom_ref_form_view_inherited" model="ir.ui.view">
+        <field name="name">stock.production.lot.form</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']"
+                   position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from storage category capacity form -->
+    <record id="storage_cat_cap_view_inherited" model="ir.ui.view">
+        <field name="name">stock.storage.category.capacity.tree</field>
+        <field name="model">stock.storage.category.capacity</field>
+        <field name="inherit_id" ref="stock.stock_storage_category_capacity_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  disable partner and product creating option from product category form      -->
+    <record id="product_cat_view_inherited" model="ir.ui.view">
+        <field name="name">stock.storage.category.capacity.tree</field>
+        <field name="model">product.packaging</field>
+        <field name="inherit_id" ref="product.product_packaging_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from reordering rules form   -->
+    <record id="reordering_rule_view_inherited" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.tree.editable.config</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.view_warehouse_orderpoint_tree_editable_config"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

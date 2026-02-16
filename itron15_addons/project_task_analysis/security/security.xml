@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <record id="resource_approval_access" model="res.groups">
+            <field name="name">Resource Requester</field>
+            <field name="comment">Show Resource Requesting Form</field>
+        </record>
+        <record id="edit_readonly_access" model="res.groups">
+            <field name="name">Edit Allocation</field>
+            <field name="comment">Show Edit/Readonly Action</field>
+        </record>
+
+        <record id="resource_multi_company_rule" model="ir.rule">
+            <field name="name">Resource pool Multi-Company Rule</field>
+            <field name="model_id" ref="model_project_resource_pool"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+z
+        <!--    <record id="group_show_line_subtotals_tax_excluded" model="res.groups">-->
+        <!--        <field name="name">Tax display B2B</field>-->
+        <!--        <field name="comment">Show line subtotals without taxes (B2B)</field>-->
+        <!--        <field name="category_id" ref="base.module_category_hidden"/>-->
+        <!--    </record>-->
+
+
+    </data>
+</odoo>

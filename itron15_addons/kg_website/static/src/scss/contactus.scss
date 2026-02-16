@@ -1,0 +1,106 @@
+.kgAboutusBranches .round-sm span{
+    line-height:150px;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.kgAboutusBranches .round-bg span{
+    line-height:220px;
+    font-weight: 700;
+    font-size: 26px;
+}
+.kgAboutusBranches .branchMain span{
+    margin:auto;
+}
+
+
+.kgAboutusBranches .round-sm img{
+    width: 150px;
+    height: 150px;
+    border-radius: 150px;
+    cursor:pointer;
+}
+
+.kgAboutusBranches .round-bg img{
+    width: 220px;
+    height: 220px;
+    border-radius: 150px;
+    cursor:pointer;
+}
+.kgAboutusBranches .row{
+    margin:0px;
+}
+
+#ourBranchHR{
+    border-top: 3px solid grey;
+    width: 30%;
+}
+
+.KGSocialLinksContactus ul.ULSocial {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.KGSocialLinksContactus ul.ULSocial > li {
+  display: inline-block;
+}
+
+.KGSocialLinksContactus ul.ULSocial > li > a {
+    display: inline-block;
+    font-size: 30px;
+    line-height: 100px;
+    width: 100px;
+    height: 100px;
+    border-radius: 100px;
+    background-color: #222222;
+    color: #fff;
+    margin: 30px;
+}
+
+.KGSocialLinksContactus ul.ULSocial > li > a:hover {
+  text-decoration: none;
+  background-color: #ee7c22;
+}
+
+.KGSocialLinksContactus{
+    background-color:#2e448d;
+}
+
+.KgContactUsPage .ContactUsBtn{
+    background-color: white;
+    color: black !important;
+    padding: 8px 15px;
+    border-radius: 25px;
+}
+
+.KgContactUsPage .ContactUsBtn:hover{
+    padding: 8px 30px;
+}
+
+.KgContactUsPage .s_website_form .contact-box{
+    width: 600px;
+    margin: auto;
+}
+
+.KgContactUsPage .s_website_form .contact-box .o_website_form_send:hover{
+    width:130px;
+}
+
+.KgContactUsPage .s_website_form .contact-box .o_website_form_send{
+    background-color: #2e448d;
+    color: white;
+}
+
+.kg-contactus-sales-mail{
+    font-size:42px;
+}
+
+.kg-selft-kiosk-para{width:900px;margin:auto;font-size:24px;}
+
+@media only screen and (max-width: 605px) {
+    .kg-contactus-sales-mail{ font-size:27px;font-weight:700;}
+    .kg-contactus-form{width:365px;}
+    .kg-selft-kiosk-para{width:auto;}
+}

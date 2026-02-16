@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rebate_conf,rebate_conf,model_rebate_conf,,1,1,1,1
+access_rebate_conf_line,rebate_conf_line,model_rebate_conf_line,,1,1,1,1
+
+access_supplier_rebate_conf,supplier_rebate_conf,model_supplier_rebate_conf,,1,1,1,1
+access_supplier_rebate_conf_line,supplier_rebate_conf_line,model_supplier_rebate_conf_line,,1,1,1,1

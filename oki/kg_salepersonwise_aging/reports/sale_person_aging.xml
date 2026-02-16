@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="salesmanwise_report">
+        <t t-call="web.html_container">
+            <div class="header">
+                    <div class="row mb8">
+                        <div class="col-6">
+                            <img width="50%" t-att-src="logo" alt="Logo"/>
+                        </div>
+                        <div class="col-6 text-right mb4">
+                            <div name="company_address" class="float-right mb4">
+                                <span t-esc="company_details"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h2 align="center">
+                    <span >Salesmanwise Aging</span>
+                    <br/>
+                </h2>
+             <h6 align="left">
+                    <span >As on:<span t-esc="as_on" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/></span>
+                </h6>
+
+             <div class="oe_structure"/>
+            <div class="row" >
+                    <table class="table table-condensed text-center" style="font-size:14px;width:100%">
+                        <thead>
+                            <tr style="font-size:12px;">
+<!--                                <th></th>-->
+                                <th style="text-align:left">
+                                    <span>Sales Person</span>
+                                </th>
+                                <th style="text-align:right"><span t-esc="data1['4']['name']"/></th>
+                                <th style="text-align:right"><span t-esc="data1['3']['name']"/></th>
+                                <th style="text-align:right"><span t-esc="data1['2']['name']"/></th>
+                                <th style="text-align:right"><span t-esc="data1['1']['name']"/></th>
+                                <th style="text-align:right"><span t-esc="data1['0']['name']"/></th>
+                                <th style="text-align:right">Total</th>
+<!--                                <th style="text-align:right">Total</th>-->
+                            </tr>
+                        </thead>
+                        <t t-if="is_detailed">
+                              <tbody>
+                                  <t t-foreach="due_list" t-as="due">
+                                      <t t-if="len(due['partner_dtls']) !=0">
+                                      <tr>
+                                          <th style="text-align:left"><span t-esc="due['salesperson'][0]"/></th>
+                                          <t t-set="tot" t-value="float(due['salesperson'][1])+float(due['salesperson'][2])+float(due['salesperson'][3])+float(due['salesperson'][4])+float(due['salesperson'][5])"/>
+                                          <th style="text-align:right"><span t-esc="'{:,.2f}'.format(float(due['salesperson'][1]))"/></th>
+                                          <th style="text-align:right"><span t-esc="'{:,.2f}'.format(float(due['salesperson'][2]))"/></th>
+                                          <th style="text-align:right"><span t-esc="'{:,.2f}'.format(float(due['salesperson'][3]))"/></th>
+                                          <th style="text-align:right"><span  t-esc="'{:,.2f}'.format(float(due['salesperson'][4]))"/></th>
+                                          <th style="text-align:right"><span t-esc="'{:,.2f}'.format(float(due['salesperson'][5]))"/></th>
+                                          <th style="text-align:right"><span t-esc="'{:,.2f}'.format(float(tot))"/></th>
+                                      </tr>
+                                      <t t-foreach="due['partner_dtls']" t-as="p_dtls">
+                                           <tr>
+                                          <td style="padding-left:5%"><span  t-esc="p_dtls[0]"/></td>
+                                          <td style="text-align:right" ><span  t-esc="'{:,.2f}'.format(float(p_dtls[1]))"/></td>
+                                          <td style="text-align:right"><span t-esc="'{:,.2f}'.format(float(p_dtls[2]))"/></td>
+                                          <td style="text-align:right"><span t-esc="'{:,.2f}'.format(float(p_dtls[3]))"/></td>
+                                          <td style="text-align:right"><span t-esc="'{:,.2f}'.format(float(p_dtls[4]))"/></td>
+                                          <td style="text-align:right"><span t-esc="'{:,.2f}'.format(float(p_dtls[5]))"/></td>
+                                          <td style="text-align:right"><span  t-esc="'{:,.2f}'.format(float(p_dtls[6]))"/></td>
+                                        </tr>
+                                          </t>
+                                      </t>
+                                  </t>
+                              </tbody>
+                        </t>
+                        <t t-else="">
+                            <tbody>
+                            <tr t-foreach="due_list" t-as="due">
+<!--                                <td></td>-->
+                                <td style="text-align:right">
+                                     <span t-esc="due[0]" />
+                                </td>
+                                <td style="text-align:right">
+                                   <span t-esc="'{:,.2f}'.format(float(due[1]))" />
+                                </td>
+                                <td style="text-align:right">
+                                   <span t-esc="'{:,.2f}'.format(float(due[2]))" />
+                                </td>
+                                <td style="text-align:right">
+                                   <span t-esc="'{:,.2f}'.format(float(due[3]))" />
+                                </td>
+                                <td style="text-align:right">
+                                   <span t-esc="'{:,.2f}'.format(float(due[4]))" />
+                                </td>
+                                 <td style="text-align:right">
+                                   <span t-esc="'{:,.2f}'.format(float(due[5]))" />
+                                </td>
+                                 <td style="text-align:right">
+                                   <span t-esc="'{:,.2f}'.format(float(due[6]))" />
+                                </td>
+                            </tr>
+                        </tbody>
+                        </t>
+
+                    </table>
+            </div>
+
+<!--                <div class="row">-->
+<!--                    <div class="col-6 text-right mb4">-->
+<!--                        <div name="company_address">-->
+<!--                            <span t-esc="company_details" style="font-size:11px;width:100%"></span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                </div>-->
+
+<!--                <div class="row">-->
+<!--                    <table class="table table-condensed" style="font-size:11px;width:100%">-->
+<!--                         <tbody>-->
+<!--                            <tr style="font-size:10px;">-->
+<!--                                <td colspan="4">-->
+<!--                                    <span t-esc="date_end"/>-->
+<!--                                </td>-->
+<!--                                <td colspan="4">-->
+<!--                                    <strong>Prepared by :</strong>-->
+<!--                                    <span t-esc="user.name"/>-->
+<!--                                </td>-->
+<!--                            </tr>-->
+<!--                         </tbody>-->
+<!--                    </table>-->
+<!--                </div>-->
+
+<!--                <t t-set="total" t-value="total+price_subtotal_total" />-->
+<!--            </div>-->
+            <!--            </t>-->
+        </t>
+    </template>
+</odoo>

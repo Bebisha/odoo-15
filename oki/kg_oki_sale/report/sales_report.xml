@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="sale.action_report_saleorder" model="ir.actions.report">
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+        </record>
+
+        <template id="sale_report_modification" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//th[@name='th_description']" position="before">
+                <th name="sl_num" class="text-left">
+                    <span>Sl</span>
+                </th>
+                <th name="th_part" class="text-left">
+                    <span>#Part</span>
+                </th>
+            </xpath>
+            <xpath expr="//th[@name='th_description']" position="after">
+                <t t-if="doc.show_image">
+                    <th name="th_img" class="text-left">
+                        <span>Image</span>
+                    </th>
+                </t>
+            </xpath>
+            <xpath expr="//th[@name='th_quantity']" position="after">
+                <th name="th_unit" class="text-right">
+                    <span>UoM</span>
+                </th>
+            </xpath>
+            <xpath expr="//th[@name='th_subtotal']" position="after">
+                <th name="th_avail" class="text-left">
+                    <span>Availability</span>
+                </th>
+            </xpath>
+            <xpath expr="//th[@name='th_subtotal']" position="after">
+                <th name="th_net" class="text-right">
+                    <span>Net</span>
+                </th>
+            </xpath>
+
+            <xpath expr="//td[@name='td_name']" position="before">
+                <td>
+                    <span t-esc="line_index + 1"/>
+                </td>
+                <td name="td_part">
+                    <span t-field="line.product_id.default_code"/>
+                </td>
+            </xpath>
+
+            <xpath expr="//td[@name='td_name']" position="after">
+                <t t-if="doc.show_image">
+                    <td style="width:30px;height:20px" id="image">
+                        <span t-field="line.product_id.image_1920" style="width:30px" t-options='{"widget": "image"}'/>
+                    </td>
+                </t>
+            </xpath>
+            <xpath expr="//td[@name='td_name']" position="replace">
+                <td name="td_name">
+                    <span t-field="line.product_id.name"/>
+                </td>
+            </xpath>
+            <xpath expr="//td[@name='td_quantity']" position="replace">
+                <td name="td_quantity" class="text-right">
+                    <span t-field="line.product_uom_qty"/>
+                </td>
+                <td name="td_uom" class="text-right">
+                    <span t-field="line.product_uom"/>
+                </td>
+            </xpath>
+            <xpath expr="//td[@name='td_subtotal']" position="after">
+                <th name="td_avail" class="text-left">
+                    <span t-field="line.availability"/>
+                </th>
+            </xpath>
+            <xpath expr="//td[@name='td_priceunit']" position="replace">
+                <th name="td_priceunit_new" class="text-right">
+                   <span t-esc="doc.currency_id._convert(line.price_unit, doc.pricelist_id.currency_id, doc.company_id, doc.date_order)"/>
+                </th>
+            </xpath>
+            <xpath expr="//td[@name='td_subtotal']" position="replace">
+                <td name="td_subtotal" class="text-right o_price_total">
+                    <span t-esc="'%.2f %s' % (doc.currency_id._convert(line.price_subtotal, doc.pricelist_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>
+<!--                    <span t-field="line.price_subtotal"/>-->
+                </td>
+                <td name="td_net" class="text-right o_price_total">
+<!--                    <span t-field="line.price_total"/>-->
+                    <span t-esc="'%.2f %s' % (doc.currency_id._convert(line.price_total, doc.pricelist_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>
+                </td>
+            </xpath>
+        </template>
+
+        <!-- Sale order alternative products lines -->
+        <template id="sale_report_modification_inherited_id"
+                  inherit_id="sale_management.report_saleorder_document_inherit_sale_management">
+
+
+            <xpath expr="//th[@name='th_option_name']" position="before">
+                <th name="th_option_sl" class="text-left">Sl</th>
+            </xpath>
+
+            <xpath expr="//th[@name='th_option_name']" position="after">
+                <th name="th_option_uom" class="text-left">UoM</th>
+                <th name="th_option_qty" class="text-left">Quantity</th>
+                <th name="th_option_qty" class="text-left">Net</th>
+                <th name="th_option_qty" class="text-left">Availability</th>
+            </xpath>
+
+            <xpath expr="//tbody[hasclass('sale_tbody')]/tr" position="replace">
+                <t t-set="numeric_sl_no" t-value="1"/>
+
+                <t t-foreach="doc.order_line" t-as="orderline">
+                    <t t-set="letter_sl_no" t-value="'A'"/>
+
+                    <tr t-foreach="doc.sale_order_option_ids.filtered(lambda ol: orderline.product_id.id == ol.original_product_id.product_id.id)"
+                        t-as="option">
+
+                        <t t-if="orderline.product_id.id == option.original_product_id.product_id.id">
+                            <td>
+                                <t t-esc="str(numeric_sl_no) + '.' + letter_sl_no"/>
+
+                                <t t-set="letter_sl_no" t-value="chr(ord(letter_sl_no) + 1)"/>
+                            </td>
+                            <td name="td_option_name">
+                                <span t-field="option.name"/>
+                            </td>
+                            <td name="td_uom">
+                                <span t-field="option.uom_id"/>
+                            </td>
+                            <td name="td_qty">
+                                <span t-field="option.quantity"/>
+
+                            </td>
+                            <td name="td_qty">
+<!--                                <span t-field="orderline.price_subtotal"/>-->
+                                 <span t-esc="'%.2f %s' % (doc.currency_id._convert(orderline.price_subtotal, doc.pricelist_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>
+                            </td>
+                            <td name="td_qty">
+                                <span t-field="orderline.availability"/>
+<!--                                <span t-esc="'%.2f %s' % (doc.currency_id._convert(orderline.availability, doc.pricelist_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>-->
+<!--                                <span t-esc="'%.2f %s' % (doc.currency_id._convert(doc.amount_untaxed, doc.pricelist_id.currency_id, doc.company_id, doc.date_order), doc.pricelist_id.currency_id.name)"/>-->
+                            </td>
+
+
+                            <td t-if="has_option_discount" name="td_option_discount"
+                                groups="product.group_discount_per_so_line">
+                                <strong t-if="option.discount != 0.0" class="text-info">
+                                    <t t-esc="((option.discount % 1) and '%s' or '%d') % option.discount"/>%iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+                                </strong>
+                            </td>
+                            <td name="td_option_price_unit">
+                                <strong class="text-right">
+                                    <div t-field="option.price_unit"
+                                         t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}'
+                                         t-att-style="option.discount and 'text-decoration: line-through' or None"
+                                         t-att-class="option.discount and 'text-danger' or None"/>
+                                    <div t-if="option.discount">
+                                        <t t-esc="'%.2f' % ((1-option.discount / 100.0) * option.price_unit)"/>
+                                    </div>
+                                </strong>
+                            </td>
+                        </t>
+                    </tr>
+                    <t t-set="numeric_sl_no" t-value="numeric_sl_no+1"/>
+                </t>
+            </xpath>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="stock_delivery_order_report_document_id">
+        <div class="header">
+            <style>
+                .cust_tab {
+                height: 80px;
+                }
+                .noborder
+                {
+                border:none;
+                }
+                .nobottomborder
+                {
+                border-bottom: none;
+                }
+                .td_overflow
+                {
+                max-width: 60%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                }
+            </style>
+
+            <table width="80%" style="border-collapse:collapse;font-size:14px;margin-left:10%">
+                <tr>
+                    <td width="50%" height="50%">
+                        <table width="100%">
+                            <tr>
+                                <td>
+                                    <h5>
+                                        <p t-esc="doc.company_id.name"/>
+                                    </h5>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span t-field="doc.company_id.street"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>P.O Box
+                                    <span t-field="doc.company_id.zip"/>
+                                    <span style="margin-left:1%" t-field="doc.company_id.country_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Tel:
+                                    <span t-field="doc.company_id.phone"/>
+                                    <span style="margin-left:1%">Fax:</span>
+                                    <span t-field="doc.company_id.fax"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Email:
+                                    <span t-field="doc.company_id.email"/>
+                                    <span style="margin-left:1%">Website:</span>
+                                    <span t-field="doc.company_id.website"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>TRN:
+                                    <span t-field="doc.company_id.vat"></span>
+                                </td>
+                            </tr>
+                        </table>
+                        <table width="100%">
+                            <tr>
+                                <th width="50%">
+                                    <div style="background-color:black;color:white;width:30%;text-align:center">
+                                        SOLD TO
+                                    </div>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td width="50%">
+                                    <table width="100%" style="font-size:13px">
+                                        <tr>
+                                            <td colspan="2">
+                                                <b>
+                                                    <span t-field="doc.partner_id"/>
+                                                </b>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <t t-if="doc.invoice_id.attention_id">
+                                                    Attention :
+                                                    <span t-field="doc.invoice_id.attention_id.name"/>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span t-field="doc.partner_id.street"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>P.O Box
+                                                <span t-field="doc.partner_id.zip"/>
+                                                <span style="margin-left:1%"
+                                                      t-field="doc.partner_id.country_id.name"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>TEL:</td>
+                                            <td>
+                                                <span t-field="doc.partner_id.vat"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>TRN:</td>
+                                            <td>
+                                                <span t-field="doc.partner_id.vat"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>FAX:</td>
+                                            <td>
+                                                <span t-field="doc.partner_id.fax"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <th width="50%">
+                                    <div style="background-color:black;color:white;width:30%;text-align:center">
+                                        SHIP TO
+                                    </div>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td width="50%" style="vertical-align: top;">
+                                    <table width="100%" style="font-size:13px">
+                                        <tr>
+                                            <td>
+                                                <b>
+                                                    <span t-field="doc.invoice_id.partner_shipping_id"/>
+                                                </b>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span t-field="doc.invoice_id.partner_shipping_id.street"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>P.O Box
+                                                <span t-field="doc.invoice_id.partner_shipping_id.zip"/>
+                                                <span style="margin-left:1%"
+                                                      t-field="doc.invoice_id.partner_shipping_id.country_id.name"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>TEL:</td>
+                                            <td>
+                                                <span t-field="doc.invoice_id.partner_shipping_id.vat"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>TRN:</td>
+                                            <td>
+                                                <span t-field="doc.invoice_id.partner_shipping_id.vat"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>FAX:</td>
+                                            <td>
+                                                <span t-field="doc.invoice_id.partner_shipping_id.fax"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td width="50%" height="50%">
+                        <table width="100%">
+                            <tr class="text-center">
+                                <td colspan="2" style="padding:1%">
+                                    <h5>DELIVERY ORDER</h5>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:1%;background:#e5dbdb" width="50%">DATE</td>
+                                <td style="padding:1%;background:#e5dbdb" width="50%">DELIVERY NO</td>
+                            </tr>
+                            <tr style="height: 20px">
+                                <td style="padding:1%">
+                                    <span t-field="doc.date_done"/>
+                                </td>
+                                <td style="padding:1%">
+                                    <span t-field="doc.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:1%;background:#e5dbdb" width="50%">CUSTOMER NUMBER</td>
+                                <td style="padding:1%;background:#e5dbdb" width="50%">TRN</td>
+                            </tr>
+                            <tr style="height: 20px">
+                                <td style="padding:1%">
+                                    <span t-field="doc.partner_id.cust_sequence"/>
+                                </td>
+                                <td style="padding:1%">
+                                    <span t-field="doc.partner_id.vat"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:1%;background:#e5dbdb" width="50%">DATE OF SUPPLY</td>
+                                <td style="padding:1%;background:#e5dbdb" width="50%;">SHIP VIA</td>
+                            </tr>
+                            <tr style="height: 20px">
+                                <td style="padding:1%">
+                                    <span t-field="doc.invoice_id.invoice_date"/>
+                                </td>
+                                <td style="padding:1%">
+                                    <span t-field="doc.sale_id.ship_via"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:1%;background:#e5dbdb" width="50%">CUSTOMER P.O. NO</td>
+                                <td style="padding:1%;background:#e5dbdb" width="50%">DATE ORDERED</td>
+                            </tr>
+                            <tr style="height: 20px">
+                                <td style="padding:1%">
+                                    <span t-field="doc.sale_id.client_order_ref"/>
+                                </td>
+                                <td style="padding:1%">
+                                    <span t-field="doc.scheduled_date"
+                                          t-options='{"format": "yyyy-MM-d"}'/>
+                                </td>
+                            </tr>
+                            <t t-if="doc.invoice_id">
+                                <tr>
+                                    <td style="padding:1%;background:#e5dbdb" width="50%">Invoice Reference</td>
+                                </tr>
+                                <tr style="height: 20px">
+                                    <td style="padding:1%">
+                                        <span t-field="doc.invoice_id.name"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td colspan="2" height="131px">.</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="font-family: sans-serif;margin:0px;" class="page">
+            <t t-call="web.external_layout">
+                <!-- itemlist -->
+                <table width="80%"
+                       style="border-collapse: collapse;font-weight: bold;border: 1px solid #484848;font-size:14px;margin-left:10%">
+                    <thead>
+                        <tr style="background:#ddcfcf">
+                            <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px ;color: #000080;">
+                                <span class="print-style">S.No</span>
+                            </th>
+                            <th style="border:1px solid #484848;width:60mm;text-align:center;padding:3px;color: #000080;">
+                                <span class="print-style">Part No</span>
+                            </th>
+                            <th style="border:1px solid #484848;width:45mm;text-align:center;padding:3px;color: #000080;">
+                                <span class="print-style">Item Description</span>
+                            </th>
+                            <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px;color: #000080;">
+                                <span class="print-style">Unit</span>
+                            </th>
+                            <th style="border:1px solid #484848;width:10mm;text-align:center;padding:3px;color: #000080;">
+                                <span class="print-style">Qty</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="i" t-value="1"/>
+                        <t t-foreach="doc.move_line_ids" t-as="line">
+
+                            <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                                <td style="border-right:1px solid #484848;text-align:center">
+                                    <span t-esc="i"/>
+                                    <t t-set="i" t-value="i+1"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.product_id.default_code"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.product_id.name"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                    <span class="print-style" t-field="line.product_uom_id.name"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                    <span class="print-style" t-field="line.product_uom_qty"/>
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="len(doc.move_line_ids)&lt;20">
+                            <tr t-foreach="range(20-len(doc.move_line_ids))" t-as="k" style="height: 20px">
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px;"/>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            </tr>
+                        </t>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="5" style="border-top:1px solid black; text-align:right;"/>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <table width="80%"
+                       style="border-collapse: collapse;font-weight: bold;font-size:13px;margin-left:10%;margin-top:70px">
+                    <tr>
+                        <td width="30%" class="text-center">_______________________</td>
+                        <td width="30%" class="text-center">_______________________</td>
+                        <td width="30%" class="text-center">_______________________</td>
+                    </tr>
+                    <tr>
+                        <td width="30%" class="text-center">RECEIVER'S SIGNATURE</td>
+                        <td width="30%" class="text-center">AUTHORISED BY</td>
+                        <td width="30%" class="text-center">PREPARED BY</td>
+                    </tr>
+                </table>
+            </t>
+        </div>
+    </template>
+
+    <template id="stock_report_delivery_order_report_id">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_sale.stock_delivery_order_report_document_id" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

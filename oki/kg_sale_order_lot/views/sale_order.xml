@@ -1,0 +1,42 @@
+<odoo>
+    <data>
+
+        <!--('available_to_choose','>',0)-->
+        <!--        required="1"-->
+        <record id="sale_lot_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/tree/field[@name='name']" position='after'>
+                    <field name="lot_id" string="BOE Reference"
+                           attrs="{'column_invisible': [('parent.state', '=', 'draft')],'readonly': [('state', '=', 'sale')]}"
+                           domain="[('product_id','=',product_id),('company_id','=',company_id),('available_to_choose','>',0)]"
+                           optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="sale_route_inherit" model="ir.ui.view">
+            <field name="name">kg.sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/tree/field[@name='route_id']"
+                       position='attributes'>
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+            </field>
+        </record>
+        <record id="kg_sale_margin_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.margin.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_margin.sale_margin_sale_order_line_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/tree/field[@name='purchase_price']"
+                       position='attributes'>
+                    <attribute name="attrs">{'readonly': [('state', '=', 'sale')]}</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

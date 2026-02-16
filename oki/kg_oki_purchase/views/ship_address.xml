@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View of Ship address   -->
+    <record id="ship_address_tree_view" model="ir.ui.view">
+        <field name="model">ship.address</field>
+        <field name="name">ship address tree view</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view of Ship address -->
+    <record id="ship_address_form" model="ir.ui.view">
+        <field name="name">ship address form view</field>
+        <field name="model">ship.address</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group style="width:50%">
+                        <field name="name"/>
+                    </group>
+                </sheet>
+
+                <!-- Adding Chatter -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Menu Action for Ship Address -->
+    <record id="ship_address_action" model="ir.actions.act_window">
+        <field name="name">Ship Address</field>
+        <field name="res_model">ship.address</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu For Ship Address -->
+    <menuitem id="shipment_address_menu1" name="Ship to Address"
+              parent="purchase.menu_purchase_config"
+              action="ship_address_action"/>
+</odoo>

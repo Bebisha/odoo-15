@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+<!--        <record id="salesmanwise_summary_quarter_wise_tree_view" model="ir.ui.view">-->
+<!--            <field name="name">salesmanwise.summary.view.quarter_wise.tree</field>-->
+<!--            <field name="model">salesmanwise.summary.view</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <tree create="false">-->
+<!--                    <field name="user_id"/>-->
+<!--                    <field name="brand_id"/>-->
+<!--                    <field name="q1_target"/>-->
+<!--                    <field name="q2_target"/>-->
+<!--                    <field name="q3_target"/>-->
+<!--                    <field name="q4_target"/>-->
+<!--                    <field name="q1_actual"/>-->
+<!--                    <field name="q2_actual"/>-->
+<!--                    <field name="q3_actual"/>-->
+<!--                    <field name="q4_actual"/>-->
+<!--                    <field name="q1_difference"/>-->
+<!--                    <field name="q2_difference"/>-->
+<!--                    <field name="q2_difference"/>-->
+<!--                    <field name="q3_difference"/>-->
+<!--                    <field name="q4_difference"/>-->
+<!--                    <field name="q1_difference_perc"/>-->
+<!--                    <field name="q2_difference_perc"/>-->
+<!--                    <field name="q3_difference_perc"/>-->
+<!--                    <field name="q4_difference_perc"/>-->
+<!--                    <field name="total_diff"/>-->
+<!--                    <field name="total_diff_perc"/>-->
+<!--                </tree>-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <record id="salesmanwise_summary_quarter_wise_detailed_tree_view" model="ir.ui.view">
+            <field name="name">salesmanwise.summary.view.quarter_wise.tree</field>
+            <field name="model">salesmanwise.summary.view</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="salesman_id"/>
+                    <field name="partner_id"/>
+                    <field name="brand_id"/>
+                    <field name="sales_total"/>
+                    <field name="sales_return_total"/>
+                    <field name="net_sale"/>
+                    <field name="margin"/>
+                    <field name="perc"/>
+                </tree>
+            </field>
+        </record>
+        <record id="salesmanwise_summary_quarter_wise_detailed_month_tree_view" model="ir.ui.view">
+            <field name="name">salesmanwise.summary.view.quarter_wise.tree</field>
+            <field name="model">salesmanwise.summary.view</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="user_id"/>
+                    <field name="brand_id"/>
+                    <field name="january_amt"/>
+                    <field name="february_amt"/>
+                    <field name="march_amt"/>
+                    <field name="april_amt"/>
+                    <field name="may_amt"/>
+                    <field name="june_amt"/>
+                    <field name="july_amt"/>
+                    <field name="august_amt"/>
+                    <field name="september_amt"/>
+                    <field name="october_amt"/>
+                    <field name="november_amt"/>
+                    <field name="december_amt"/>
+                    <field name="month_total"/>
+                </tree>
+            </field>
+        </record>
+        <record id="salesmanwise_summary_quarter_wise_tree_view" model="ir.ui.view">
+            <field name="name">salesmanwise.summary.view.quarter_wise.tree</field>
+            <field name="model">salesmanwise.summary.view</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="user_id"/>
+                    <field name="brand_id"/>
+                    <field name="q1_target"/>
+                    <field name="q2_target"/>
+                    <field name="q3_target"/>
+                    <field name="q4_target"/>
+                    <field name="q1_actual"/>
+                    <field name="q2_actual"/>
+                    <field name="q3_actual"/>
+                    <field name="q4_actual"/>
+                    <field name="q1_difference"/>
+                    <field name="q1_difference_perc" string="%"/>
+                    <field name="q2_difference"/>
+                    <field name="q2_difference_perc" string="%"/>
+                    <field name="q3_difference"/>
+                    <field name="q3_difference_perc" string="%"/>
+                    <field name="q4_difference"/>
+                    <field name="q4_difference_perc" string="%"/>
+                    <field name="total_diff"/>
+                    <field name="total_diff_perc" string="%"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_menu_salesmanwise_report_view" model="ir.actions.act_window">
+            <field name="name">Salesman Wise Report</field>
+            <field name="res_model">salesmanwise.summary.view</field>
+            <field name="view_mode">tree</field>
+        </record>
+    </data>
+</odoo>

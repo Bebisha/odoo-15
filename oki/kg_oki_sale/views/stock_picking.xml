@@ -1,0 +1,170 @@
+<odoo>
+    <data>
+        <!-- Adding domain in every location fields -->
+        <record model="ir.ui.view" id="stock_picking_form_view_inherited_id">
+            <field name="name">stock.picking</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='picking_type_id']" position="attributes">
+                    <attribute name="domain">[('code', '=', 'internal')]</attribute>
+                    <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='location_id']" position="attributes">
+                    <attribute name="domain">[('usage', '=', 'internal')]</attribute>
+                </xpath>
+                <xpath expr="//field[@name='location_dest_id']" position="attributes">
+                    <attribute name="domain">[('usage', '=', 'internal')]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="stock_warehouse_orderpoint_tree_inherited_id">
+            <field name="name">stock.warehouse.orderpoint.tree</field>
+            <field name="model">stock.warehouse.orderpoint</field>
+            <field name="inherit_id" ref="stock.view_warehouse_orderpoint_tree_editable"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='location_id']" position="attributes">
+                    <attribute name="domain">[('usage', '=', 'internal')]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="stock_quant_tree_view_inherited_id">
+            <field name="name">stock.quant.tree</field>
+            <field name="model">stock.quant</field>
+            <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='location_id']" position="attributes">
+                    <attribute name="domain">[('usage', '=', 'internal')]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!--  Add fields in stock.move.line  -->
+        <record id="stock_move_line_inherit_form_id" model="ir.ui.view">
+            <field name="name">stock.move.line.form</field>
+            <field name="model">stock.move.line</field>
+            <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_id']" position="before">
+                    <field name="part_num"/>
+                    <field name="in_qty" invisible="1"/>
+                    <field name="out_qty" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='product_id']" position="after">
+                    <field name="des"/>
+                    <field name="grn_no_id" optional="hide"/>
+                    <field name="landed_cost" optional="hide"/>
+                    <field name="qty" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="stock_picking_view_form_inherit" model="ir.ui.view">
+            <field name="name">stock_picking_view_form_inherit</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="po_ref" string="PO Reference"/>
+                    <field name="invoice_id"/>
+                    <field name="is_sequence" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='date_done']" position="replace">
+                    <field name="date_done" string="Effective Date" required="1"
+                           attrs="{'readonly': [('state', '=', 'done')]}" widget="date"/>
+                </xpath>
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button string="PO" type="object"
+                            name="action_delivery_po"
+                            class="oe_stat_button" icon="fa-pencil-square-o"
+                            attrs="{'invisible': [('po_ref', '=', False)]}"/>
+                </xpath>
+<!--                <xpath expr="//field[@name='move_ids_without_package']/tree/button[@name='action_show_details']"-->
+<!--                       position='attributes'>-->
+<!--                    <attribute name="invisible">1</attribute>-->
+<!--                </xpath>-->
+                <xpath expr="//field[@name='move_ids_without_package']/tree" position='attributes'>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+                 <xpath expr="//field[@name='move_ids_without_package']/tree/button[@name='action_show_details']" position='attributes'>
+                    <attribute name="color">white</attribute>
+                </xpath>
+                <xpath expr="//field[@name='move_ids_without_package']/tree/button[@name='action_show_details']"
+                       position='before'>
+                    <field name="lot_added" invisible="1"/>
+                    <button name="action_show_lot_info" type="object" icon="fa-info-circle" width="0.1"
+                            attrs="{'invisible': [('parent.picking_type_code', '!=', 'outgoing')]}"/>
+                </xpath>
+
+                <xpath expr="//field[@name='move_ids_without_package']//tree" position="attributes">
+
+                    <attribute name="decoration-info">lot_added == True</attribute>
+                </xpath>
+                <field name="move_ids_without_package" position="after">
+                    <field name="lot_ids" attrs="{'invisible':[('picking_type_code', '!=', 'outgoing')]}">
+                        <tree editable="bottom">
+                            <field name="product_id" readonly="1" force_save="1"/>
+                            <field name="lot" readonly="1" force_save="1"/>
+                            <field name="price" readonly="1" force_save="1"/>
+                            <field name="onhand" string="On hand" readonly="1" force_save="1"/>
+                            <field name="demand_qty" string="Demand Qty" readonly="1" force_save="1"/>
+                            <field name="done_qty" string="Done"/>
+                            <button name="action_add_lot" type="object" readonly="1" string="Add"/>
+
+                        </tree>
+                    </field>
+                </field>
+            </field>
+        </record>
+
+        <record id="stock_move_loc_inherit" model="ir.ui.view">
+            <field name="name">stock.move.line</field>
+            <field name="model">stock.move.line</field>
+            <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+            <field name="arch" type="xml">
+                <field name="location_id" position="replace">
+                    <field name="location_id" domain="[('usage', '=', 'internal')]" options="{'no_create': True}"
+                           attrs="{'column_invisible': [('parent.picking_type_code', '=', 'incoming')]}"
+                           groups="stock.group_stock_multi_locations"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="stock_picking_type_inherit" model="ir.ui.view">
+            <field name="name">stock.picking.type.inherit</field>
+            <field name="model">stock.picking.type</field>
+            <field name="inherit_id" ref="stock.view_picking_type_form"/>
+            <field name="arch" type="xml">
+                <field name="warehouse_id" position="after">
+                    <field name="delivery_type"
+                           attrs="{'required':[('code','=','outgoing')],'invisible':[('code','!=','outgoing')]}"/>
+                </field>
+            </field>
+        </record>
+
+<!--        <record id="stock_warehouse_inherit" model="ir.ui.view">-->
+<!--            <field name="name">stock.warehouse.inherit</field>-->
+<!--            <field name="model">stock.warehouse</field>-->
+<!--            <field name="inherit_id" ref="stock.view_warehouse"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <field name="code" position="after">-->
+<!--                    <field name="is_third_party"/>-->
+<!--                </field>-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <record id="stock_location_inherit" model="ir.ui.view">
+            <field name="name">stock.location.inherit</field>
+            <field name="model">stock.location</field>
+            <field name="inherit_id" ref="stock.view_location_form"/>
+            <field name="arch" type="xml">
+                <field name="return_location" position="after">
+                    <field name="is_third_party"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<odoo>
+
+    <record id="view_sale_order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <field name="validity_date" position="before">
+                <field name="company_wise" invisible="1"/>
+            </field>
+            <!--             <xpath expr="//field[@name='order_line']/tree//field[@name='availability']"-->
+            <!--                   position="after">-->
+            <!--                <field name="is_arrival_date_warning"/>-->
+            <!--            </xpath>-->
+
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_id']"
+                   position="before">
+                <button name="get_order_line_data" type="object" title="Product Details"
+                        icon="fa-info-circle"
+                        attrs="{'invisible':[('product_id','=',False)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree//field[@name='product_id']"
+                   position="before">
+                <field name="product_changed" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='require_payment']"
+                   position="after">
+                <field name="is_arrival_warning" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="context">{"order_line": order_line}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='sale_order_option_ids']" position="attributes">
+                <attribute name="context">{"sale_order_option_ids": sale_order_option_ids}</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <div style="padding:0px 24px; margin-top: 10px;"
+                     class="oe_chatter position-relative o_form_sheet order_line_info">
+                    <table>
+                        <tr invisible="1">
+                            <td>
+                                <label for="product_id" string="Product"/>
+                            </td>
+                            <td>
+                                <field name="product_id" readonly="1" force_save="1"/>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="product_name" string="Product"/>
+                            </td>
+
+                            <td>
+                                <field name="product_name" force_save="1"/>
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="part_no" string="Part No"/>
+                            </td>
+                            <td>
+                                <field name="part_no" readonly="1" force_save="1"/>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="fze_onhand_qty" string="OKI ME On Hand"/>
+                            </td>
+                            <td>
+                                <field name="fze_onhand_qty" force_save="1"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="llc_onhand_qty" string="LLC On Hand Qty"/>
+                            </td>
+                            <td>
+                                <field name="llc_onhand_qty" force_save="1"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="third_party" string="RHS On Hand Qty"/>
+                            </td>
+                            <td>
+                                <field name="third_party" force_save="1"/>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="onhand_qty" string="Total On Hand Qty"/>
+                            </td>
+
+                            <td>
+                                <field name="onhand_qty" force_save="1"/>
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="reserved_qty" string="Reserved Qty"/>
+
+                            </td>
+                            <td>
+                                <button name="view_reserved_qty" type="object">
+                                    <field name="reserved_qty" force_save="1" string="Reserved Quantity"/>
+                                </button>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="last_selling_price" string="Last Selling Price"/>
+                            </td>
+                            <td>
+                                <field name="last_selling_price" widget="monetary" force_save="1"/>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="cost" string="Cost"/>
+                            </td>
+
+                            <td>
+                                <button name="view_cost_qty" string="View Cost" type="object"/>
+                                <!--                                    <field name="cost" readonly="1" widget="monetary" force_save="1" string="Cost"/>-->
+                                <!--                                </button>-->
+                                <field name="cost" invisible="1" widget="monetary" force_save="1"/>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="estimated_time_arrival" string="Arrival Time"/>
+                            </td>
+                            <td>
+                                <field name="estimated_time_arrival" readonly="1" force_save="1"/>
+
+                            </td>
+
+                            <td attrs="{'invisible': [('is_arrival_warning', '=', False)]}">
+                                <span class="fa fa-exclamation-triangle text-danger"
+                                      title="Multiple arrival dates detected"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="ordered_qty" string="Ordered Qty"/>
+                            </td>
+                            <td>
+                                <button name="view_ordered_qty" type="object">
+                                    <field name="ordered_qty" readonly="1" force_save="1"/>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button name="view_grn" type="object" string="View GRN"/>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button name="view_product_details" class="oe_highlight" type="object"
+                                        string="View Product Details"/>
+                            </td>
+                        </tr>
+
+                    </table>
+                    <group>
+                    </group>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

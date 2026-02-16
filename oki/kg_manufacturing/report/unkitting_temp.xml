@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <template id="report_unkitting">
+             <t t-call="web.external_layout">
+                <t t-set="o" t-value="doc.with_context({'lang':'lang'})"/>
+                <div class="page" style="font-size:14px;">
+                    <div>
+                        <h2 class="text-center mb32">
+                            <strong>Unkitting</strong>
+                        </h2>
+                    </div>
+                    <table style="width:100%;margin:0px auto;padding:3%;background:white">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Reference :</strong>
+                                    <span t-field="doc.name"/>
+                                </td>
+                                <td width="10%"></td>
+                                <td>
+                                    <strong>Date :</strong>
+                                    <span t-field="doc.create_date"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Product :</strong>
+                                    <span t-field="doc.product_id"/>
+                                </td>
+                                <td width="10%"></td>
+                                <td>
+                                        <strong>BOE :</strong>
+                                    <span t-field="doc.boe_id"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Price :</strong>
+                                    <span t-esc="'{:,.2f}'.format(doc.product_price)"/>
+                                </td>
+                                <td width="10%"></td>
+                                 <td>
+                                   <strong>BOE Reference:</strong>
+                                    <span t-field="doc.lot_id"/>
+                                </td>
+
+                            </tr>
+                             <tr>
+                                <td>
+                                    <strong>Product Qty:</strong>
+                                    <span t-field="doc.product_qty"/>
+                                </td>
+                                <td width="10%"></td>
+<!--                               <td>-->
+<!--                                    <strong>BOE Reference:</strong>-->
+<!--                                    <span t-field="doc.lot_id"/>-->
+<!--                                </td>-->
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-bordered" style="width:100%; font-size:14px; margin: 20px auto; padding: 3;">
+                        <thead>
+                            <tr>
+                                <th>Si.No</th>
+                                <th>Product</th>
+                                <th>Consumed</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="i" t-value="1"/>
+                            <t t-foreach="doc.unbuild_line_ids" t-as="line">
+                                <tr>
+                                    <td>
+                                        <span t-esc="i"/>
+                                        <t t-set="i" t-value="i+1"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.product_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.product_qty"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{:,.2f}'.format(line.unit_rate)"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{:,.2f}'.format(line.rate)"/>
+                                    </td>
+                                </tr>
+
+                            </t>
+                            <tr>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <br/>
+                </div>
+             </t>
+        </template>
+
+
+    <template id="report_report_unkitting">
+        <t t-call="web.html_container">
+            <t t-set="is_pro_forma" t-value="True"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_manufacturing.report_unkitting" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+
+
+    <data>
+        <record id="report_action_unkitting_ac" model="ir.actions.report">
+            <field name="name">unkitting</field>
+            <field name="model">sale.mrp.unbuild</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">kg_manufacturing.report_report_unkitting</field>
+            <field name="report_file">kg_manufacturing.report_report_unkitting</field>
+            <field name="print_report_name">'%s - %s' %(object.name,object.name)</field>
+            <field name="binding_model_id" ref="kg_manufacturing.model_sale_mrp_unbuild"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

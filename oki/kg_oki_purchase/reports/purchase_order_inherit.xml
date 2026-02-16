@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="kg_action_report_purchase" model="ir.actions.report">
+        <field name="name">Purchase Order Report</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">kg_oki_purchase.kg_report_purchaseorder</field>
+        <field name="report_file">kg_oki_purchase.kg_report_purchaseorder</field>
+        <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+        <field name="binding_model_id" ref="model_purchase_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_oki_sale.paperformat_proforma_oki_id"/>
+    </record>
+
+    <record id="paperformat_oki_po" model="report.paperformat">
+        <field name="name">OKI Purchase Order A4</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">110</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">100</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="purchase.action_report_purchase_order" model="ir.actions.report">
+        <field name="paperformat_id" ref="kg_oki_purchase.paperformat_oki_po"/>
+    </record>
+</odoo>

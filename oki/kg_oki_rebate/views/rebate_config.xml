@@ -1,0 +1,329 @@
+<odoo>
+  <data>
+
+    <record id="rebate_conf_tree" model="ir.ui.view">
+        <field name="name">rebate.conf.tree</field>
+        <field name="model">rebate.conf</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+<!--                <field name="seq_name" />-->
+                <field name="partner_id" />
+                <field name="year" />
+                <field name="date_start" />
+                <field name="date_end" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="rebate_conf_form" model="ir.ui.view">
+        <field name="name">rebate.conf.form</field>
+        <field name="model">rebate.conf</field>
+        <field name="arch" type="xml">
+            <form string="Rebate Form">
+                <header>
+                    <button name="action_confirm" data-hotkey="v" string="Confirm" type="object" attrs="{'invisible': [('state', 'not in', ['draft'])]}"/>
+                    <button name="action_close"  string="Close" type="object" attrs="{'invisible': [('state', 'not in', ['confirmed'])]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group name="rebate_conf main">
+                        <group name="partner">
+<!--                            <field name="seq_name" string="Sequence" readonly="1"/>-->
+                            <field name="partner_id" domain="[('customer_rank','>', 0)]"  attrs="{'readonly':[('state','!=','draft')]}" required="1"/>
+                            <field name="date_start" readonly="1" force_save="1" />
+                        </group>
+                         <group name="date_dtls">
+                             <field name="year" required="1" attrs="{'readonly':[('state','!=','draft')]}"/>
+                             <field name="date_end"  readonly="1" force_save="1" />
+                        </group>
+                    </group>
+                     <notebook>
+                        <page string="Rebate Configuration" name="rebate_line">
+                            <field name="rebate_line_ids"   attrs="{'readonly':[('state','!=','draft')]}">
+                                <tree>
+                                    <field name="name" />
+                                    <field name="brand_id"/>
+                                    <field name="q1_total_amt" string="Quarter1 Total"/>
+                                    <field name="q2_total_amt"  string="Quarter2 Total"/>
+                                    <field name="q3_total_amt"  string="Quarter3 Total"/>
+                                    <field name="q4_total_amt"   string="Quarter4 Total"/>
+                                    <field name="anl_total_amt"   string="Annual Total"/>
+                                    <field name="jan_amt" optional="hide"/>
+                                    <field name="feb_amt" optional="hide"/>
+                                    <field name="mar_amt" optional="hide"/>
+                                    <field name="apr_amt" optional="hide"/>
+                                    <field name="may_amt"  optional="hide"/>
+                                    <field name="june_amt"  optional="hide"/>
+                                    <field name="july_amt" optional="hide"/>
+                                    <field name="agst_amt"  optional="hide"/>
+                                    <field name="sep_amt"  optional="hide"/>
+                                    <field name="oct_amt"  optional="hide"/>
+                                    <field name="nov_amt"  optional="hide"/>
+                                    <field name="dec_amt"  optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                     </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+      <record id="rebate_conf_line_form" model="ir.ui.view">
+        <field name="name">rebate.conf.line.form</field>
+        <field name="model">rebate.conf.line</field>
+        <field name="arch" type="xml">
+            <form string="Rebate Line Form">
+                <sheet>
+                     <group>
+                            <span style="color:red">To apply for all Brands keep Brand field empty and select Brand Selection Type to "Exclude Selected Brands"</span>
+                        </group>
+                    <group name="rebate_conf_line main">
+
+                        <group name="brand">
+                            <field name="name" string="Name" required="1"/>
+                            <field name="brand_id" string="Brand" widget="many2many_tags"/>
+                            <field name="min_margin" string="Min.Margin(%)" required="1"/>
+                        </group>
+                         <group name="total_dtls">
+                            <field name="total_amount" required="1"/>
+                             <field name="brand_selection" string="Brand Selection Type" required="1"/>
+                             <field name="q1_total_amt" invisible="1"/>
+                             <field name="q2_total_amt" invisible="1"/>
+                             <field name="q3_total_amt" invisible="1"/>
+                             <field name="q4_total_amt" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <div class="row o_form_editable">
+                        <div class="column">
+                            <div class="row">
+                                <div class="col-sm-12 text-right"><hr></hr></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2"> <h6>Q1</h6></div>
+                                <div class="col-sm-2">  <label for="jan_per" string="Jan"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="jan_per" class="oe_inline" />%</div>
+                            </div>
+                             <div class="row">
+                                 <div class="col-sm-2"> <h6>Q1</h6></div>
+                                <div class="col-sm-2">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="jan_amt" class="oe_inline" /></div>
+                            </div>
+                             <div class="row">
+                                <div class="col-sm-12 text-right"><hr></hr></div>
+                            </div>
+                            <div class="row">
+                                 <div class="col-sm-2"> <h6>Q2</h6></div>
+                                <div class="col-sm-2">  <label for="apr_per" string="April"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="apr_per"  class="oe_inline" />%</div>
+                            </div>
+
+                            <div class="row">
+                                 <div class="col-sm-2"> <h6>Q2</h6></div>
+                                <div class="col-sm-2">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="apr_amt" class="oe_inline" /></div>
+                            </div>
+                             <div class="row">
+                                <div class="col-sm-12 text-right"><hr></hr></div>
+                            </div>
+                            <div class="row">
+                                 <div class="col-sm-2"> <h6>Q3</h6></div>
+                                <div class="col-sm-2">  <label for="july_per" string="July"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="july_per" class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                 <div class="col-sm-2"> <h6>Q3</h6></div>
+                                <div class="col-sm-2">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="july_amt" class="oe_inline" /></div>
+                            </div>
+                             <div class="row">
+                                <div class="col-sm-12 text-right"><hr></hr></div>
+                            </div>
+                             <div class="row">
+                                  <div class="col-sm-2"> <h6>Q4</h6></div>
+                                <div class="col-sm-2">  <label for="oct_per" string="Oct"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="oct_per"  class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                 <div class="col-sm-2"> <h6>Q4</h6></div>
+                                <div class="col-sm-2">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="oct_amt" class="oe_inline" /></div>
+                            </div>
+                        </div>
+
+                        <div class="column">
+                            <div class="row">
+                                <div class="col-sm-12 text-center"> <hr></hr></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="feb_per" string="Feb"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="feb_per"  class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="feb_amt" class="oe_inline" /></div>
+                            </div>
+                             <div class="row">
+                                <div class="col-sm-12 text-center"><hr></hr></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="may_per" string="May"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="may_per"  class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="may_amt" class="oe_inline" /></div>
+                            </div>
+                             <div class="row">
+                                <div class="col-sm-12 text-center"><hr></hr></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="agst_per" string="Agst"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="agst_per"  class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="agst_amt" class="oe_inline" /></div>
+                            </div>
+                             <div class="row">
+                                <div class="col-sm-12 text-center"><hr></hr></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="nov_per" string="Nov"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="nov_per"  class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="nov_amt" class="oe_inline" /></div>
+                            </div>
+                        </div>
+
+                        <div class="column">
+                            <div class="row">
+                                <div class="col-sm-12"><hr></hr></div>
+                            </div>
+                             <div class="row">
+                                <div class="col-sm-4">  <label for="mar_per" string="March"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="mar_per"  class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="mar_amt" class="oe_inline" /></div>
+                            </div>
+                              <div class="row">
+                                <div class="col-sm-12"><hr></hr></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="june_per" string="June"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="june_per"  class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="june_amt" class="oe_inline" /></div>
+                            </div>
+                              <div class="row">
+                                <div class="col-sm-12"><hr></hr></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="sep_per" string="Sep"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="sep_per"  class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="sep_amt" class="oe_inline" /></div>
+                            </div>
+                              <div class="row">
+                                <div class="col-sm-12"><hr></hr></div>
+                            </div>
+                             <div class="row">
+                                <div class="col-sm-4">  <label for="dec_per" string="Dec"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="dec_per"  class="oe_inline" />%</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">  <label for="jan_per" string="Amount"/></div>
+                                    <div class="col-sm-8">
+                                   <field name="dec_amt" class="oe_inline" /></div>
+                            </div>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="anl_total_amt"  class="oe_inline" string="Annual Amount"/>
+                        </group>
+                    </group>
+                    <group>
+
+                        <group>
+                            <field name="q1_rebate_per"  class="oe_inline" string="Q1 Rebate" widget="percentage"/>
+                            <field name="q2_rebate_per"  class="oe_inline" string="Q2 Rebate"  widget="percentage"/>
+                        </group>
+                        <group>
+                            <field name="q3_rebate_per"  class="oe_inline" string="Q3 Rebate"  widget="percentage"/>
+                            <field name="q4_rebate_per"  class="oe_inline" string="Q4 Rebate"  widget="percentage"/>
+                        </group>
+
+                    </group>
+                    <group>
+                         <group>
+                            <field name="anl_rebate_per"  class="oe_inline" string="Annual Rebate" widget="percentage"/>
+                        </group>
+                    </group>
+                </sheet>
+<!--                <footer>-->
+<!--                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight"/>-->
+<!--                </footer>-->
+            </form>
+        </field>
+      </record>
+
+        <record id='action_rebate_conf' model='ir.actions.act_window'>
+            <field name="name">Rebate Configuration</field>
+            <field name="res_model">rebate.conf</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No rebate configuration Yet
+                </p>
+            </field>
+        </record>
+
+        <menuitem action="action_rebate_conf" name="Rebate" parent="sale.menu_sales_config" id="menu_rebate_conf" sequence="3"/>
+  </data>
+</odoo>

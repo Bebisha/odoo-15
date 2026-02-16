@@ -1,0 +1,102 @@
+<odoo>
+    <data>
+        <record id="partner_inherit_view_int" model="ir.ui.view">
+            <field name="name">res.partner.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+                <field name="country_id" position="after">
+                    <field name="sale_total"/>
+                    <field name="invoice_total"/>
+                </field>
+            </field>
+        </record>
+
+
+        <record id="view_category_property_form_inh" model="ir.ui.view">
+            <field name="name">partner.over.credit.limit.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_partner_property_form"/>
+            <field name="arch" type="xml">
+                <field name="property_account_position_id" position="after">
+                    <field name="customer_rank" invisible="1"/>
+                    <field name="pdc_terms" attrs="{'required':[('property_payment_term_id','=',False),('customer_rank','>',0)]}"/>
+                    <field name="number_of_days" invisible="1"/>
+                </field>
+                <field name="property_payment_term_id" position="replace">
+                    <field string="Payment Terms" attrs="{'required':[('pdc_terms','=',False),('customer_rank','>',0)]}" name="property_payment_term_id" options="{'no_open': True, 'no_create': True}" groups="account.group_account_invoice,account.group_account_readonly"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_header_form_inh" model="ir.ui.view">
+            <field name="name">res.partner.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <field name="website" position="after">
+                    <field name="fax"/>
+                    <field name="cust_sequence" readonly="1" force_save="1"/>
+                </field>
+                <xpath expr="//page[@name='sales_purchases']/group[@name='container_row_2']/group[@name='sale']"
+                       position='inside'>
+                    <field name="sale_type" string="Type" required="1"/>
+                    <field name="ship_via"/>
+                    <field name="ship_from"/>
+<!--                    <field name="incoterm"/>-->
+                </xpath>
+                 <xpath expr="//page[@name='sales_purchases']/group[@name='container_row_2']/group[@name='misc']"
+                       position='inside'>
+                    <field name="incoterm"/>
+                </xpath>
+                <xpath expr="//field[@name='vat']"
+                       position="attributes">
+                    <attribute name="required">True</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="view_bank_account_form_inh" model="ir.ui.view">
+            <field name="name">res.partner.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.view_partner_property_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='bank_ids']/tree/field[@name='acc_number']" position='after'>
+                    <field name="iban" string="IBAN"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_bank_account_partner_form_inh" model="ir.ui.view">
+            <field name="name">res.partner.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="account.res_partner_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='customer']" position='attributes'>
+                    <attribute name="string" >Customer</attribute>
+                </xpath>
+                 <xpath expr="//filter[@name='supplier']" position='attributes'>
+                    <attribute name="string" >Vendor</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_res_bank_form_inh" model="ir.ui.view">
+            <field name="name">res.bank.inherit</field>
+            <field name="model">res.bank</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="base.view_res_bank_form"/>
+            <field name="arch" type="xml">
+                <field name="bic" position='after'>
+                    <field name="swift_code" string="Swift Code"/>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_tax_credit_note" model="ir.actions.report">
+            <field name="name">Tax Credit Note</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-html</field>
+                        <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+            <field name="report_name">kg_oki_sale.report_credit_note</field>
+            <field name="report_file">kg_oki_sale.report_credit_note</field>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_oki"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

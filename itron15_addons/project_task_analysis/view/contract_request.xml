@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+        <record id="view_project_contract_request" model="ir.ui.view">
+            <field name="name">project.contract.request.form</field>
+            <field name="model">project.contract.request</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <!--                         <button name="request_send" class="oe_highlight" type="object" string="Send Request" -->
+                        <!--                                 attrs="{'invisible':[('state','!=','draft')]}"/> -->
+                        <button name="button_approve" class="oe_highlight" type="object" string="Confirm"
+                                attrs="{'invisible':[('state','!=','draft')]}"/>
+                        <button name="create_invoice" class="oe_highlight" type="object"
+                                string="Create and View Invoice"
+                                attrs="{'invisible':[('state','in',['draft','invoice','cancel'])]}"/>
+                        <button name="button_reject" class="oe_highlight" type="object" string="Cancel"
+                                attrs="{'invisible':[('state','!=','draft')]}"/>
+                        <button name="button_extend" class="oe_highlight" type="object" string="Extend"
+                                attrs="{'invisible':[('state','!=','invoice')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="view_invoice" string="Invoice" type="object" icon="fa-file-o"
+                                    attrs="{'invisible':[('state','!=','invoice')]}"/>
+                            <button name="get_extended_contracts" type="object" class="oe_stat_button"
+                                    icon="fa-solid fa-bars" attrs="{'invisible':[('contact_count','==',0)]}">
+                                <div class="o_stat_info">
+                                    <field name="contact_count" class="o_stat_value"/>
+                                    <span class="o_stat_text">Contracts</span>
+                                </div>
+                            </button>
+                        </div>
+                        <!--                         <div name="button_box" position="inside"> -->
+                        <!--                             <button class="oe_stat_button" type="object" icon="fa-solid fa-bars" -->
+                        <!--                                     name="get_extended_contracts"> -->
+                        <!--                                 <field  name="contact_count" widget="statinfo"/> -->
+                        <!--                             </button> -->
+                        <!--                         </div> -->
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+
+                        <group string="Contract Details" >
+
+                            <group>
+
+                                <field name="partner_id" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="po_no"/>
+
+                                <field name="contract_type" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="date_contract"/>
+                                <field name="amc_bool" invisible="1"/>
+                                <field name="engagement_id" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="date_start" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="date_end" force_save="1"/>
+                                <!--                                 <field name="contract_period" attrs="{'invisible':[('contract_type','==','amc')]}"/> -->
+                            </group>
+                            <group>
+                                <field name="project_id"/>
+                                <field name="resource_id" widget="many2many_tags"/>
+                                <field name="industry" invisible="1"/>
+                                <field name="parent_id" invisible="1"/>
+                                <field name="date_sign"/>
+
+                                <field name="company_id" invisible="1"/>
+                                <field name="total_amount"/>
+
+                                <field name="currency_id"/>
+                                <field name="payment_term_id"/>
+
+                                <!--                                 <field name="attachments" attrs="{'readonly':[('state','!=','draft')]}"/> -->
+                                <!--                                 <field name="terms" /> -->
+                                <!--                                  <field name="signature" widget="signature" options="{'full_name': 'display_name', 'size': ['',200]}"/> -->
+                                <!--                                 <field name="sign" /> -->
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Terms And Conditions">
+                                <field name="terms" placeholder="Terms And Conditions.."/>
+                            </page>
+                            <page string="Attachments">
+                                <field name="attach_ids" widget="many2many_binary" class="oe_inline"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="view_project_contract_request_tree" model="ir.ui.view">
+            <field name="name">project.contract.request.tree</field>
+            <field name="model">project.contract.request</field>
+            <field name="arch" type="xml">
+                <tree default_order="name desc">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="contract_type"/>
+                    <field name="project_id"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                    <field name="engagement_id"/>
+                    <field name="resource_id" widget="many2many_tags"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+        <record id="contract_request_model_view_search" model="ir.ui.view">
+            <field name="name">contract.request.model.search</field>
+            <field name="model">project.contract.request</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="project_id"/>
+                    <field name="partner_id"/>
+                    <field name="contract_type"/>
+                    <group string="Group By">
+                        <filter name="groupby_project" context="{'group_by' : 'project_id'}" string="Project"/>
+                        <filter name="groupby_customer" context="{'group_by' : 'partner_id'}" string="Customer"/>
+                        <filter name="groupby_contract_type" context="{'group_by' : 'contract_type'}"
+                                string="Contract Type"/>
+                        <filter name="groupby_contract_periode" context="{'group_by' : 'engagement_id'}"
+                                string="Contract Period"/>
+                        <filter name="groupby_start_date" context="{'group_by' : 'date_start'}" string="Start Date"/>
+                        <filter name="groupby_end_date" context="{'group_by' : 'date_end'}" string="End Date"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <record id="view_project_contract_request_amc" model="ir.ui.view">
+            <field name="name">project.contract.request.amc.form</field>
+            <field name="model">project.contract.request.amc</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <!--                         <button name="request_send" class="oe_highlight" type="object" string="Send Request" -->
+                        <!--                                 attrs="{'invisible':[('state','!=','draft')]}"/> -->
+                        <button name="button_approve" class="oe_highlight" type="object" string="Confirm"
+                                attrs="{'invisible':[('state','!=','draft')]}"/>
+                        <!--                         <button name="digital_sign" class="oe_highlight" type="object" string="Digital Signature" -->
+                        <!--                                 attrs="{'invisible':[('state','!=','send')]}" -->
+                        <!--                         /> -->
+                        <button name="button_reject" class="oe_highlight" type="object" string="Cancel"
+                                attrs="{'invisible':[('state','!=','draft')]}"/>
+                        <button name="create_invoice" class="oe_highlight" type="object"
+                                string="Create and View Invoice"
+                                attrs="{'invisible':[('state','in',['draft','invoice','cancel'])]}"/>
+                        <button name="button_extend" class="oe_highlight" type="object" string="Renewal"
+                                attrs="{'invisible':[('state','!=','invoice')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="view_invoice" string="Invoice" type="object" icon="fa-file-o"
+                                    attrs="{'invisible':[('state','!=','invoice')]}"/>
+                            <button name="get_extended_contracts" type="object" class="oe_stat_button"
+                                    icon="fa-solid fa-bars" attrs="{'invisible':[('contact_count','==',0)]}">
+                                <div class="o_stat_info">
+                                    <field name="contact_count" class="o_stat_value"/>
+                                    <span class="o_stat_text">Contracts</span>
+                                </div>
+                            </button>
+                        </div>
+                        <!--                         <div name="button_box" position="inside"> -->
+                        <!--                             <button class="oe_stat_button" type="object" icon="fa-solid fa-bars" -->
+                        <!--                                     name="get_extended_contracts"> -->
+                        <!--                                 <field  name="contact_count" widget="statinfo"/> -->
+                        <!--                             </button> -->
+                        <!--                         </div> -->
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group string="Contract Details">
+                            <group>
+                                <field name="partner_id" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="contract_type" invisible="1"/>
+                                <field name="po_no"/>
+
+                                <field name="date_contract"/>
+                                <field name="amc_bool" invisible="1"/>
+                                <field name="engagement_id" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="date_start" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="date_end" force_save="1"/>
+                                <!--                                 <field name="contract_period" attrs="{'invisible':[('contract_type','==','amc')]}"/> -->
+                            </group>
+                            <group>
+                                <field name="project_id"/>
+                                <field name="resource_id" widget="many2many_tags"/>
+                                <field name="industry" invisible="1"/>
+                                <field name="parent_id" invisible="1"/>
+                                <field name="date_sign"/>
+
+                                <field name="company_id" invisible="1"/>
+                                <field name="total_amount"/>
+                                <field name="currency_id"/>
+                                <field name="payment_term_id"/>
+                                <!--                                 <field name="attachments" attrs="{'readonly':[('state','!=','draft')]}"/> -->
+                                <!--                                 <field name="terms" /> -->
+                                <!--                                  <field name="signature" widget="signature" options="{'full_name': 'display_name', 'size': ['',200]}"/> -->
+                                <!--                                 <field name="sign" /> -->
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Terms And Conditions">
+                                <field name="terms" placeholder="Terms And Conditions.."/>
+                            </page>
+                            <page string="Attachments">
+                                <field name="attach_amc_ids" attrs="{'required': 1}" widget="many2many_binary"
+                                       class="oe_inline"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="view_project_contract_request_amc_tree" model="ir.ui.view">
+            <field name="name">project.contract.request.amc.tree</field>
+            <field name="model">project.contract.request.amc</field>
+            <field name="arch" type="xml">
+                <tree default_order="name desc">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="contract_type" invisible="1"/>
+                    <field name="project_id"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                    <field name="engagement_id"/>
+                    <!--                     <field name="resource_id" widget="many2many_tags"/> -->
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+        <record id="contract_request_amc_model_view_search" model="ir.ui.view">
+            <field name="name">contract.request.model.search</field>
+            <field name="model">project.contract.request.amc</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="project_id"/>
+                    <field name="partner_id"/>
+<!--                    <field name="contract_type"/>-->
+                    <group string="Group By">
+                        <filter name="groupby_project" context="{'group_by' : 'project_id'}" string="Project"/>
+                        <filter name="groupby_customer" context="{'group_by' : 'partner_id'}" string="Customer"/>
+<!--                        <filter name="groupby_contract_type" context="{'group_by' : 'contract_type'}"-->
+<!--                                string="Contract Type"/>-->
+                        <filter name="groupby_contract_periode" context="{'group_by' : 'engagement_id'}"
+                                string="Contract Period"/>
+                        <filter name="groupby_start_date" context="{'group_by' : 'date_start'}" string="Start Date"/>
+                        <filter name="groupby_end_date" context="{'group_by' : 'date_end'}" string="End Date"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <record id="action_pro_contract_req" model="ir.actions.act_window">
+            <field name="name">Onsite/Offshore</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">project.contract.request</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+        <record id="action_pro_contract_req_amc" model="ir.actions.act_window">
+            <field name="name">AMC</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">project.contract.request.amc</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+<!--        <menuitem id="menu_pro_request_contract" parent="project.menu_main_pm" name="Contract" sequence="82"/>-->
+<!--        <menuitem id="menu_pro_request_contract_offshore" action="action_pro_contract_req"-->
+<!--                  parent="menu_pro_request_contract" name="Onsite/Offshore" sequence="1"/>-->
+<!--        <menuitem id="menu_pro_request_contract_amc" action="action_pro_contract_req_amc"-->
+<!--                  parent="menu_pro_request_contract" name="AMC" sequence="2"/>-->
+    </data>
+</odoo>

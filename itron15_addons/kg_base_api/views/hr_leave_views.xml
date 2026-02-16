@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="hr_leave_form_inherited" model="ir.ui.view">
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet/group/group[@name='col_right']/field[@name='department_id']" position="after">
+<!--                    <group>-->
+                        <field name="timezone"/>
+                        <field name="utc_time"/>
+<!--                    </group>-->
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

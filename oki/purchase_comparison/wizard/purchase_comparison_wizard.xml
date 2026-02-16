@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <!-- wizard view -->
+        <record id="purchase_comparison_wizard_view" model="ir.ui.view">
+            <field name="name">Purchase Comparison</field>
+            <field name="model">purchase.comparison.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <group name="main_info">
+                            <field name="b_type" options="{'horizontal': true}" widget="radio"/>
+                            <field name="date_from"
+                                   attrs="{'invisible': ['|',('b_type', '=', 'yearly'),('b_type', '=', 'yearly/quarterly')],'required':[('b_type', '=', 'date_range')]}"/>
+                            <field name="report_type" options="{'horizontal': true}" widget="radio"
+                                   attrs="{'invisible': [('b_type', '=', 'date_range')]}"/>
+                            <field name="year"
+                                   attrs="{'invisible': [('b_type', '=', 'date_range')],'required':[('b_type', '=', 'yearly/quarterly'),('b_type', '=', 'yearly')]}"/>
+                        </group>
+                        <group name="date_to">
+                            <field name="supplier_id" attrs="{'required':[('report_type', '!=', 'summary')]}"
+                                   domain="[('supplier_rank','&gt;', 0)]" options="{'no_create': True}"/>
+                            <field name="date_to"
+                                   attrs="{'invisible': ['|',('b_type', '=', 'yearly'),('b_type', '=', 'yearly/quarterly')],'required':[('b_type', '=', 'date_range')]}"/>
+                            <field name="brand_ids"  options="{'no_create': True}" widget="many2many_tags"/>
+                            <field name="quarter"
+                                   attrs="{'invisible': ['|',('b_type', '=', 'date_range'),('b_type', '=', 'yearly')],'required':[('b_type', '=', 'yearly/quarterly')]}"/>
+                        </group>
+                    </group>
+                    <!--                        <field name="date_start" invisible="1"/>-->
+                    <!--                        <field name="date_end" string="As on"/>-->
+                    <!--                        <field name="period_length"/>-->
+                    <!--                        <field name="currency_id" invisible="1"/>-->
+                    <!--                        <field name="change_currency_rate" invisible="1"/>-->
+                    <!--                        <field name="new_currency_id" attrs="{'invisible': [('change_currency_rate', '=', False)]}"/>-->
+                    <!--                        <field name="currency_symbol" invisible="1"/>-->
+                    <!--                        <field name="currency_new_symbol" invisible="1"/>-->
+                    <!--                        <field name="currency_rate" attrs="{'invisible': [('change_currency_rate', '=', False)]}"/>-->
+                    <!--                    </group>-->
+                    <!--                    <group name="aging_report">-->
+                    <!--                        <field name="show_aging_buckets" invisible="0"/>-->
+                    <!--                    </group>-->
+                    <!--                    <group name="multiple_partners">-->
+                    <!--                        <field name="filter_partners_non_due" invisible="1"/>-->
+                    <!--                    </group>-->
+                    <footer>
+<!--                        <button name="print_xlsx" string="Excel" type="object"-->
+<!--                                class="oe_highlight"/>-->
+<!--                        or-->
+                        <button name="create_view" string="View" type="object"
+                                default_focus="1" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="purchase_comparison_report_action" model="ir.actions.act_window">
+            <field name="name">Supplier Brand wise purchase Comparison</field>
+            <field name="res_model">purchase.comparison.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+        <menuitem id="menu_purcahse_comparison_reports"
+                  name="Supplier Brand wise purchase Comparison"
+                  action="purchase_comparison_report_action"
+                  parent="purchase.purchase_report_main"
+                  sequence="3"/>
+    </data>
+</odoo>

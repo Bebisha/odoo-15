@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crossovered_budget_year,crossovered_budget_year,model_crossovered_budget_year,,1,1,1,1
+access_crossovered_budget_year_line,crossovered_budget_year_line,model_crossovered_budget_year_line,,1,1,1,1
+access_monthly_budget,monthly_budget,model_monthly_budget,,1,1,1,1

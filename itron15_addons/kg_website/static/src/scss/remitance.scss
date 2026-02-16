@@ -1,0 +1,38 @@
+.kg-remitance-section-2 img{
+    margin:auto;
+    height:170px;
+    width:170px;
+}
+
+.kg-remittance-img-section .box-card h3{
+    margin-top: 40px;
+}
+.kg-remittance-img-section .box-card{
+    padding: 10px;
+    background-color: #3a70bf;
+    margin: 10px;
+    border-radius: 15px;
+    height: 90%;
+}
+.kg-remittance-img-section h2{
+    font-weight:700;
+}
+.kg-remittance-img-section img{
+    width:300px;
+    float:right;
+}
+
+.kgRemittanceSectionLast div{
+    background-color: #c5d4e1;
+    margin:10px;
+    font-size: 22px;
+    line-height: 44px;
+}
+.kg-remittance-img-section-sm{display:none !important;}
+.kg-remittance-img-section-lg{display:block !important;}
+
+@media only screen and (max-width: 605px) {
+    .kg-remittance-img-section-sm{display:block !important;}
+    .kg-remittance-img-section-lg{display:none !important;}
+    .kg-remittance-img-section .box-card h3 {font-size: 18px;}
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <!-- wizard view -->
+        <record id="salesmanwise_wizard_view" model="ir.ui.view">
+            <field name="name">Saleman wise Sales Report</field>
+            <field name="model">salesmanwise.summary</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                    <group name="main_info">
+                        <field name="saleman_id" string="Salesman"/>
+                        <field name="date_from"  string="Date From"  readonly="1" force_save="1" required="1"/>
+                        <field name="report_type" widget="radio"/>
+                    </group>
+                    <group name="dates">
+                        <field name="year" required="1"/>
+                        <field name="date_end"   readonly="1" force_save="1"  string="Date To"  required="1"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                    </group>
+                    <footer>
+                        <button name="print_xlsx" string="Excel" type="object"
+                            class="oe_highlight" />
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+	 <record id="action_menu_salesmanwise_report" model="ir.actions.act_window">
+		<field name="name">Salesman Wise Report</field>
+		<field name="res_model">salesmanwise.summary</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+
+
+	  <menuitem id="menu_salesmanwise_report"
+		name="Salesman wise Report"
+		action="action_menu_salesmanwise_report"
+		parent="sale.menu_sale_report"
+		sequence="6"/>
+    </data>
+</odoo>

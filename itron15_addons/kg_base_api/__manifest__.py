@@ -1,0 +1,18 @@
+{
+    "name": "Klystron Base API",
+    "version": "1.2.0",
+    "category": "API",
+    'license': 'AGPL-3',
+    "author": "Anal Joy",
+    "website": "www.klystronglobal.com",
+    "summary": "Klystron Base API",
+    "support": "ajepebabatope@gmail.com",
+    "description": """Common connector for external API requests.""",
+    "depends": ["base", "stock", "account", 'sale', 'project', 'hr', 'hr_holidays', 'kg_hr_employee',
+                'kg_push_notification','kg_itron_timesheet','hr_expense','kg_expense'],
+    "data": ["data/data.xml", "views/ir_model.xml", "views/res_users.xml", "security/ir.model.access.csv",
+             "views/project.xml","views/hr_leave_views.xml"],
+    "license": "LGPL-3",
+    "installable": True,
+    "auto_install": False,
+}

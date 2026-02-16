@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_oki_ack_new" model="report.paperformat">
+            <field name="name">OKI Order Acknowledgement A4</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">97</field>
+            <field name="margin_bottom">15</field>
+            <field name="margin_left">7</field>
+            <field name="margin_right">7</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">93</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <record id="action_report_ale_ack" model="ir.actions.report">
+            <field name="name">Order Acknowledgement</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-html</field>
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+            <field name="report_name">kg_oki_sale.report_sale_ack</field>
+            <field name="report_file">kg_oki_sale.report_sale_ack</field>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_oki_ack_new"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

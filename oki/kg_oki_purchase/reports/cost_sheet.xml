@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_cost_sheet" model="ir.actions.report">
+            <field name="name">Cost Sheet</field>
+            <field name="model">po.cost.sheet</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">kg_oki_purchase.report_purchase_cost</field>
+            <field name="report_file">kg_oki_purchase.report_purchase_cost</field>
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+
+            <field name="binding_model_id" ref="kg_oki_purchase.model_po_cost_sheet"/>
+            <!--            <field name="paperformat_id" ref="kg_oki_sale.paperformat_oki"/>-->
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

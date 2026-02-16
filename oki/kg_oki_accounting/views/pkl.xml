@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="pkl_data_form_view" model="ir.ui.view">
+            <field name="name">pkl.data.form</field>
+            <field name="model">pkl.data</field>
+            <field name="arch" type="xml">
+                <form string="pkl"  create="false">
+                    <header>
+                        <button name="action_confirm" string="Confirm" type="object" states="draft" class="oe_highlight" data-hotkey="v"/>
+
+                        <button name="action_create_hs_code" string="Create HS Code" type="object"  attrs="{'invisible':['|',('is_hs_created','=',True),('state','=','draft')]}" class="oe_highlight" />
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                    </header>
+                    <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button class="oe_stat_button" attrs="{'invisible' : [('is_hs_created','=',False)]}" name="view_hs_code" type="object" icon="fa-bars" string="HS CODE"/>
+                    </div>
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1" force_save="1" placeholder="Name" nolabel="1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id" readonly="1" force_save="1" />
+                                <field name="picking_reference" readonly="1" force_save="1" />
+                                <field name="is_hs_created" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="invoice_id"  readonly="1" force_save="1"  />
+                                <field name="date" readonly="1" force_save="1"   />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Item Details">
+                                <field name="line_ids"  create="1" attrs="{'readonly':[('state','!=','draft')]}">
+                                    <tree editable="bottom" >
+                                        <field name="category"/>
+<!--                                        <field name="product_id"  />-->
+                                        <field name="hs_code" />
+                                        <field name="coo"/>
+                                        <field name="no_of_pkg"/>
+                                        <field name="total_weight"   />
+                                    </tree>
+                                </field>
+                                <group name="note_group" col="6" class="mt-2 mt-md-0">
+                                    <group colspan="4">
+
+                                    </group>
+                                    <group class="oe_subtotal_footer oe_right" colspan="2" name="sale_total">
+                                        <field name="total_pkg"  string="Total Package" />
+                                        <field name="total_weight" string="Total Weight"  />
+                                    </group>
+                                    <div class="oe_clear"/>
+                                </group>
+
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="pkl_data_tree_view" model="ir.ui.view">
+            <field name="name">pkl.data.tree</field>
+            <field name="model">pkl.data</field>
+            <field name="arch" type="xml">
+                <tree sample="1"  create="false">
+                    <field name="name" />
+                    <field name="partner_id"/>
+                    <field name="invoice_id"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+    <record model="ir.actions.act_window" id="pkl_data_action">
+        <field name="name">PKL</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">pkl.data</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            No pkl  found
+          </p><p>
+
+          </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_pkl_data_form"
+          name="PKL"
+          parent="account.menu_finance_receivables"
+          action="pkl_data_action"
+          sequence="20"/>
+</odoo>

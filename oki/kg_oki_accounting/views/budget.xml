@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+	<data>
+		<record id="account_budget_inherit" model="ir.ui.view">
+        <field name="name">crossovered.budget.inherit</field>
+        <field name="model">crossovered.budget</field>
+        <field name="inherit_id" ref="account_budget.crossovered_budget_view_form"/>
+        <field name="arch" type="xml">
+        	<button name="action_budget_done" position="after">
+        		<field name="created_editable" invisible="1"/>
+        		<field name="main_budget" invisible="1"/>
+        		<button string="Editable Copy" name="action_create_editable_copy" attrs="{'invisible':[('created_editable','=',True)]}" type="object" class="oe_highlight"/>
+        	</button>
+        	<field name="user_id" position="after">
+        		<field name="budget_id" attrs="{'readonly':[('state','!=','draft')]}" domain="[('main_budget','=',False)]" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+        	</field>
+        	  <xpath expr="//div[@class='oe_title']" position='before'>
+                <div class="oe_button_box" name="button_box">
+	                    <button name="action_view_editable_budget" type="object" class="oe_stat_button" icon="fa-pencil-square-o" attrs="{'invisible': ['|',('created_editable', '=', False),('main_budget', '!=', False)]}">
+	                    	<span>Editable Budget</span>
+	                    </button>
+                  </div>
+             </xpath>
+
+             <xpath expr="//field[@name='crossovered_budget_line']/tree/field[@name='planned_amount']" position='before'>
+                <field name="previous_budget_amount" optional="hide" readonly="1" force_save="1"/>
+                <field name="percentage_change" optional="hide" widget="percentage"/>
+            </xpath>
+        </field>
+    	</record>
+	</data>
+</odoo>

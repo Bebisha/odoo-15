@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="fob_form">
+            <field name="name">Free On Board Form</field>
+            <field name="model">freeon.board</field>
+            <field name="arch" type="xml">
+                <form string="Free on Board Form">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="free_on_board_menu_action" model="ir.actions.act_window">
+            <field name="name">Free On Board</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">freeon.board</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create The Free On Board</p>
+            </field>
+        </record>
+        <menuitem id="fob_menu" parent="purchase.menu_purchase_config" name="FOB"
+                  action="free_on_board_menu_action"/>
+    </data>
+</odoo>

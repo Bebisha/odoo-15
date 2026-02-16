@@ -1,0 +1,64 @@
+<odoo>
+    <data>
+        <record id="sales_compare_years_view_tree" model="ir.ui.view">
+            <field name="name">sales.compare.years.view.tree</field>
+            <field name="model">sales.comparison.view</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="sales_two_yrs_prior"/>
+                    <field name="cost_two_yrs_prior"/>
+                    <field name="profit_two_yrs_prior"/>
+                    <field name="profit_percentage_two_yrs_prior"/>
+
+                    <field name="sales_prev"/>
+                    <field name="cost_prev"/>
+                    <field name="profit_prev"/>
+                    <field name="profit_percentage_prev"/>
+
+                    <field name="sales_cur"/>
+                    <field name="cost_cur"/>
+                    <field name="profit_cur"/>
+                    <field name="profit_percentage_cur"/>
+                </tree>
+            </field>
+        </record>
+        <record id="sales_compare_detailed_view_tree" model="ir.ui.view">
+            <field name="name">sales.compare.detailed.view.tree</field>
+            <field name="model">sales.comparison.view</field>
+            <field name="arch" type="xml">
+                <tree create="false" decoration-bf="is_total == True" >
+                    <field name="date"/>
+                    <field name="sales_price"  />
+                    <field name="cost"  />
+                    <field name="profit"  />
+                    <field name="profit_percentage" />
+                    <field name="is_total" invisible="1" />
+                </tree>
+            </field>
+        </record>
+        <record id="sales_compare_view_tree" model="ir.ui.view">
+            <field name="name">sales.compare.view.tree</field>
+            <field name="model">sales.comparison.view</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="sales_price"/>
+                    <field name="cost"/>
+                    <field name="profit"/>
+                    <field name="profit_percentage"/>
+                </tree>
+            </field>
+        </record>
+        <record id="sales_compare_view_filter" model="ir.ui.view">
+            <field name="name">sales.comparison.view.search</field>
+            <field name="model">sales.comparison.view</field>
+            <field name="arch" type="xml">
+                <search string="Sales Comparison Filter">
+                    <filter string="Date" name="date" date="date"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Date" name="groupby_date" domain="[]" context="{'group_by': 'date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

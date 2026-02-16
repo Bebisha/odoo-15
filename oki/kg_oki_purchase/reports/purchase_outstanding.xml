@@ -1,0 +1,66 @@
+<odoo>
+
+    <record id="view_purchase_outstanding_search" model="ir.ui.view">
+        <field name="name">purchase.outstanding.search.expand.filter</field>
+        <field name="model">purchase.outstanding</field>
+        <!--            <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>-->
+        <field name="arch" type="xml">
+            <search string="Purchase Order No">
+                <field name="po_order_no"/>
+                <field name="partner_ref" string="Vendor Reference"/>
+                <field name="part_no"/>
+                <field name="route"/>
+                <field name="partner_id"/>
+                <field name="po_date"/>
+                <field name="product_id"/>
+                <filter string="PO Date" name="po_date"/>
+                <group expand="1" string="Group By...">
+                    <filter string="Purchase Order" name="po_order" domain="[]" context="{'group_by': 'po_order_no'}"/>
+                    <filter string="Route Air" name="route" domain="[('route','=','air')]"/>
+                    <filter string="Route Ocean" name="route" domain="[('route','=','ocean')]"/>
+                    <filter string="Route Direct" name="route" domain="[('route','=','direct')]"/>
+                </group>
+            </search>
+
+        </field>
+    </record>
+
+    <record id="view_purchase_outstanding" model="ir.ui.view">
+        <field name="name">purchase.outstanding.tree</field>
+        <field name="model">purchase.outstanding</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" duplicate="false" expand="1">
+                <field name="po_date" string="Date"/>
+                <field name="po_order_no"/>
+                <field name="partner_ref" string="Vendor Reference"/>
+                <field name="partner_id" string="Supplier"/>
+                <field name="part_no"  optional="hide"/>
+                <field name="route"  optional="hide"/>
+                <field name="product_id" string="Item Name"  optional="hide"/>
+                <field name="qty_ordered"  optional="hide"/>
+                <field name="qty_delved" string="Qty Received"  optional="hide"/>
+                <field name="balance"  optional="hide"/>
+                <field name="price"  optional="hide"/>
+                <field name="amount"  optional="hide"/>
+                <field name="amount_in_currency"  sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="action_purchase_outstanding" model="ir.actions.server">
+        <field name="name"> Purchase Outstanding</field>
+        <field name="model_id" ref="kg_oki_purchase.model_purchase_outstanding"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.load_purchase_outstanding()
+        </field>
+    </record>
+
+
+    <menuitem id="purchase_outstanding_menu"
+              name="Purchase Outstanding" parent="purchase.purchase_report_main"
+              sequence="5" action="action_purchase_outstanding"/>
+
+
+</odoo>

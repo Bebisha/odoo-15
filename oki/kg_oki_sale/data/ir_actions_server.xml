@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- server action for accounts approval  -->
+        <record id="action_accounts_approval_id" model="ir.actions.server">
+            <field name="name">Accounts Approval</field>
+            <field name="model_id" ref="model_sale_order"/>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_accounts_approve(records)
+            </field>
+        </record>
+    </data>
+</odoo>

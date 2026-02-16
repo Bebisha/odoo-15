@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_grn_view" model="ir.ui.view">
+        <field name="name">GRN</field>
+        <field name="model">kg.sale.order</field>
+        <field name="arch" type="xml">
+            <form string="GRN INFO">
+                <div>
+                    <field name="product_id" readonly="1"/>
+                    <field name="grn_history" mode="tree" nolabel="1" readonly="1">
+                        <tree string="Grn">
+                            <field name="grn_ref"/>
+                            <field name="date" string="Date"/>
+                            <field name="avl_qty"/>
+                            <field name="rec_qty"/>
+                            <field name="rate"/>
+                            <field name="cost"/>
+                        </tree>
+                    </field>
+                </div>
+                <footer>
+                    <button string="Cancel" class="btn btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_grn_info" model="ir.actions.act_window">
+        <field name="name">GRN</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">kg.sale.order</field>
+        <field name="view_id" ref="action_grn_view"/>
+        <field name="view_mode">tree</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

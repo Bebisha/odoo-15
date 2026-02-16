@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2018 ForgeFlow, S.L. (https://www.forgeflow.com)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+    <template id="partner_statement.outstanding_statement_document_id">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context({'lang': lang})"/>
+            <t t-set="address">
+                <div style="font-size:12px">
+                    <address
+                            t-esc="get_inv_addr(o)"
+                            t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
+                    />
+                    <div t-if="o.vat" class="mt16">
+                        <t t-esc="company.country_id.vat_label or 'Tax ID'"/>
+                        :
+                        <span t-field="o.vat"/>
+                    </div>
+                </div>
+            </t>
+            <div class="page">
+                <div class="oe_structure"/>
+                <h1>Statement of Account</h1>
+                <!--                <t t-esc="d" class="m-0"/>-->
+
+                <div id="informations" class="row mt32 mb32">
+                    <div class="col-3 bm-2">
+                        <strong>Date:</strong>
+                        <p t-esc="d['today']" class="m-0" style="font-size:11px"/>
+                    </div>
+                    <div class="col-3 bm-2">
+                        <strong>Partner Name:</strong>
+                        <p t-field="o.name" class="m-0" style="font-size:11px"/>
+                    </div>
+                    <div t-if="o.ref" class="col-3 bm-2">
+                        <strong>Partner Code:</strong>
+                        <p t-field="o.ref" class="m-0"/>
+                    </div>
+                    <!--                    <div t-if="company.partner_id.bank_ids" class="col-3 bm-2" >-->
+                    <!--                        <strong>Bank Detials:</strong>-->
+                    <!--                        <div >-->
+                    <!--                            <table class="noborder">-->
+                    <!--                                <tr><td>Bank</td><td>:</td><td><span t-field="company.partner_id.bank_ids[0].bank_id.name"></span></td></tr>-->
+                    <!--                                <tr><td>Acc No</td><td>:</td><td><span t-field="company.partner_id.bank_ids[0].acc_number"></span></td></tr>-->
+                    <!--                                <tr><td>SWIFT</td><td>:</td><td><span t-field="company.partner_id.bank_ids[0].bank_id.swift_code"></span></td></tr>-->
+                    <!--                                <tr><td>IBAN</td><td>:</td><td><span t-field="company.partner_id.bank_ids[0].iban"></span></td></tr>-->
+                    <!--                            </table>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+                </div>
+                <!--            <t t-call="web.external_layout">-->
+                <t t-if="d['currencies']">
+                    <br/>
+                    <t t-foreach="d['currencies'].items()" t-as="currency">
+                        <t t-set="display_currency" t-value="Currencies[currency[0]]"/>
+                        <t t-set="currency" t-value="currency[1]"/>
+                        <p>
+                            <span t-esc="'' if account_type == 'receivable' else 'Supplier '"/>
+                            Statement up to
+                            <span t-esc="d['end']"/>
+                            in
+                            <span t-esc="display_currency.name"/>
+                        </p>
+                        <table class="table table-sm table-statement" style="border-collapse:collapse;">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Due Date</th>
+                                    <th>LPONO / DESCRIPTION</th>
+                                    <th>AGAINST</th>
+                                    <th class="amount">Debit Amount</th>
+                                    <th class="amount">Credit Amount</th>
+                                    <th>Over Due Days</th>
+                                    <!--                                    <th class="amount">Balance Amount</th>-->
+                                </tr>
+                            </thead>
+                            <style>
+                                td {
+                                font-size: 12px;
+                                }
+                                th {
+                                font-size: 12px;
+                                }
+                            </style>
+                            <tbody>
+                                <t t-set="debit_tot" t-value="0"/>
+                                <t t-set="credit_tot" t-value="0"/>
+                                <tr
+                                        t-foreach="currency['lines']"
+                                        t-as="line"
+                                        t-att-class="'statement-blocked' if line['blocked'] else ''"
+                                >
+                                    <td>
+                                        <span t-esc="line['date']"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line['date_maturity']"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-esc="line['ref']"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="line['move_id']"/>
+                                        <!--                                        <t t-if="line['name'] != '/'">-->
+                                        <!--                                            <t t-if="not line['ref']">-->
+                                        <!--                                                <span t-esc="line['name']"/>-->
+                                        <!--                                            </t>-->
+                                        <!--                                            <t t-if="line['ref'] and not line['name']">-->
+                                        <!--                                                <span t-esc="line['ref']"/>-->
+                                        <!--                                            </t>-->
+                                        <!--                                            <t t-if="line['ref'] and line['name']">-->
+                                        <!--                                                <t-->
+                                        <!--                                                        t-if="line['name'] not in line['ref'] or line['name'] == line['ref']"-->
+                                        <!--                                                >-->
+                                        <!--                                                    <span t-esc="line['name']"/>-->
+                                        <!--                                                </t>-->
+                                        <!--                                                <t-->
+                                        <!--                                                        t-if="line['ref'] not in line['name']"-->
+                                        <!--                                                >-->
+                                        <!--                                                    <span t-esc="line['ref']"/>-->
+                                        <!--                                                </t>-->
+                                        <!--                                            </t>-->
+                                        <!--                                        </t>-->
+                                        <!--                                        <t t-if="line['name'] == '/'">-->
+                                        <!--                                            <span t-esc="line['ref']"/>-->
+                                        <!--                                        </t>-->
+                                    </td>
+                                    <t t-set="currency_obj"
+                                       t-value="request.env['res.currency'].browse(line['currency_id'])"/>
+                                    <t t-set="current_date" t-value="datetime.datetime.now()"/>
+                                    <t t-set="company" t-value="request.env.company"/>
+
+                                    <td class="amount">
+                                        <t t-if="currency_obj != company.currency_id">
+                                            <span t-esc="currency_obj._convert(line['debit'], company.currency_id, company, current_date)"
+                                                  t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="line['debit']"
+                                                  t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                        </t>
+                                        <t t-set="debit_tot"
+                                           t-value="debit_tot + currency_obj._convert(line['debit'], company.currency_id, company, current_date)"/>
+                                    </td>
+
+                                    <td class="amount">
+                                        <t t-if="currency_obj != company.currency_id">
+                                            <span t-esc="currency_obj._convert(line['credit'], company.currency_id, company, current_date)"
+                                                  t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="line['credit']"
+                                                  t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                        </t>
+                                        <t t-set="credit_tot"
+                                           t-value="credit_tot + currency_obj._convert(line['credit'], company.currency_id, company, current_date)"/>
+                                    </td>
+
+                                    <td style="text-align:center">
+                                        <span t-esc="line['maturity_date_difference']"/>
+                                    </td>
+                                    <!--                                    <td class="amount">-->
+                                    <!--                                        <span-->
+                                    <!--                                                t-esc="line['balance']"-->
+                                    <!--                                                t-options="{'widget': 'monetary', 'display_currency': display_currency}"-->
+                                    <!--                                        />-->
+                                    <!--                                    </td>-->
+                                </tr>
+                                <tr style="border:1px solid black;border-collapse:collapse;">
+                                    <td colspan="3" style="border-top:1px solid black;"/>
+                                    <td style="border:1px solid black;">
+                                        <b>TOTAL OUTSTANDING :</b>
+                                    </td>
+                                    <td class="amount" style="border:1px solid black;">
+                                        <b>
+                                            <span
+                                                    t-esc="debit_tot"
+                                                    t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                                            />
+                                        </b>
+                                    </td>
+                                    <td class="amount" style="border:1px solid black;">
+                                        <b>
+                                            <span
+                                                    t-esc="credit_tot"
+                                                    t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                                            />
+                                        </b>
+                                    </td>
+                                    <td class="amount" style="border:1px solid black;">
+                                        <b>
+                                            <span
+                                                    t-esc="currency['amount_due']"
+                                                    t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                                            />
+                                        </b>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <t
+                                t-call="partner_statement.aging_buckets"
+                                t-if="currency['buckets']"
+                        />
+                        <t t-call="partner_statement.pdc_template"/>
+                        <div style="text-align: right;">
+                            <strong style="padding-right: 10px;">Balance Outstanding:</strong>
+                            <!--                            <span t-esc="pdc_total_amount.get(o.id)"/>-->
+                            <span t-esc="'{0:,.2f}'.format(currency['amount_due']-pdc_total_amount.get(o.id))"/>
+                        </div>
+                        <div t-if="company.partner_id.bank_ids">
+                            <strong>Bank Details:</strong>
+                            <div>
+                                <table class="noborder">
+                                    <tr>
+                                        <td>Bank</td>
+                                        <td>:</td>
+                                        <td>
+                                            <span t-field="company.partner_id.bank_ids[0].bank_id.name"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Acc No</td>
+                                        <td>:</td>
+                                        <td>
+                                            <span t-field="company.partner_id.bank_ids[0].acc_number"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>SWIFT</td>
+                                        <td>:</td>
+                                        <td>
+                                            <span t-field="company.partner_id.bank_ids[0].bank_id.swift_code"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>IBAN</td>
+                                        <td>:</td>
+                                        <td>
+                                            <span t-field="company.partner_id.bank_ids[0].iban"></span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+                <t t-else="">
+                    <t t-call="partner_statement.pdc_template_else"/>
+                    <div style="text-align: right;">
+                        <strong style="padding-right: 10px;">Balance Outstanding:</strong>
+                        <!--                            <span t-esc="pdc_total_amount.get(o.id)"/>-->
+                        <span t-esc="'{0:,.2f}'.format(pdc_total_amount.get(o.id))"/>
+                    </div>
+                </t>
+
+                <p t-if="d.get('no_entries')">
+                    <strong>The partner doesn't have due entries.</strong>
+                </p>
+                <!--            </t>-->
+            </div>
+        </t>
+    </template>
+
+    <template id="outstanding_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="d" t-value="data.get(o.id)"/>
+                <t
+                        t-call="partner_statement.outstanding_statement_document_id"
+                        t-lang="o.lang"
+                />
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_statement_overdue" model="report.paperformat">
+        <field name="name">SOA Paperformat</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">80</field>
+        <field name="margin_bottom">32</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">70</field>
+        <field name="dpi">90</field>
+    </record>
+
+
+    <record id="action_print_outstanding_statement" model="ir.actions.report">
+        <field name="name">Outstanding Statement</field>
+        <field name="model">res.partner</field>
+        <field name="report_name">partner_statement.outstanding_statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">partner_statement.outstanding_statement</field>
+        <field name="paperformat_id" ref="partner_statement.paperformat_statement_overdue"/>
+    </record>
+    <record id="action_print_outstanding_statement_html" model="ir.actions.report">
+        <field name="name">Outstanding Statement</field>
+        <field name="model">res.partner</field>
+        <field name="report_name">partner_statement.outstanding_statement</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_file">partner_statement.outstanding_statement</field>
+    </record>
+    <record id="action_print_outstanding_statement_xlsx" model="ir.actions.report">
+        <field name="name">Outstanding Statement XLSX</field>
+        <field name="model">res.partner</field>
+        <field name="type">ir.actions.report</field>
+        <field name="report_name">p_s.report_outstanding_statement_xlsx</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_file">report_outstanding_statement</field>
+    </record>
+</odoo>

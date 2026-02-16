@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_order_to_process_fifo,order_to_process_fifo,model_order_to_process_fifo,base.group_user,1,1,1,1
+access_create_po_wizard,create_po_wizard,model_create_po_wizard,base.group_user,1,1,1,1
+access_po_lot_keep,po_lot_keep,model_po_lot_keep,base.group_user,1,1,1,1
+
+
+

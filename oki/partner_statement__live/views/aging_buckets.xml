@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2018 ForgeFlow, S.L. (https://www.forgeflow.com)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template id="aging_buckets">
+        <p>
+            Aging Report at
+            <span t-esc="d['end']"/>
+            in<span
+                t-esc="display_currency.name"
+        />:
+        </p>
+        <table class="table table-sm table-statement">
+            <thead>
+                <tr>
+                    <t t-foreach="bucket_labels" t-as="bl">
+                        <th class="amount">
+                            <span t-esc="bl"/>
+                        </th>
+                    </t>
+                </tr>
+            </thead>
+            <t t-set="buckets" t-value="currency['buckets']"/>
+            <tbody>
+                <tr>
+                    <td class="amount">
+                        <span
+                                t-esc="buckets.get('current', 0.0)"
+                                t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                        />
+                    </td>
+                    <td class="amount">
+                        <span
+                                t-esc="buckets.get('b_1_30', 0.0)"
+                                t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                        />
+                    </td>
+                    <td class="amount">
+                        <span
+                                t-esc="buckets.get('b_30_60', 0.0)"
+                                t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                        />
+                    </td>
+                    <td class="amount">
+                        <span
+                                t-esc="buckets.get('b_60_90', 0.0)"
+                                t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                        />
+                    </td>
+                    <td class="amount">
+                        <span
+                                t-esc="buckets.get('b_90_120', 0.0)"
+                                t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                        />
+                    </td>
+                    <td class="amount">
+                        <span
+                                t-esc="buckets.get('b_over_120', 0.0)"
+                                t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                        />
+                    </td>
+                    <td class="amount">
+                        <span
+                                t-esc="buckets.get('balance', 0.0)"
+                                t-options="{'widget': 'monetary', 'display_currency': display_currency}"
+                        />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="pdc_template">
+        <p>
+            POST DATED CHEQUES OUTSTANDING:
+        </p>
+        <table class="table table-sm table-statement">
+            <thead>
+                <tr>
+                    <th class="amount">
+                        Docno
+                    </th>
+                    <th class="amount">
+                        Date
+                    </th>
+                    <th class="amount">
+                        Doctype
+                    </th>
+                    <th class="amount">
+                        Agnst
+                    </th>
+                    <th class="amount">
+                        Chsbnk
+                    </th>
+                    <th class="amount">
+                        Chqno
+                    </th>
+                    <th class="amount">
+                        Chqdt
+                    </th>
+                    <th class="amount">
+                        Chqbal
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-set="buckets" t-value="currency['buckets']"/>
+                <t t-set="tot_pdc" t-value="0"/>
+                <tr t-foreach="pdc_list.get(o.id)" t-as="pdc">
+                    <td class="amount">
+                        <span t-esc="pdc.get('name')"/>
+                    </td>
+                    <td class="amount">
+                        <span t-esc="pdc.get('date')"/>
+                    </td>
+                    <td class="amount">
+                        Check
+                    </td>
+                    <td class="amount">
+                    </td>
+                    <td class="amount">
+                        <span t-esc="pdc.get('pdc_bank_id')"/>
+                    </td>
+                    <td class="amount">
+                        <span t-esc="pdc.get('bill_ref')"/>
+                    </td>
+                    <td class="amount">
+                        <span t-esc="pdc.get('pdc_cheque_date')"/>
+                    </td>
+                    <td class="amount">
+                        <span t-esc="pdc.get('price_subtotal')"
+                              t-options="{'widget': 'monetary', 'display_currency': display_currency}"/>
+                        <t t-set="tot_pdc" t-value="tot_pdc+pdc.get('price_subtotal')"/>
+                    </td>
+                </tr>
+                <tr style="border:1px solid black">
+                    <td style="border:1px solid black;" colspan="5">
+                        <b>
+                            <center>TOTAL PDC IN HAND :</center>
+                        </b>
+                    </td>
+                    <td style="border-top:1px solid black;border-right:none"></td>
+                    <td style="border-top:1px solid black"></td>
+                    <td style="border:1px solid black">
+                        <b>
+                            <span t-esc="tot_pdc"
+                                  t-options="{'widget': 'monetary', 'display_currency': display_currency}"/>
+                        </b>
+                    </td>
+                </tr>
+
+
+                <!--                <tr style="border:1px solid black">-->
+                <!--                    <t t-set="deb" t-value="buckets.get('balance', 0.0)"/>-->
+                <!--                    <td style="border:1px solid black" colspan="5"><b><center>BALANCE OUTSTANDING :</center></b></td>-->
+                <!--                    <td style="border:1px solid black"><b><span t-esc="buckets.get('balance', 0.0)"-->
+                <!--                    t-options="{'widget': 'monetary', 'display_currency': display_currency}"/> </b></td>-->
+                <!--                    <td style="border:1px solid black"><b><span t-esc="pdc_total_amount"-->
+                <!--                    t-options="{'widget': 'monetary', 'display_currency': display_currency}"/> </b></td>-->
+                <!--                    <td style="border:1px solid black"><b><span t-esc="deb - pdc_total_amount"-->
+                <!--                    t-options="{'widget': 'monetary', 'display_currency': display_currency}"/> </b></td>-->
+                <!--                </tr>-->
+                <!--                <tr>-->
+                <!--                    <td colspan="8">-->
+                <!--                        Please arrange your remittance to the following bank account,<br/><br/>-->
+                <!--                        <span t-esc="company.bank_details"/>-->
+                <!--                        Benificiary Name&#160;&#160;: <b>BRIGHT WELD MIDDLE EAST FZE</b><br/>-->
+                <!--                        Bank Name&#160;&#160;:-->
+                <!--                        <br/>-->
+                <!--                        Account Number&#160;&#160;:-->
+                <!--                        <br/>-->
+                <!--                        IBAN Number&#160;&#160;:-->
+                <!--                        <br/>-->
+                <!--                        Swift Code&#160;&#160;:-->
+                <!--                        <br/>-->
+                <!--                        Address&#160;&#160;: Unit No:MO06100, ADIB Building, Jebel Ali Free Zone Authority (jafza) - Dubai, UAE.-->
+                <!--                    </td>-->
+                <!--                </tr>-->
+            </tbody>
+
+        </table>
+    </template>
+</odoo>

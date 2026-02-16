@@ -1,0 +1,15 @@
+<odoo>
+    <data noupdate="0">
+
+        <record id="timeline_user_access" model="res.groups">
+            <field name="name">TimeLine Access</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+
+    </data>
+</odoo>
+
+
+
+

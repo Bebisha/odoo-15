@@ -1,0 +1,53 @@
+<odoo>
+    <data>
+
+        <record id="account.action_account_invoice_report_all" model="ir.actions.act_window">
+            <field name="name">Enable Total cost and Profit for calculating Profit%</field>
+            <field name="res_model">account.invoice.report</field>
+            <field name="view_mode">graph,pivot</field>
+            <field name="context">{'search_default_current':1, 'search_default_customer': 1, 'group_by':['invoice_date'], 'group_by_no_leaf':1}</field>
+            <field name="search_view_id" ref="account.view_account_invoice_report_search"/>
+            <field name="help">From this report, you can have an overview of the amount invoiced to your customers. The search tool can also be used to personalise your Invoices reports and so, match this analysis to your needs.</field>
+        </record>
+
+        <record id="account_invoice_report_view_tree_inherit_1" model="ir.ui.view">
+            <field name="name">account.invoice.report.view.tree.inherit1</field>
+            <field name="model">account.invoice.report</field>
+            <field name="inherit_id" ref="account.account_invoice_report_view_tree"/>
+            <field name="arch" type="xml">
+                <tree string="Invoices Analysis">
+                    <field name="move_id" string="Invoice Number"/>
+                    <field name="journal_id" optional="hide"/>
+                    <field name="partner_id"/>
+                    <field name="country_id" optional="hide"/>
+                    <field name="invoice_date"/>
+                    <field name="invoice_date_due"/>
+                    <field name="invoice_user_id" widget="many2one_avatar_user"/>
+                    <field name="product_categ_id"/>
+                    <field name="product_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="price_average" optional="hide" sum="Total"/>
+                    <field name="quantity" optional="hide" sum="Total"/>
+                    <field name="price_subtotal" optional="show" sum="Total"/>
+                    <field name="state" optional="hide"/>
+                    <field name="payment_state" optional="hide"/>
+                    <field name="move_type" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="account.action_account_invoice_report_all" model="ir.actions.act_window">
+
+            <field name="view_mode">graph,pivot,tree</field>
+            <field name="context">{'search_default_current':1, 'search_default_customer': 1,
+                'group_by':['invoice_date']}
+            </field>
+
+        </record>
+        <record id="account.action_account_invoice_report_all_supp" model="ir.actions.act_window">
+            <field name="view_mode">graph,pivot,tree</field>
+        </record>
+
+
+    </data>
+</odoo>

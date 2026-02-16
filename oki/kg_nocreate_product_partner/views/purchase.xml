@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <!-- disable partner and product creating option from purchase order form   -->
+    <record model="ir.ui.view" id="purchase_order_form_view_inherit_nocreate">
+        <field name="name">purchase.order.form.inherit.purchase.name</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  disable partner and product creating option from purchase agreement form-->
+<!--    <record model="ir.ui.view" id="purchase_agreement_form_view_inherit_nocreate">-->
+<!--        <field name="name">purchase.requisition.form</field>-->
+<!--        <field name="model">purchase.requisition</field>-->
+<!--        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//field[@name='line_ids']/tree/field[@name='product_id']" position='attributes'>-->
+<!--                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <!--  disable partner and product creating option from purchase cost sheet form -->
+    <record model="ir.ui.view" id="purchase_cost_sheet_form_view_inherit">
+        <field name="name">Cost Sheet</field>
+        <field name="model">po.cost.sheet</field>
+        <field name="inherit_id" ref="kg_oki_purchase.po_cost_sheet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='cost_lines']/tree/field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='supplier_lines']/tree/field[@name='product_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from purchase reorder form -->
+    <record model="ir.ui.view" id="purchase_reorder_form_view_inherit">
+        <field name="name">reorder.data.form</field>
+        <field name="model">reorder.data</field>
+        <field name="inherit_id" ref="sales_reports.reorder_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='supplier_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from purchase comparison report form   -->
+    <record model="ir.ui.view" id="purchase_comparison_report_form_view_inherit">
+        <field name="name">Purchase Comparison</field>
+        <field name="model">purchase.comparison.wizard</field>
+        <field name="inherit_id" ref="purchase_comparison.purchase_comparison_wizard_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='supplier_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from purchase reorder report form    -->
+    <record model="ir.ui.view" id="purchase_reorder_report_form_view_inherit">
+        <field name="name">Sales Wizard</field>
+        <field name="model">reorder.report.wizard</field>
+        <field name="inherit_id" ref="sales_reports.sales_wizard_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='supplier_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from purchase vendor pricelist form    -->
+    <record model="ir.ui.view" id="purchase_vendor_pricelist_form_view_inherit">
+        <field name="name">product.supplierinfo.form.view</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_tmpl_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- disable partner and product creating option from purchase rebate conf form   -->
+    <record model="ir.ui.view" id="purchase_rebate_conf_form_view_inherit">
+        <field name="name">supplier.rebate.conf.form</field>
+        <field name="model">supplier.rebate.conf</field>
+        <field name="inherit_id" ref="kg_oki_rebate.supplier_rebate_conf_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position='attributes'>
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

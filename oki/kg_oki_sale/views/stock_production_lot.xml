@@ -1,0 +1,106 @@
+<odoo>
+    <data>
+        <record id="view_stock_production_lot_inh" model="ir.ui.view">
+          <field name="name">stock.production.lot.inherit</field>
+          <field name="model">stock.production.lot</field>
+          <field name="type">form</field>
+          <field name="inherit_id" ref="stock.view_production_lot_form"/>
+          <field name="arch" type="xml">
+              <xpath expr="//group[@name='main_group']/group[2]" position="replace">
+                  <group>
+                        <field name="purchase_id" readonly="1" force_save="1" />
+                        <field name="vendor_id" readonly="1" force_save="1" />
+                        <field name="boe_id"  readonly="1" force_save="1" invisible="1"/>
+                        <field name="boe_no"  readonly="1" force_save="1"/>
+                        <field name="picking_id" readonly="1" force_save="1" />
+                        <field name="shipment_advice"  readonly="1" force_save="1"/>
+                        <field name="rate" string="Purchase Rate"/>
+                        <field name="other_cost" string="Other cost"/>
+                        <field name="landed_cost" string="Landed Cost"/>
+                  </group>
+
+              </xpath>
+              <xpath expr="//field[@name='product_id']" position="after">
+                  <field name="brand_id" string="Brand"/>
+                  <field name="categ_id" string="Category"/>
+              </xpath>
+          </field>
+      </record>
+
+        <record id="view_stock_production_lot_tree_inh" model="ir.ui.view">
+          <field name="name">stock.production.lot.inherit</field>
+          <field name="model">stock.production.lot</field>
+          <field name="type">form</field>
+          <field name="inherit_id" ref="stock.view_production_lot_tree"/>
+          <field name="arch" type="xml">
+               <xpath expr="//field[@name='ref']" position="replace">
+                  <field name="internal_reference"/>
+              </xpath>
+                <xpath expr="//field[@name='product_id']" position="attributes">
+                  <attribute name="invisible">1</attribute>
+              </xpath>
+               <xpath expr="//field[@name='name']" position="attributes">
+                  <attribute name="string">GRN No</attribute>
+              </xpath>
+              <xpath expr="//field[@name='product_id']" position="attributes">
+                  <attribute name="invisible">1</attribute>
+              </xpath>
+              <xpath expr="//field[@name='product_id']" position="after">
+                   <field name="product" string="Product"/>
+                  <field name="brand_id" string="Brand"/>
+                  <field name="categ_id" string="Category"/>
+                  <field name="product_qty" string="Quantity"/>
+              </xpath>
+              <xpath expr="//field[@name='create_date']" position="before">
+                        <field name="date" optional="hide" />
+                        <field name="purchase_id" optional="hide" />
+                        <field name="vendor_id"  optional="hide" />
+                        <field name="boe_id"  optional="hide" />
+                        <field name="picking_id"  optional="hide" />
+                        <field name="shipment_advice"   optional="hide" />
+                        <field name="rate"  optional="hide" />
+                        <field name="other_cost" optional="hide" />
+                        <field name="landed_cost" optional="hide" />
+
+              </xpath>
+          </field>
+      </record>
+
+        <record id="search_product_boe_filter_inherit_product_expiry" model="ir.ui.view">
+        <field name="name">stock.production.lot.search.inherit</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="stock.search_product_lot_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="brand_id" string="Brand"/>
+                <field name="categ_id" string="Category"/>
+                <field name="purchase_id" readonly="1" force_save="1" />
+                <field name="vendor_id" readonly="1" force_save="1" />
+                <field name="boe_id"  readonly="1" force_save="1"/>
+                <field name="picking_id" readonly="1" force_save="1" />
+                <field name="shipment_advice"  readonly="1" force_save="1"/>
+                <field name="rate" string="Purchase Rate"/>
+                <field name="landed_cost" string="Landed Cost"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_purchase" string="Purchase" domain="[]" context="{'group_by': 'purchase_id'}"/>
+                    <filter name="group_by_brand_id" string="Brand" domain="[]" context="{'group_by': 'brand_id'}"/>
+                    <filter name="group_by_categ_id" string="Category" domain="[]" context="{'group_by': 'categ_id'}"/>
+                    <filter name="group_by_vendor_id" string="Vendor" domain="[]" context="{'group_by': 'vendor_id'}"/>
+                    <filter name="group_by_boe_id" string="BOE" domain="[]" context="{'group_by': 'boe_id'}"/>
+                    <filter name="group_by_picking_id" string="Picking" domain="[]" context="{'group_by': 'picking_id'}"/>
+                    <filter name="group_by_shipment_advice" string="Shipment Advice" domain="[]" context="{'group_by': 'shipment_advice'}"/>
+                </group>
+            </xpath>
+        </field>
+     </record>
+
+
+        <record id="stock.action_production_lot_form" model="ir.actions.act_window">
+            <field name="name">BOE Reference/Serial Numbers</field>
+        </record>
+
+        <record model="ir.ui.menu" id="stock.menu_action_production_lot_form">
+            <field name="name">BOE Reference/Serial Numbers</field>
+        </record>
+    </data>
+</odoo>

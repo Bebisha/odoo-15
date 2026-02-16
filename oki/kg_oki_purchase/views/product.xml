@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="eccn_tree">
+        <field name="name">product.eccn.tree</field>
+        <field name="model">product.eccn</field>
+        <field name="arch" type="xml">
+            <tree string="ECCN">
+                <field name="name"/>
+                <!--                <field name="company_id"/>-->
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_eccn_form" model="ir.ui.view">
+        <field name="name">product.eccn.form</field>
+        <field name="model">product.eccn</field>
+        <field name="arch" type="xml">
+            <form string="ECCN">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <!--                            <field name="company_id"/>-->
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record model="ir.actions.act_window" id="eccn_action">
+        <field name="name">ECCN</field>
+        <field name="res_model">product.eccn</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="ECCN" id="eccn" action="eccn_action" sequence="45" parent="stock.menu_product_in_config_stock"/>
+
+</odoo>
+
+

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="payment_report_modification" inherit_id="account.report_payment_receipt_document">
+            <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+                <t t-set="o" t-value="o.with_context(lang=lang)"/>
+                <div class="header">
+                    <div class="col-2" align="left">
+                        <img t-att-src="image_data_uri(request.env.company.logo)"
+                             style="height:40px;width:150px;"
+                             alt="Company Logo"/>
+                    </div>
+                    <hr/>
+                    <t t-if="o.payment_type == 'outbound'">
+                        <h3>
+                            <strong>Vendor Payment:
+                                <span t-field="o.name"/>
+                            </strong>
+                        </h3>
+                    </t>
+                    <t t-else="">
+                        <h3>
+                            <strong>Customer Receipt:
+                                <span t-field="o.name"/>
+                            </strong>
+                        </h3>
+                    </t>
+                    <div class="mb-4 mt-3">
+                        <div class="row">
+                            <div class="col-6" t-if="o.date">
+                                Payment Date:
+                                <span t-field="o.date"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6" t-if="o.partner_type">
+                                <t t-if="o.partner_type == 'customer'">
+                                    Customer:
+                                </t>
+                                <t t-if="o.partner_type == 'supplier'">
+                                    Vendor:
+                                </t>
+                                <span t-field="o.partner_id"/>
+                            </div>
+                            <div class="col-6" t-if="o.payment_method_id">
+                                Payment Method:
+                                <span t-field="o.payment_method_id.name"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6" t-if="o.amount">
+                                Payment Amount:
+                                <span t-field="o.amount"
+                                      t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                            </div>
+                            <div class="col-6" t-if="o.ref">
+                                Memo:
+                                <span t-field="o.ref"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page">
+                    <t t-call="web.external_layout">
+                        <t t-set="partials" t-value="o.move_id._get_reconciled_invoices_partials()"/>
+                        <t t-set="invoices" t-value="{partial[2].move_id for partial in partials}"/>
+                        <!-- Check if invoices include different currencies -->
+                        <t t-foreach="invoices" t-as="inv">
+                            <t t-if="any(inv.currency_id != par[2].currency_id for par in inv._get_reconciled_invoices_partials())"
+                               t-set="otherCurrency" t-value="True"/>
+                        </t>
+                        <table class="table table-sm" style="font-size:14px">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <span>Invoice Date</span>
+                                    </th>
+                                    <th>
+                                        <span>Invoice Number</span>
+                                    </th>
+                                    <th>
+                                        <span>Reference</span>
+                                    </th>
+                                    <th class="text-right">
+                                        <span>Amount</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.payment_lines_ids" t-as="rec">
+                                    <t t-if="rec.allocated_amount&gt;0">
+                                    <tr>
+                                        <td>
+                                            <span t-field="rec.invoice_date"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="rec.name"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="rec.supplier_inv_reference"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-esc="'{:,.2f}'.format(rec.allocated_amount)"/>
+                                        </td>
+                                    </tr>
+                                    </t>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div style="height:25px"/>
+                        <table
+                                border="0" width="80%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <th style="text-align:left;font-size:14px;">Prepared By</th>
+                                <th style="text-align:right;font-size:14px;">Verified By</th>
+                                <th style="text-align:right;font-size:14px;">Approved By</th>
+                            </tr>
+                            <tr>
+                                <td style="text-align:left;font-size:14px;">
+                                    <span t-field="o.create_uid.partner_id.name"/>
+                                </td>
+                                <td style="text-align:right;font-size:12px;"></td>
+                                <td style="text-align:right;font-size:12px;"></td>
+                            </tr>
+                        </table>
+                    </t>
+                </div>
+            </xpath>
+            <!--            <xpath expr="//h3" position="replace">-->
+            <!--                <t t-if="o.payment_type == 'outbound'">-->
+            <!--                    <h3>-->
+            <!--                        <strong>Vendor Payment:-->
+            <!--                            <span t-field="o.name"/>-->
+            <!--                        </strong>-->
+            <!--                    </h3>-->
+            <!--                </t>-->
+            <!--                <t t-else="">-->
+            <!--                    <h3>-->
+            <!--                        <strong>Customer Receipt:-->
+            <!--                            <span t-field="o.name"/>-->
+            <!--                        </strong>-->
+            <!--                    </h3>-->
+            <!--                </t>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//table" position="replace">-->
+            <!--                            <table class="table table-sm" style="font-size:11px">-->
+            <!--                                <thead>-->
+            <!--                                    <tr>-->
+            <!--                                        <th>-->
+            <!--                                            <span>Invoice Date</span>-->
+            <!--                                        </th>-->
+            <!--                                        <th>-->
+            <!--                                            <span>Invoice Number</span>-->
+            <!--                                        </th>-->
+            <!--                                        <th>-->
+            <!--                                            <span>Reference</span>-->
+            <!--                                        </th>-->
+            <!--                                        <th class="text-right">-->
+            <!--                                            <span>Amount</span>-->
+            <!--                                        </th>-->
+            <!--                                    </tr>-->
+            <!--                                </thead>-->
+            <!--                                <tbody>-->
+            <!--                                    <t t-foreach="o.payment_lines_ids" t-as="rec">-->
+            <!--                                        <tr>-->
+            <!--                                            <td>-->
+            <!--                                                <span t-field="rec.invoice_date"/>-->
+            <!--                                            </td>-->
+            <!--                                            <td>-->
+            <!--                                                <span t-field="rec.name"/>-->
+            <!--                                            </td>-->
+            <!--                                            <td>-->
+            <!--                                                <span t-field="rec.supplier_inv_reference"/>-->
+            <!--                                            </td>-->
+            <!--                                            <td class="text-right">-->
+            <!--                                                <span t-field="rec.allocated_amount"/>-->
+            <!--                                            </td>-->
+            <!--                                        </tr>-->
+            <!--                                    </t>-->
+            <!--                                </tbody>-->
+            <!--                            </table>-->
+            <!--                <xpath expr="//table" position="after">-->
+            <!--                                <div style="height:25px"/>-->
+            <!--                                <table-->
+            <!--                                       border="0" width="80%" cellpadding="0" cellspacing="0">-->
+            <!--                                    <tr>-->
+            <!--                                        <th style="text-align:left;font-size:14px;">Prepared By</th>-->
+            <!--                                        <th style="text-align:right;font-size:14px;">Verified By</th>-->
+            <!--                                        <th style="text-align:right;font-size:14px;">Approved By</th>-->
+            <!--                                    </tr>-->
+            <!--                                    <tr>-->
+            <!--                                        <td style="text-align:left;font-size:14px;">-->
+            <!--                                            <span t-field="o.create_uid.partner_id.name"/>-->
+            <!--                                        </td>-->
+            <!--                                        <td style="text-align:right;font-size:12px;"></td>-->
+            <!--                                        <td style="text-align:right;font-size:12px;"></td>-->
+            <!--                                    </tr>-->
+            <!--                                </table>-->
+            <!--                </xpath>-->
+
+            <!--            </xpath>-->
+        </template>
+
+        <record id="paperformat_payment_recipt" model="report.paperformat">
+            <field name="name">Payment Receipt Paperformat</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">60</field>
+            <field name="margin_bottom">32</field>
+            <field name="margin_left">7</field>
+            <field name="margin_right">7</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">50</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <record id="account.action_report_payment_receipt" model="ir.actions.report">
+            <field name="paperformat_id" ref="kg_advance_payment_allocation.paperformat_payment_recipt"/>
+        </record>
+    </data>
+</odoo>

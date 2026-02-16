@@ -1,0 +1,53 @@
+<odoo>
+    <data>
+        <record id="purchase_approval_configuration" model="ir.ui.view">
+            <field name="name">Purchase Approval</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+            <field name="arch" type="xml">
+<!--                <xpath expr="//div[@data-key='purchase']//div[hasclass('o_settings_container')]" position="after">-->
+<!--                    <div id="purchase_approval_config_id">-->
+<!--                        <h2>Purchase Approval</h2>-->
+<!--                        <br/>-->
+<!--                        <div class="content-group">-->
+<!--                            <div class="container">-->
+<!--                                <group>-->
+<!--                                    <group>-->
+<!--                                        <field name="po_manager_ids" force_save="1" widget="many2many_tags"/>-->
+<!--&lt;!&ndash;                                        <field name="wms_partner_id" force_save="1" widget="many2many_tags"/>&ndash;&gt;-->
+<!--                                        <field name="sale_manager_ids" force_save="1" widget="many2many_tags"/>-->
+<!--                                        <field name="gm_ids" force_save="1" widget="many2many_tags"/>-->
+<!--                                    </group>-->
+<!--                                </group>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </xpath>-->
+                <xpath expr="//div[@data-key='purchase']//div[hasclass('o_settings_container')]" position="after">
+                    <h2>Purchase Approval</h2>
+                    <div class="row mt16 o_settings_container">
+                    <div class="col-12 col-lg-6 o_setting_box" title="Partners Approval">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Purchase Approval</span>
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label string="Purchase Manager" for="po_manager_ids"
+                                           class="col-lg-3 o_light_label"/>
+                                    <field name="po_manager_ids" widget="many2many_tags"/>
+                                    <label string="Sales Manager" for="sale_manager_ids"
+                                           class="col-lg-3 o_light_label"/>
+                                    <field name="sale_manager_ids" widget="many2many_tags"/>
+                                    <label string="General Manager" for="gm_ids"
+                                           class="col-lg-3 o_light_label"/>
+                                    <field name="gm_ids" widget="many2many_tags"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

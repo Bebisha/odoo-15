@@ -1,0 +1,49 @@
+<odoo>
+    <data>
+        <record id="project_mail_template" model="mail.template">
+			<field name="name">Project Status</field>
+			<field name="subject">Project Status Report</field>
+			<field name="model_id" ref="base.model_res_users"/>
+			<field name="email_from">${object.company_id.email}</field>
+			<field name="email_to">${object.login}</field>
+			<field name="auto_delete" eval="True"/>
+			<field name="body_html" type="html">
+				<p></p>
+				<h3 style="color:#408a88" align="center">Project Status Report</h3>
+				<p>
+					% if object.get_project_dtls():
+ 						<table border="1"><tr><th colspan="5" style="background-color: #714b67;color: white;" class="text-center">Task</th></tr>
+							<tr style="background-color: #714b67;color: white;"><th class="text-center">SI.NO</th><th class="text-center">Resource</th><th class="text-center">Project</th><th class="text-center">Task</th><th class="text-center">Deadline</th></tr>
+					 % for values in object.get_project_dtls()
+					 <tr style="background-color:#ede4e4">
+		                        <td>${values['si']}</td>
+		                        <td>${values['resource']}<br/></td>
+		                        <td>${values['project']}</td>
+		                        <td>${values['task']}<br/></td>
+		                        <td>${values['dead_line']}</td>
+		              </tr>
+		              % endfor
+		              </table>
+		              % endif
+		              <br/>
+		              <br/>
+		              % if object.get_time_sheet_dtls():
+						<table border="1"><tr><th colspan="6" style="background-color: #714b67;color: white;" class="text-center">Timesheet</th></tr>
+							<tr style="background-color: #714b67;color: white;"><th class="text-center">SI.NO</th><th class="text-center">Resource</th><th class="text-center">Project</th><th class="text-center">Task</th><th class="text-center">Description</th><th class="text-center">Hours Spend</th></tr>
+						% for values in object.get_time_sheet_dtls()
+ 						<tr style="background-color:#ede4e4">
+		                        <td>${values['si']}</td>
+		                        <td>${values['resource']}<br/></td>
+		                        <td>${values['project']}</td>
+		                        <td>${values['task']}<br/></td>
+		                        <td>${values['description']}</td>
+		                        <td>${values['duration']}</td>
+		                </tr>
+ 						% endfor
+		            	</table>
+		                % endif
+				</p>
+            </field>
+        </record>
+    </data>
+</odoo>

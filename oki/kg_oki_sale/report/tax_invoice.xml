@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sale.action_report_saleorder" model="ir.actions.report">
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_sale_and_pro_oki_id"/>
+        </record>
+
+        <record id="sale.action_report_pro_forma_invoice" model="ir.actions.report">
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_sale_and_pro_oki_id"/>
+        </record>
+
+        <record id="stock.action_report_delivery" model="ir.actions.report">
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_sale_and_pro_oki_id"/>
+        </record>
+
+        <record id="action_report_invoice_and_do_account" model="ir.actions.report">
+            <field name="name">Invoice And DO</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+            <field name="report_name">kg_oki_sale.report_invoice_with_payments_do</field>
+            <field name="report_file">kg_oki_sale.report_invoice_with_payments_do</field>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_oki"/>
+        </record>
+
+        <record id="action_report_tax_invoice_and_do_account_id" model="ir.actions.report">
+            <field name="name">Tax Invoice And DO</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+            <field name="report_name">kg_oki_sale.report_delivery_order_report_id</field>
+            <field name="report_file">kg_oki_sale.report_delivery_order_report_id</field>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_inv_do_oki_id"/>
+        </record>
+
+
+        <record id="action_report_tax_invoice_account" model="ir.actions.report">
+            <field name="name">Tax Invoice</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-html</field>
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+            <field name="report_name">kg_oki_sale.report_tax_invoice</field>
+            <field name="report_file">kg_oki_sale.report_tax_invoice</field>
+            <field name="binding_model_id" ref="account.model_account_move"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_oki"/>
+        </record>
+
+        <record id="account.account_invoices" model="ir.actions.report">
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+        </record>
+        <record id="account.account_invoices_without_payment" model="ir.actions.report">
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+        </record>
+    </data>
+
+    <record id="stock_action_report_delivery_order_id" model="ir.actions.report">
+        <field name="name">Delivery Order</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_oki_sale.stock_report_delivery_order_report_id</field>
+        <field name="report_file">kg_oki_sale.stock_report_delivery_order_report_id</field>
+        <field name="print_report_name">'Delivery Order - %s - %s' % (object.partner_id.name or '', object.name)
+        </field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_oki_sale.paperformat_do_oki_id"/>
+    </record>
+</odoo>

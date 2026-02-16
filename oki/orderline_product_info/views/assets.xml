@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<odoo>
+
+    <template id="assets_backend" name="order_line_product_info_assets" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/orderline_product_info/static/src/js/list_renderer.js"/>
+            <link rel="stylesheet" type="text/scss" href="/orderline_product_info/static/src/scss/order_line_info.scss"/>
+        </xpath>
+        <xpath expr="link[last()]" position="after">
+            <script type="text/javascript" src="/orderline_product_info/static/src/js/form_renderer.js"/>
+        </xpath>
+    </template>
+    
+</odoo>

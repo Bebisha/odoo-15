@@ -1,0 +1,113 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<odoo>
+
+
+    <record id="reorder_tree" model="ir.ui.view">
+        <field name="name">reorder.data.tree</field>
+        <field name="model">reorder.data</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="supplier_id"/>
+                <field name="date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="reorder_form" model="ir.ui.view">
+        <field name="name">reorder.data.form</field>
+        <field name="model">reorder.data</field>
+        <field name="arch" type="xml">
+            <form string="Brand" create="false">
+                <header>
+                    <button name="create_po" attrs="{'invisible':[('state','=','po_created')]}" string="Create PO"
+                            type="object" class="btn-primary"/>
+                    <button name="export_record" attrs="{'invisible':[('state','=','po_created')]}" string="Export"
+                            type="object" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,po_created"/>
+                </header>
+                <sheet>
+                    <group name="reorder main">
+                        <group name="reorder_child">
+                            <field name="supplier_id" attrs="{'readonly':[('state','=','po_created')]}"/>
+                        </group>
+                        <group name="reorder_child1">
+                            <field name="date" attrs="{'readonly':[('state','=','po_created')]}"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Item Line">
+                            <field name="data_line_ids">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="default_code" readonly="1" force_save="1"/>
+                                    <field name="product_id" readonly="1" force_save="1"/>
+                                    <field name="brand_id" readonly="1" force_save="1" optional="hide"/>
+                                    <field name="lot_id" string="BOE Reference" readonly="1" force_save="1"
+                                           invisible="1"/>
+                                    <field name="expected_time_arrival" force_save="1"
+                                           optional="hide"/>
+                                    <field name="git" readonly="1" force_save="1" optional="hide"/>
+                                    <field name="sale_qty" readonly="1" force_save="1" optional="hide"/>
+                                    <field name="tot_sale_amount" readonly="1" force_save="1" optional="hide"
+                                           sum="Total"/>
+                                    <field name="total_cost" readonly="1" force_save="1" optional="hide" sum="Total"/>
+                                    <field name="profit" readonly="1" force_save="1" optional="hide" sum="Total"/>
+                                    <field name="profit_per" readonly="1" force_save="1" optional="hide" />
+                                    <field name="cur_stock" readonly="1" force_save="1" optional="hide"/>
+                                    <field name="reverse_stock" readonly="1" force_save="1" optional="hide"
+                                           string="reserved Qty"/>
+                                    <field name="on_ordered" readonly="1" force_save="1" optional="hide"/>
+                                    <field name="eta_git" readonly="1" force_save="1" optional="hide" invisible="1"/>
+                                    <field name="actual_stk" readonly="1" force_save="1" optional="hide"/>
+                                    <field name="monthly_sale" readonly="1" force_save="1" optional="hide" sum="Total"/>
+                                    <field name="month_inv" readonly="1" force_save="1" optional="hide"/>
+                                    <field name="reserved_prdct_value" readonly="1" force_save="1" optional="hide"
+                                           sum="Total"/>
+                                    <field name="onordered_prdct_value" readonly="1" force_save="1" optional="hide"
+                                           sum="Total"/>
+                                    <field name="current_invntory_value" readonly="1" force_save="1" optional="hide"
+                                          />
+                                    <field name="reordrd_qty" optional="hide"
+                                           attrs="{'readonly':[('parent.state','=','po_created')]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <!--    <record id="view_reorder_filter" model="ir.ui.view">-->
+    <!--            <field name="name">reorder.data.select</field>-->
+    <!--            <field name="model">reorder.data</field>-->
+    <!--            <field name="priority" eval="15"/>-->
+    <!--            <field name="arch" type="xml">-->
+    <!--                <search string="Brand">-->
+    <!--                    <field name="name"/>  -->
+    <!--                    <field name="code"/>    -->
+    <!--                </search>-->
+    <!--            </field>-->
+    <!--    </record>-->
+
+    <record id="reorder2_action" model="ir.actions.act_window">
+        <field name="name">Re-order Form</field>
+        <field name="res_model">reorder.data</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+<!--    <menuitem name="ReOrder" id="reorder2_menu_items" action="reorder2_action" sequence="20"-->
+<!--              parent="purchase.menu_procurement_management"/>-->
+
+    <record id="reorder2_action_line" model="ir.actions.act_window">
+        <field name="name">Re-order Form</field>
+        <field name="res_model">reorder.data.line</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--    <menuitem name="ReOrderLine"  id="reorder2_menu_line" action="reorder2_action_line" sequence="20" parent="purchase.menu_procurement_management"/>-->
+</odoo>
+

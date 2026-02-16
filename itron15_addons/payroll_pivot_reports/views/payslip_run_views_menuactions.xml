@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <act_window id="action_psrunpaysliplines"
+        name="See selected batche(s) as a Pivot Report"
+        res_model="hr.payslip.line"
+        target="current"
+        view_mode="pivot"
+        view_id="pivot_payslip_lines"
+        domain="[('appears_on_payslip', '=', True), ('is_aggregate', '=', False), ('slip_state', '=', 'done'), ('sliprun_id', 'in', active_ids)]"
+                
+        src_model="hr.payslip.run"
+        multi="True"
+        key2="client_action_multi"
+        />
+
+</odoo>

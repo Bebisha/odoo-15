@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kg_sale_order_wizard,kg_kg_sale_order_wizard,model_kg_sale_order_wizard,base.group_user,1,1,1,1
+access_kg_sale_order,kg_kg_sale_order,model_kg_sale_order,base.group_user,1,1,1,1
+access_kg_reserved_qty,kg_reserved_qty,model_kg_reserved_qty,base.group_user,1,1,1,1
+access_reserved_qty_wizard,reserved_qty_wizard,model_reserved_qty_wizard,base.group_user,1,1,1,1
+access_ordered_qty_wizard,ordered_qty_wizard,model_ordered_qty_wizard,base.group_user,1,1,1,1
+access_kg_ordered_qty,kg_ordered_qty,model_kg_ordered_qty,base.group_user,1,1,1,1

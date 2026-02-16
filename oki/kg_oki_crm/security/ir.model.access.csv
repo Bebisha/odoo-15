@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kg_oki_crm_kg_oki_crm,kg_oki_crm.kg_oki_crm,model_kg_oki_crm_kg_oki_crm,base.group_user,1,1,1,1

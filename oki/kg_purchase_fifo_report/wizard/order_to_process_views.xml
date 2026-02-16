@@ -1,0 +1,91 @@
+<odoo>
+    <record id="view_order_to_process_fifo_tree" model="ir.ui.view">
+        <field name="name">order.to.process.fifo.tree</field>
+        <field name="model">order.to.process.fifo</field>
+        <field name="arch" type="xml">
+            <tree string="Order to Process (FIFO)" decoration-danger="required_quantity &gt; 0">
+                <field name="customer_name"/>
+                <field name="so_ref_number"/>
+                <field name="product_name"/>
+                <field name="ordered_quantity"/>
+                <field name="on_hand_quantity"/>
+<!--                <field name="ordered_quantity_fifo"/>-->
+                <field name="required_quantity" string="Purchase Quantity"/>
+
+            </tree>
+        </field>
+    </record>
+    <record id="view_order_to_process_fifo_search" model="ir.ui.view">
+        <field name="name">order.to.process.fifo.filter</field>
+        <field name="model">order.to.process.fifo</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="customer_name" string="Customer"
+                       filter_domain="[('customer_name', '!=', False)]"/>
+                <field name="product_name" string="Product"
+                       filter_domain="[('product_name', '!=', False)]"/>
+                <filter name="required_quantity" string="Order to Purchase"
+                       domain="[('required_quantity', '>', 0)]"/>
+                <group expand="1" string="Group By...">
+                    <filter string="Customer" name="customer_name" domain="[]"
+                            context="{'group_by': 'customer_name'}"/>
+                    <filter string="Product" name="product_name" domain="[]"
+                            context="{'group_by': 'product_name'}"/>
+                </group>
+            </search>
+
+        </field>
+    </record>
+
+
+    <record id="action_order_to_process_fifo" model="ir.actions.server">
+        <field name="name">Order to Process (FIFO)</field>
+        <field name="model_id" ref="kg_purchase_fifo_report.model_order_to_process_fifo"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.load_order_to_process_fifo()
+        </field>
+    </record>
+
+    <record id="action_create_po" model="ir.actions.server">
+        <field name="name">Create Purchase Order</field>
+        <field name="model_id" ref="kg_purchase_fifo_report.model_order_to_process_fifo"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.open_wizard()
+        </field>
+    </record>
+
+
+    <menuitem id="purchase_order_to_process_fifo"
+              name="Order to Process (FIFO)" parent="purchase.purchase_report_main"
+              sequence="10" action="action_order_to_process_fifo"/>
+
+    <record id="view_order_to_process_keep_tree" model="ir.ui.view">
+        <field name="name">po.lot.keep.tree</field>
+        <field name="model">po.lot.keep</field>
+        <field name="arch" type="xml">
+            <tree string="Order to Process (FIFO)" >
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="sale_id"/>
+                <field name="qty"/>
+            </tree>
+        </field>
+    </record>
+
+<!--     <record id="action_order_to_process_keep4" model="ir.actions.act_window">-->
+<!--            <field name="name">Report List</field>-->
+<!--            <field name="type">ir.actions.act_window</field>-->
+<!--            <field name="res_model">po.lot.keep</field>-->
+<!--             <field name="view_mode">tree,form</field>-->
+<!--&lt;!&ndash;            <field name="view_mode">Tree</field>&ndash;&gt;-->
+<!--         <field name="view_id" ref="kg_purchase_fifo_report.view_order_to_process_keep_tree"/>-->
+<!--        </record>-->
+
+
+<!--        <menuitem id="purchase_order_to_process_keep4"-->
+<!--              name="Keep4" parent="purchase.purchase_report_main"-->
+<!--              sequence="10" action="action_order_to_process_keep4"/>-->
+
+</odoo>

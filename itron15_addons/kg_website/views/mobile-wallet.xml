@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="kg_mobile_wallet" model="ir.ui.view">
+            <field name="name">Klystron - Mobile Wallet</field>
+            <field name="type">qweb</field>
+            <field name="key">website.kg_mobile_wallet</field>
+            <field name="arch" type="xml">
+                <t name="Mobile Wallet" t-name="website.kg_mobile_wallet">
+                    <t t-call="website.layout">
+                        <div id="wrap" class="oe_structure oe_empty kg_product_page">
+                            <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <section
+                                    class="s_cover KgProductBanner parallax s_parallax_is_fixed bg-black-50 o_colored_level pt192 pb168"
+                                    data-scroll-background-ratio="1" data-snippet="s_cover" data-name="Cover"
+                                    style="background-image: none;">
+                                <span class="s_parallax_bg oe_img_bg"
+                                      style="background-image: url('/kg_website/static/src/img/mobile-wallet/mainBG.jpg'); background-position: 50% 0;filter:brightness(0.5);"/>
+                                <div class="o_we_bg_filter bg-black-50"/>
+                                <div class="container s_allow_columns">
+                                    <h1 style="text-align: center;">
+                                        <font style="font-size: 32px; font-weight: bold;">Unlock the next level of
+                                            Convenience with Klystron's Mobile wallet solutions
+                                        </font>
+                                        <br/>
+                                    </h1>
+                                    <p class="lead o_default_snippet_text" style="text-align: center;">Welcome to the
+                                        age of effortless transactions! Gone are the days of juggling cards and fumbling
+                                        for cash. Klystron's innovative mobile wallet solutions empower you to embrace a
+                                        world of convenience at your fingertips.
+                                    </p>
+                                    <br/>
+                                    <p style="text-align: center;">
+                                        <a class="btn btn-primary mb-2 o_default_snippet_text" href="/contactus">Learn
+                                            More
+                                        </a>
+                                    </p>
+                                </div>
+                            </section>
+                            <section class="s_title o_colored_level pt32 pb8" data-vcss="001" data-snippet="s_title"
+                                     data-name="Title" style="background-color: #EFFBFF;">
+                                <div class="s_allow_columns container text-center">
+                                    <h1>
+                                        <strong>
+                                            <span style="font-size: 36px;">What is a Klystron Mobile Wallet?</span>
+                                        </strong>
+                                    </h1>
+                                    <p>Think of it as your personal digital vault, securely
+                                        storing your payment
+                                        information, loyalty cards, and even boarding passes. All accessible with a
+                                        simple tap on your smartphone.
+                                    </p>
+                                </div>
+                            </section>
+
+                            <section class="s_title o_colored_level pt16 pb0 o_cc o_cc2" data-vcss="001"
+                                     data-snippet="s_title" data-name="Title">
+                                <div class="s_allow_columns container text-center">
+                                    <span style="font-size: 36px;">
+                                        <strong>Why Choose Klystron Mobile Wallets?</strong>
+                                    </span>
+                                </div>
+                            </section>
+                            <section class="s_three_columns kg-img-cards-section o_cc o_cc2 pt32 pb32 o_colored_level"
+                                     data-vcss="001"
+                                     data-snippet="s_three_columns" data-name="Columns" style="background-image: none;">
+                                <div class="container">
+                                    <div class="row d-flex align-items-stretch">
+                                        <div class="col-lg-3 s_col_no_bgcolor pt16 pb16">
+                                            <div class="card bg-white h-100 ">
+                                                <img class="card-img-top"
+                                                     src="/kg_website/static/src/img/mobile-wallet/12.jpg" alt=""
+                                                     loading="lazy" data-original-id="251"
+                                                     data-original-src="/kg_website/static/src/img/mobile-wallet/12.jpg"
+                                                     data-mimetype="image/jpeg"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 s_col_no_bgcolor pt16 pb16">
+                                            <div class="card bg-white h-100 ">
+                                                <img class="card-img-top"
+                                                     src="/kg_website/static/src/img/mobile-wallet/13.jpg" alt=""
+                                                     loading="lazy" data-original-id="252"
+                                                     data-original-src="/kg_website/static/src/img/mobile-wallet/13.jpg"
+                                                     data-mimetype="image/jpeg"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 s_col_no_bgcolor pt16 pb16">
+                                            <div class="card bg-white h-100 ">
+                                                <img class="card-img-top"
+                                                     src="/kg_website/static/src/img/mobile-wallet/14.jpg" alt=""
+                                                     loading="lazy" data-original-id="253"
+                                                     data-original-src="/kg_website/static/src/img/mobile-wallet/14.jpg"
+                                                     data-mimetype="image/jpeg"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 s_col_no_bgcolor pt16 pb16">
+                                            <div class="card bg-white h-100">
+                                                <img class="card-img-top"
+                                                     src="/kg_website/static/src/img/mobile-wallet/15.jpg" alt=""
+                                                     loading="lazy" data-original-id="253"
+                                                     data-original-src="/kg_website/static/src/img/mobile-wallet/15.jpg"
+                                                     data-mimetype="image/jpeg"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="kgRemittanceSectionLast container pt32 pb32 text-center">
+                                <h2>Key Features of Our Mobile Wallet</h2>
+                                <br/>
+                                <br/>
+                                <div>
+                                    Simple and Intuitive customer journey &amp; experience
+                                </div>
+                                <div>
+                                    Quick 3 step registration
+                                </div>
+                                <div>
+                                    Stored value Wallet with easy top-up features through multiple channels
+                                </div>
+                                <div>
+                                    Transaction Enquiry
+                                </div>
+                                <div>
+                                    Bill Payment
+                                </div>
+                                <div>
+                                    Person to Person , Wallet to Account Transfers
+                                </div>
+                                <div>
+                                    QR Code based P2P Transfer &amp; Merchant Payments
+                                </div>
+                                <div>
+                                    Enables Overseas Fund Transfer, Cash Pick Up, Wallet Transfers
+                                </div>
+                            </section>
+                            <section class="s_title pt32 pb32" data-vcss="001"
+                                     data-snippet="s_title" data-name="Title">
+                                <div class="s_allow_columns container text-center">
+                                    <h2 style="font-size: 36px;color:#6cbad3;">
+                                        <strong>Our Star-Feature</strong>
+                                    </h2>
+                                    <div class="kg-star-feature text-left pt32 pb32">
+                                        <div class="row d-flex align-items-stretch">
+                                            <div class="col-lg-5 s_col_no_bgcolor pt16 pb16">
+                                                <img src="/kg_website/static/src/img/mobile-wallet/star.jpg"/>
+                                            </div>
+                                            <div class="col-lg-7 s_col_no_bgcolor pt16 pb16">
+                                                <h2>QR based Merchant App</h2>
+                                                <br/>
+                                                <p>
+                                                    Our Merchant App lets you accept payments - scan a QR code or
+                                                    receive P2M transfers - seamlessly within a secure network, perfect
+                                                    for closed-loop systems or standard transactions.
+                                                </p>
+                                                <br/>
+                                                <h2>It's benefits?</h2>
+                                                <ul>
+                                                    <li>QR based Payment Acceptance through Merchant App</li>
+                                                    <li>Instant Payment Transfer by Merchant Code/Mobile Number</li>
+                                                    <li>Real time transaction status monitoring</li>
+                                                    <li>Daily Merchant transaction re conciliation and settlement</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="h1-section-pro s_title pt40 pb40 o_colored_level oe_img_bg o_bg_img_center"
+                                     data-vcss="001" data-snippet="s_title" data-name="Title"
+                                     style="background-image: url(&quot;/kg_website/static/src/img/contactus/mainContactus.png&quot;);"
+                                     data-original-id="729" data-original-src="/kg_website/static/src/img/contactus/mainContactus.png"
+                                     data-mimetype="image/png" data-resize-width="1167" data-gl-filter="xpro">
+                                <div class="s_allow_columns container">
+                                    <h1 style="text-align: center;">
+                                        <span style="font-size: 36px;">
+                                            <strong>
+                                                <font class="text-o-color-4">Ready to join the mobile wallet revolution?
+                                                </font>
+                                            </strong>
+                                        </span>
+                                    </h1>
+                                    <br/>
+                                    <a href="/contactus">Contact Us</a>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+        <record id="mobile_wallet_page" model="website.page">
+            <field name="is_published">True</field>
+            <field name="url">/mobile-wallet</field>
+            <field name="view_id" ref="kg_mobile_wallet"/>
+            <field name="track">True</field>
+        </record>
+
+    </data>
+</odoo>

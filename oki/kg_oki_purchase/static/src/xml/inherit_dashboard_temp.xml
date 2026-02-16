@@ -1,0 +1,14 @@
+<templates>
+    <t t-name="kg_oki_purchase.kg_PurchaseDashboard" t-inherit="purchase.PurchaseDashboard" t-inherit-mode="extension"
+       owl="1">
+        <xpath expr="//tbody/tr/td[hasclass('o_text')]" position="replace">
+
+            <td class="o_text">
+                <div>Confirm Orders</div>
+            </td>
+        </xpath>
+    </t>
+</templates>
+
+
+

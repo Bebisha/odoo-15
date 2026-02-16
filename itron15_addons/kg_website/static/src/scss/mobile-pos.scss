@@ -1,0 +1,49 @@
+.kg-mobile-pos-section-2 .bg-white{
+    border:none !important;
+}
+.kg-mobile-pos-section-2 img{
+    margin:auto;
+    height:300px;
+    width:300px;
+}
+
+.kg-mobile-pos-img-section .box-card h3{
+    position:absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size:32px;
+}
+.kg-mobile-pos-img-section .box-card{
+    padding: 10px;
+    background-color: #3a70bf;
+    margin: 10px;
+    border-radius: 15px;
+    height: 300px;
+    position:relative;
+}
+.kg-mobile-pos-img-section h2{
+    font-weight:700;
+}
+.kg-mobile-pos-img-section img{
+    width:350px;
+    float:left;
+    -webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+}
+
+
+.kgRemittanceSectionLast div{
+    background-color: #c5d4e1;
+    margin:10px;
+    font-size: 22px;
+    line-height: 44px;
+}
+
+.kg-mobile-pos-img-section-sm{display:none;}
+.kg-mobile-pos-img-section-lg{display:block;}
+
+@media only screen and (max-width: 605px) {
+    .kg-mobile-pos-img-section-sm{display:block !important;}
+    .kg-mobile-pos-img-section-lg{display:none !important;}
+}

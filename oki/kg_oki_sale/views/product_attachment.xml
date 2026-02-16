@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record model='ir.ui.view' id='product_document_form_view'>
+        <field name="name">product.template.attachmentform</field>
+        <field name="model">product.template.attachment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="product_attachment_id" widget="many2many_binary" class="oe_inline" string="Product Label"/>
+                        </group>
+                        <group>
+                            <field name="product_template_id" invisible="1"/>
+                            <field name="exp_date" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model='ir.ui.view' id='product_document_tree_view'>
+        <field name="name">product.template.attachment.tree</field>
+        <field name="model">product.template.attachment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="create_date"/>
+                <field name="create_uid"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="documents_document_inherit_form_view">
+        <field name="name">product.template.view</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[6]" position='after'>
+                <page name="attachment" string="Attachment">
+                    <field name="attachment" required="1">
+                        <tree>
+                            <field name="name" />
+                            <field name="product_attachment_id" widget="many2many_binary" class="oe_inline" string="Attachment Label"/>
+                            <field name="exp_date"/>
+                            <field name="product_template_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+<!--             <div name="button_box" position="inside">
+
+                <button class="oe_stat_button" name="document_view" type="object" icon="fa-list-ol">
+                    <field string="Attachments" name="document_count" widget="statinfo"/>
+                </button>
+            </div> -->
+        </field>
+    </record>
+
+</odoo>

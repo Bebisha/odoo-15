@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_pro_forma_invoice_sale" model="ir.actions.report">
+            <field name="name">Proforma Invoice</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-html</field>
+            <field name="print_report_name">'%s - %s' %(object.name,object.partner_id.name)</field>
+            <field name="report_name">kg_oki_sale.report_saleorder_pro_forma_invoice</field>
+            <field name="report_file">kg_oki_sale.report_saleorder_pro_forma_invoice</field>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_proforma_oki_id"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_account_report_form" model="ir.ui.view">
+        <field name="name">account.reporterit</field>
+        <field name="model">account.report</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="account_reports.account_report_form"/>
+        <field name="arch" type="xml">
+            <field name="filter_hierarchy" position="after">
+                <field name="main_filter_hierarchy" string="Main Group"/>
+            </field>
+        </field>
+    </record>
+
+    </data>
+</odoo>

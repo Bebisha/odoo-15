@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="purchase_order_tree_analysis">
+        <field name="name">purchase.report.analysis</field>
+        <field name="model">purchase.report</field>
+        <field name="inherit_id" ref="purchase.purchase_report_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="replace">
+                <tree>
+                    <field name="order_id" optional="show"/>
+                    <field name="date_order" widget="date"/>
+                    <field name="partner_id" optional="show"/>
+                    <field name="part_no" optional="show"/>
+                    <field name="desc" optional="show"/>
+                    <field name="qty_ordered"  optional="show" sum="Sum of Qty Ordered"/>
+                    <field name="qty_received"  optional="show" sum="Sum of Qty Received" string="Delivered Qty"/>
+                    <field name="remaining_qty"  optional="show" sum="Sum of Qty Remaining" string="Remaining Qty"/>
+                    <field name="price_unit" optional="show"  string="Price"/>
+                    <field name="rep_total_price" widget="monetary" string="Total" sum="Sum of Total"/>
+<!--                    <field name="price_total" optional="hide" widget="monetary" sum="Sum of Total"/>-->
+                    <field name="eta" optional="show" string="ETA"/>
+<!--                    <field name="ship_date" optional="show" string="Ship Date"/>-->
+
+                    <field name="qty_billed" optional="hide" sum="Sum of Qty Billed"/>
+                    <field name="currency_id" optional="hide" invisible="1"/>
+                    <field name="untaxed_total" optional="hide" widget="monetary" sum="Sum of Untaxed Total"/>
+                    <field name="state" optional="hide"/>
+                    <field name="category_id" optional="hide"/>
+                    <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                    <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                </tree>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="purchase_order_search_analysis">
+        <field name="name">purchase.report.analysis</field>
+        <field name="model">purchase.report</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='status']" position="after">
+                <filter string="Pending" name="remaining_qty" domain="[('remaining_qty', '&gt;', 0)]"/>
+            </xpath>
+        </field>
+    </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_analysis_report_tree">
+             <field name="sequence" eval="1"/>
+             <field name="view_mode">tree</field>
+             <field name="view_id" ref="purchase_order_tree_analysis"/>
+             <field name="act_window_id" ref="purchase.action_purchase_order_report_all"/>
+        </record>
+    </odoo>

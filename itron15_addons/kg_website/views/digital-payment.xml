@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="kg_digital_payment" model="ir.ui.view">
+            <field name="name">Klystron - Digital Payments</field>
+            <field name="type">qweb</field>
+            <field name="key">website.kg_digital_payment</field>
+            <field name="arch" type="xml">
+                <t t-name="website.kg_digital_payment">
+                    <t t-call="website.layout">
+                        <div id="wrap" class="oe_structure oe_empty kg_product_page">
+                            <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <section
+                                    class="s_cover KgProductBanner parallax s_parallax_is_fixed bg-black-50 o_colored_level pt192 pb168"
+                                    data-scroll-background-ratio="1" data-snippet="s_cover" data-name="Cover"
+                                    style="background-image: none;">
+                                <span class="s_parallax_bg oe_img_bg"
+                                      style="background-image: url('/kg_website/static/src/img/home/home_2.jpg'); background-position: 50% 0;filter:brightness(0.5);"/>
+                                <div class="o_we_bg_filter bg-black-50"/>
+                                <div class="container s_allow_columns">
+                                    <h1 style="text-align: center;">
+                                        <font style="font-size: 32px; font-weight: bold;">Revolutionize Your Business
+                                            with Our Digital Payment Solutions
+                                        </font>
+                                        <br/>
+                                    </h1>
+                                    <p class="lead o_default_snippet_text" style="text-align: center;">Unlock
+                                        unparalleled efficiency and customer satisfaction.
+                                        Leverage cutting-edge technology for seamless transactions.
+                                        Join the future of business with secure and convenient payments.
+                                    </p>
+                                    <br/>
+                                    <p style="text-align: center;">
+                                        <a class="btn btn-primary mb-2 o_default_snippet_text" href="/contactus">Contact
+                                            us
+                                        </a>
+                                    </p>
+                                </div>
+                            </section>
+                            <section class="s_title o_colored_level pt32 pb8" data-vcss="001" data-snippet="s_title"
+                                     data-name="Title" style="background-image: none;">
+                                <div class="s_allow_columns container">
+                                    <h1 style="text-align: left;">
+                                        <strong>
+                                            <span style="font-size: 36px;">Digital Payments Solutions</span>
+                                        </strong>
+                                    </h1>
+                                    <p>Digital payment solutions are the wave of the future, offering a secure and
+                                        convenient way to send and receive money. Klystron’s digital payment solutions
+                                        help you create a world where transactions happen instantly with a tap, click,
+                                        or scan, leaving wallets lighter and pockets full of peace of mind. This is the
+                                        power of digital payments – simplifying commerce for businesses and consumers
+                                        alike.
+                                    </p>
+                                    <div class="row align-items-center">
+                                        <div class="col-lg-6 pt16 pb16 o_colored_level">
+                                            <ul>
+                                                <li>Faster Transactions &amp; Increased Revenue</li>
+                                                <li>Reduced Operational Costs</li>
+                                                <li>Enhanced Security &amp; Reduced Fraud Risk</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-lg-6 pt16 pb16 o_colored_level">
+                                            <ul>
+                                                <li>Improved Data &amp; Customer Insights</li>
+                                                <li>Simplified Reconciliation &amp; Reporting</li>
+                                                <li>Increased Accessibility &amp; Convenience</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="s_three_columns kg-img-cards-section o_cc o_cc2 pt32 pb32 o_colored_level"
+                                     data-vcss="001"
+                                     data-snippet="s_three_columns" data-name="Columns" style="background-image: none;">
+                                <div class="container">
+                                    <div class="row d-flex align-items-stretch">
+                                        <div class="s_col_no_bgcolor pt16 col-lg-3 pb32">
+                                            <a href="/remittance-app">
+                                                <div class="card bg-white h-100 hover-black">
+                                                    <img class="card-img-top"
+                                                         src="/kg_website/static/src/img/product/dps-1.jpg" alt=""
+                                                         loading="lazy" data-original-id="251"
+                                                         data-original-src="/kg_website/static/src/img/product/dps-1.jpg"
+                                                         data-mimetype="image/jpeg"/>
+                                                    <div class="card-body">
+                                                        <h3 style="text-align: center;">
+                                                            <strong>Learn More</strong>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 col-lg-3 pb32">
+                                            <a href="/mobile-wallet">
+                                                <div class="card bg-white h-100 hover-black">
+                                                    <img class="card-img-top"
+                                                         src="/kg_website/static/src/img/product/dps-2.jpg" alt=""
+                                                         loading="lazy" data-original-id="252"
+                                                         data-original-src="/kg_website/static/src/img/product/dps-2.jpg"
+                                                         data-mimetype="image/jpeg"/>
+                                                    <div class="card-body">
+                                                        <h3 style="text-align: center;">
+                                                            <strong>Learn More</strong>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 col-lg-3 pb32">
+                                            <a href="/mobile-pos">
+                                                <div class="card bg-white h-100 hover-black">
+                                                    <img class="card-img-top"
+                                                         src="/kg_website/static/src/img/product/dps-3.jpg" alt=""
+                                                         loading="lazy" data-original-id="253"
+                                                         data-original-src="/kg_website/static/src/img/product/dps-3.jpg"
+                                                         data-mimetype="image/jpeg"/>
+                                                    <div class="card-body">
+                                                        <h3 style="text-align: center;">
+                                                            <strong>Learn More</strong>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 col-lg-3 pb32">
+                                            <a href="/whatsapp-commerce">
+                                                <div class="card bg-white h-100 hover-black">
+                                                    <img class="card-img-top"
+                                                         src="/kg_website/static/src/img/product/dps-4.png" alt=""
+                                                         loading="lazy" data-original-id="253"
+                                                         data-original-src="/kg_website/static/src/img/product/dps-4.png"
+                                                         data-mimetype="image/jpeg"/>
+                                                    <div class="card-body">
+                                                        <h3 style="text-align: center;">
+                                                            <strong>Learn More</strong>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="h1-section-pro s_title pt40 pb40 o_colored_level oe_img_bg o_bg_img_center"
+                                     data-vcss="001" data-snippet="s_title" data-name="Title"
+                                     style="background-image: url(&quot;/kg_website/static/src/img/contactus/mainContactus.png&quot;);"
+                                     data-original-id="729"
+                                     data-original-src="/kg_website/static/src/img/contactus/mainContactus.png"
+                                     data-mimetype="image/png" data-resize-width="1167" data-gl-filter="xpro">
+                                <div class="s_allow_columns container">
+                                    <h1 style="text-align: center;">
+                                        <span style="font-size: 36px;">
+                                            <strong>
+                                                <font class="text-o-color-4">Get an expert guidance on your digital
+                                                    transformation journey!
+                                                </font>
+                                            </strong>
+                                        </span>
+                                    </h1>
+                                    <br/>
+                                    <a href="/contactus">Contact Us</a>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+        <record id="kg_digital_payment_page" model="website.page">
+            <field name="is_published">True</field>
+            <field name="url">/digital-payments</field>
+            <field name="view_id" ref="kg_digital_payment"/>
+            <field name="track">True</field>
+        </record>
+
+    </data>
+</odoo>

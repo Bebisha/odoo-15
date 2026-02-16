@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="view_project_digital_sign" model="ir.ui.view">
+            <field name="name">project.digital.sign.wizard</field>
+            <field name="model">project.digital.sign</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <field name="signature" widget="signature"
+                               options="{'full_name': 'display_name', 'size': ['',200]}"/>
+                        <footer>
+                            <button name="button_approve" string="Sign and Approve" type="object" class="btn-primary"/>
+                            <button name="sign" string="Sign" type="object" class="btn-primary"/>
+                            <button string="Cancel" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

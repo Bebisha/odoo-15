@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <!-- wizard view -->
+        <record id="purchase_compar_wizard_view" model="ir.ui.view">
+            <field name="name">Purchase Comparison</field>
+            <field name="model">purchase.comparison</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                    <group name="main_info">
+                        <field name="b_type"  string="Report Type" options="{'horizontal': true}" widget="radio"/>
+                        <field name="summary"  attrs="{'invisible': [('b_type', '!=', 'monthly')]}" string="Summary" widget="boolean_toggle"/>
+                        <field name="vendor_id" options="{'no_quick_create':True,'no_create_edit':True,'no_open': True,}"
+                           domain="[('supplier_rank','&gt;', 0)]"  attrs="{'invisible': [('summary', '=', False)]}" string="Supplier" />
+                        <field name="date_from" attrs="{'invisible': [('b_type', '!=', 'date_range')],'required':[('b_type', '=','date_range')]}"/>
+                    </group>
+                    <group name="date_to">
+                        <field name="date_to" attrs="{'invisible': [('b_type', '!=', 'date_range')],'required':[('b_type', '=','date_range')]}" />
+                    </group>
+                    </group>
+                    <footer>
+                        <button name="create_view" string="View" type="object"
+                            class="oe_highlight" />
+<!--                        <button name="print_xlsx" string="Excel" type="object"-->
+<!--                            class="oe_highlight" />-->
+
+                        <button string="Cancel" class="oe_link" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+	 <record id="purchase_comparison_reports_action" model="ir.actions.act_window">
+		<field name="name">Supplier Purchase Comparison</field>
+		<field name="res_model">purchase.comparison</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+
+
+	  <menuitem id="menu_purchase_compare_report"
+		name="Supplier purchase Comparison"
+		action="purchase_comparison_reports_action"
+		parent="purchase.purchase_report_main"
+		sequence="3"/>
+    </data>
+</odoo>

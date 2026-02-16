@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="rules_form_new">
+            <field name="name">Rules Instructions Form</field>
+            <field name="model">rules.instruction</field>
+            <field name="arch" type="xml">
+                <form string="Instruction Form">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="rules" widget="html"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="rules_instructions_menu_action_new" model="ir.actions.act_window">
+            <field name="name">Rules Instructions</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">rules.instruction</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">Create The Rules Instructions</p>
+            </field>
+        </record>
+        <menuitem id="instruction_menu_new" parent="purchase.menu_purchase_config" name="Instructions"
+                  action="rules_instructions_menu_action_new"/>
+    </data>
+</odoo>

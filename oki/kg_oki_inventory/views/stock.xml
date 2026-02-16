@@ -1,0 +1,52 @@
+<odoo>
+    <data>
+
+        <record id="view_stock_quant_form_inh" model="ir.ui.view">
+            <field name="name">stock.quant.inherit</field>
+            <field name="model">stock.quant</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+            <field name="arch" type="xml">
+                <field name="lot_id" position="after">
+                    <field name="picking_id" readonly="1" force_save="1" width="30%"/>
+                    <field name="picking_id_store" invisible="1"/>
+                </field>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="stock_picking_form_view_inherit_">
+            <field name="name">stock.picking.form</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='location_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='move_ids_without_package']//tree" position="attributes">
+                    <attribute name="decoration-danger"/>
+                    <attribute name="decoration-success"/>
+                </xpath>
+                <xpath expr="//field[@name='move_ids_without_package']//tree" position="attributes">
+                    <attribute name="decoration-danger"/>
+                    <attribute name="decoration-success"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="stock_picking_line_form_view_inherit_id">
+            <field name="name">stock.move.line.operations.tree</field>
+            <field name="model">stock.move.line</field>
+            <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="decoration-danger"/>
+                    <attribute name="decoration-success"/>
+                    <attribute name="create">false</attribute>
+                </xpath>
+                <xpath expr="//tree/field[@name='product_id']" position="attributes">
+                    <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

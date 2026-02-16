@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="action_sale_aging_report" model="ir.actions.report">
+            <field name="name">SalesPerson Wise Aging Report</field>
+            <field name="model">salesperson.aging.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="print_report_name">'Salespersonwise Aging Report'</field>
+            <field name="report_name">kg_salepersonwise_aging.salesmanwise_report</field>
+            <field name="report_file">kg_salepersonwise_aging.sale_person_aging</field>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

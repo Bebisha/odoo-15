@@ -1,0 +1,47 @@
+ <odoo>
+  <data>
+
+
+    <record id="account_consolidate_inherit" model="ir.ui.view">
+        <field name="name">consolidation.journal.form.inherit</field>
+        <field name="model">consolidation.journal</field>
+        <field name="inherit_id" ref="account_consolidation.consolidation_journal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='group_period_id']" position="after">
+                <filter string="Date" name="date" context="{'group_by':'write_date'}"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_order_consolidate_pivot" model="ir.ui.view">
+         <field name="name">consolidation.journal.pivot</field>
+         <field name="model">consolidation.journal</field>
+         <field name="arch" type="xml">
+             <pivot string="Sales Analysis" sample="1">
+                 <field name="write_date" interval="month" type="row"/>
+                 <field name="balance"  type="measure"/>
+             </pivot>
+         </field>
+    </record>
+
+    <record id="view_order_consolidate_graph" model="ir.ui.view">
+         <field name="name">consolidation.journal.graph</field>
+         <field name="model">consolidation.journal</field>
+         <field name="arch" type="xml">
+             <graph string="Consolidation" type="line" sample="1">
+                 <field name="write_date" interval="day"/>
+                 <field name="balance"  type="measure"/>
+             </graph>
+         </field>
+    </record>
+
+      <record id="account_consolidation.consolidation_journal_action" model="ir.actions.act_window">
+            <field name="name">Journals</field>
+            <field name="res_model">consolidation.journal</field>
+            <field name="view_mode">tree,form,graph,pivot</field>
+            <field name="search_view_id" ref="account_consolidation.consolidation_journal_search"/>
+        </record>
+
+  </data>
+ </odoo>

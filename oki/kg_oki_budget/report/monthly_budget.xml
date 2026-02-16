@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <!-- wizard view -->
+        <record id="monthly_budget_wizard_view" model="ir.ui.view">
+            <field name="name">monthly.budget</field>
+            <field name="model">monthly.budget</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <field name="budget_year_id" required="1"  options="{'no_open': True, 'no_create': True}"/>
+                    </group>
+                    <footer>
+                        <button name="print_view" string="View" type="object"
+                            class="oe_highlight" />
+
+                        <button name="print_xlsx" string="Excel" type="object"
+                            class="oe_highlight" />
+<!--                       -->
+                        <button string="Cancel" class="oe_link" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+	 <record id="action_menu_monthly_budget" model="ir.actions.act_window">
+		<field name="name">monthly.budget</field>
+		<field name="res_model">monthly.budget</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+
+
+	  <menuitem id="menu_monthly_budget_report"
+		name="Monthly Budget"
+		action="action_menu_monthly_budget"
+		parent="account.account_reports_management_menu" groups="account.group_account_readonly"
+		sequence="6"/>
+    </data>
+</odoo>

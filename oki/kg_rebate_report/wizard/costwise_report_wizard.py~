@@ -1,0 +1,33 @@
+import time
+from odoo.tools import float_is_zero
+from datetime import date, datetime
+from dateutil.relativedelta import relativedelta
+
+from odoo import api, fields, models, _
+from odoo.exceptions import ValidationError, UserError
+
+
+class CostwiseWizard(models.TransientModel):
+    """Costwise wizard."""
+
+    _name = 'costwise.statement.wizard'
+    _inherit = "account.common.report"
+    _description = 'Statement Wizard'
+
+    date_from = fields.Date()
+    date_end = fields.Date()
+    analytic_ids = fields.Many2many('account.analytic.account')
+    company_id = fields.Many2one('res.company',default=lambda self: self.env.company)
+    currency_id = fields.Many2one('res.currency', string="Currency",default=lambda self: self.env.company.currency_id.id)
+    # currency_id =fields.Many2one('res.currency',default=lambda self: self.env.company)
+    target_move = fields.Selection([('all','All Entries'),('posted','All Posted Entries')],default='all')
+
+    def _print_report(self, data):
+        res = {}
+        data = {
+            'model': 'customer.vendor.statement.wizard',
+            'form': self.read()[0]
+        }
+        print(data)
+        return self.env.ref('kg_costwise_report.action_print_costwise_report').with_context(
+            landscape=False).report_action(self, data=data)

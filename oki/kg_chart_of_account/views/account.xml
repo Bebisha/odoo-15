@@ -1,0 +1,103 @@
+ <odoo>
+  <data>
+
+      <record id="account_account_inherit" model="ir.ui.view">
+            <field name="name">account.account.list.inherit</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_list"/>
+            <field name="arch" type="xml">
+
+                <field name="group_id" position="replace">
+                    <field name="group_id" readonly="0"   optional="show" />
+<!--                    <attribute name="readonly">0</attribute>-->
+<!--                    <attrs name="domain">[('main_group_id','=',main_group)]</attrs>-->
+                </field>
+
+                <field name="code" position="attributes">
+                    <attribute name="force_save">1</attribute>
+                    <attribute name="readonly">1</attribute>
+                </field>
+            </field>
+        </record>
+
+      <record id="account_grp_inherit" model="ir.ui.view">
+            <field name="name">account.group.inherit</field>
+            <field name="model">account.group</field>
+            <field name="inherit_id" ref="account.view_account_group_form"/>
+            <field name="arch" type="xml">
+                <field name="company_id" position="replace">
+                    <field name="company_id" options="{'no_create': True}"/>
+                    <field name="parent_id" readonly="0"/>
+                    <field name="complete_name" invisible="1"/>
+                </field>
+            </field>
+      </record>
+
+<!--      <record id="account_grp_tree_inherit" model="ir.ui.view">-->
+<!--            <field name="name">account.group.inherit</field>-->
+<!--            <field name="model">account.group</field>-->
+<!--            <field name="inherit_id" ref="account.view_account_group_tree"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <field name="name" position="after">-->
+<!--                    <field name="main_group_id"/>-->
+<!--                </field>-->
+<!--            </field>-->
+<!--            </record>-->
+
+<!--      <record id="account_main_group_form" model="ir.ui.view">-->
+<!--        <field name="name">main.group.form</field>-->
+<!--        <field name="model">main.group</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form string="Group Form">-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <field name="name" required="1"/>-->
+<!--                    </group>-->
+<!--                    <notebook>-->
+<!--                        <page>-->
+<!--                            <field name="sub_group_ids">-->
+<!--                                <tree delete="false" editable="bottom">-->
+<!--                                    <field name="code_prefix_start"/>-->
+<!--                                    <field name="code_prefix_end"/>-->
+<!--                                    <field name="name"/>-->
+<!--                                    <field name="company_id" groups="base.group_multi_company"/>-->
+<!--                                </tree>-->
+<!--                            </field>-->
+<!--                        </page>-->
+<!--                    </notebook>-->
+<!--                </sheet>-->
+<!--            </form>-->
+
+<!--        </field>-->
+<!--    </record>-->
+
+
+         <record id="view_group_line_form" model="ir.ui.view">
+        <field name="name">account.move.line.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@id='aml_tab']/field[@name='line_ids']/tree/field[@name='account_id']"
+                   position="replace">
+                <field name="account_id" context="{'get_complete_name':True}" attrs="{                                                     'required': [('display_type', 'not in', ('line_section', 'line_note'))],                                                     'invisible': [('display_type', 'in', ('line_section', 'line_note'))],                                                }" domain="[('deprecated', '=', False), ('company_id', '=', parent.company_id)]"/>
+
+            </xpath>
+        </field>
+    </record>
+
+<!--      <record id="action_account_main_group_tree" model="ir.actions.act_window">-->
+<!--        <field name="name">Account Groups</field>-->
+<!--        <field name="res_model">main.group</field>-->
+<!--        <field name="view_mode">tree,form</field>-->
+<!--        <field name="help" type="html">-->
+<!--            <p class="o_view_nocontent_smiling_face">-->
+<!--                Create a new account main group-->
+<!--            </p>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--      <menuitem id="menu_account_main_group" name="Account Main Group" parent="account.account_account_menu" action="action_account_main_group_tree" groups="base.group_no_one"/>-->
+
+
+  </data>
+ </odoo>

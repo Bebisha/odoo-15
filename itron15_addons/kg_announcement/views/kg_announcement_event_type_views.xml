@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="kg_announcement_type_tree" model="ir.ui.view">
+        <field name="model">kg.announcement.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+
+            </tree>
+        </field>
+    </record>
+    <record id="kg_announcement_type_form_view" model="ir.ui.view">
+        <field name="model">kg.announcement.type</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <sheet>
+                    <field name="icon" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Birthday"/>
+                        </h1>
+                    </div>
+
+
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="kg_announcement_type_action" model="ir.actions.act_window">
+        <field name="name">Event Type</field>
+        <field name="res_model">kg.announcement.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

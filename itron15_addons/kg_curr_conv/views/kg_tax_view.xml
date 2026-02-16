@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="account_tax_tds_in_tax_form" model="ir.ui.view">
+            <field name="name">Account tax</field>
+            <field name="model">account.tax</field>
+            <field name="inherit_id" ref="account.view_tax_form"/>
+            <field name="arch" type="xml">
+                <data>
+                    <field name="active" position="after">
+                        <field name="is_tds"/>
+                        <field name="tds_account_id" attrs="{'invisible': [('is_tds', '!=', True)]}"/>
+                    </field>
+                </data>
+            </field>
+        </record>
+    </data>
+</odoo>

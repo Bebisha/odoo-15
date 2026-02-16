@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="action_git_report_statement" model="ir.actions.report">
+            <field name="name">GIT Listing</field>
+            <field name="model">git.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="print_report_name">'GIT Report'</field>
+            <field name="report_name">git_listing.git_statement_documents</field>
+            <field name="report_file">git_listing.report_template</field>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

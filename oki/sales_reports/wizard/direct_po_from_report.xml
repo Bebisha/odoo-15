@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="view_outstanding_po_form" model="ir.ui.view">
+            <field name="name">Invoice Orders</field>
+            <field name="model">outstanding.po.creation</field>
+            <field name="arch" type="xml">
+                <form string="Sales From PO">
+                    <sheet>
+                        <p class="oe_grey">
+                            Purchase order will be created in draft so that you can review
+                            them before Confirm.
+                        </p>
+                        <group>
+                            <group>
+                                <field name="vendor_id"  domain="[('supplier_rank','&gt;', 0)]"/>
+                            </group>
+                            <group>
+                                <field name="so_ids" invisible="1" widget="many2many_tags"/>
+                            </group>
+
+                        </group>
+                        <field name="line_ids">
+                            <tree editable="bottom" create="false">
+                                <field name="product_id" readonly="1" force_save="1"/>
+                                <field name="quantity"  force_save="1"/>
+                                <field name="purchase_rate"  force_save="1"/>
+                            </tree>
+                        </field>
+                        <footer>
+                            <button name="create_draft_po" id="create_draft_po" string="Create Purchase Order" type="object"
+                                class="btn-primary"/>
+                           <!--  <button name="create_invoices" id="create_invoice" string="Create Invoice" type="object" data-hotkey="w"/> -->
+                            <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_outstanding_po_wizards" model="ir.actions.act_window">
+            <field name="name">Create Purchase Order</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">outstanding.po.creation</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="sales_reports.model_sales_outstanding_summary" />
+            <field name="binding_view_types">list</field>
+        </record>
+
+
+</odoo>

@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="kg_odoo" model="ir.ui.view">
+            <field name="name">Klystron - Odoo ERP</field>
+            <field name="type">qweb</field>
+            <field name="key">website.kg_odoo</field>
+            <field name="arch" type="xml">
+                <t name="Odoo ERP" t-name="website.kg_odoo">
+                    <t t-call="website.layout">
+                        <div id="wrap" class="oe_structure oe_empty">
+                            <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"/>
+                            <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <!-- =====================================================                                                -->
+                            <!--                             Section 1                                                               -->
+                            <!-- =====================================================                                                -->
+
+                            <section
+                                    class="s_cover s_parallax_no_overflow_hidden oe_img_bg section-purple pb64 oe_custom_bg AccountingBG pt80"
+                                    data-scroll-background-ratio="0" data-name="Cover">
+                                <div class="container">
+                                    <div class="row pt32">
+                                        <div class="s_title pb8 col-lg-6 col-md-6 pt32">
+                                            <h1 style="font-size: calc(1.3rem + 0.6vw); text-align: left;">
+                                                <font>
+                                                    <span class="accounting-head">Unleash the Power of Growth Within
+                                                        Your Business With Klystron's Odoo
+                                                        Expertise!
+                                                    </span>
+                                                </font>
+                                                <br/>
+                                                <p>
+                                                    <img class="imgpp AccountingHeadImg"
+                                                         src="/kg_website/static/src/img/odoo/head_under.png"
+                                                         data-original-title="" title="" alt=""
+                                                         aria-describedby="tooltip171258"/>
+                                                </p>
+                                                <h2>
+                                                    <font>
+                                                        <span class="accounting-sub-head">
+                                                            At Klystron, we have the perfect all-in-one erp solutions to
+                                                            simplify operations and boost success.
+                                                        </span>
+                                                    </font>
+                                                </h2>
+                                            </h1>
+                                            <div style="margin-top: 2rem;text-align: left;">
+                                                <a href="/contactus">
+                                                    <button class="btn accounting-contactus-btn ac_contactus_scroll"
+                                                            type="button">
+                                                        <span id="ac_btn_contact_span">Contact Us</span>
+                                                    </button>
+                                                </a>
+                                                <br/>
+                                            </div>
+                                        </div>
+                                        <img class="imgpp ac-roundshape"
+                                             src="/kg_website/static/src/img/odoo/round_shape.png"
+                                             data-original-title="" title="" alt=""
+                                             aria-describedby="tooltip171258"/>
+                                        <img class="imgpp ac-forms"
+                                             src="/kg_website/static/src/img/odoo/odooSS.png"
+                                             data-original-title="" title="" alt=""
+                                             aria-describedby="tooltip171258"/>
+                                        <div class="s_title pb8 col-lg-6 col-md-6 pt24">
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <!-- =====================================================                                                -->
+                            <!--                             Section 2                                                               -->
+                            <!-- =====================================================                                                -->
+
+                            <section class="s_text_block oe_img_bg oe_custom_bg ac-2div"
+                                     data-name="Text block">
+                                <div class="container">
+                                    <br/>
+                                    <br/>
+                                    <div class="row ">
+                                        <div class="pb8 col-lg-6 pt24">
+                                            <img class="ac-arch-bg-img" loading="lazy"
+                                                 src="/kg_website/static/src/img/odoo/arch.png"
+                                                 data-original-title="" title="" alt=""
+                                                 aria-describedby="tooltip171258"/>
+                                            <img class="ac-chartacc-img" loading="lazy"
+                                                 src="/kg_website/static/src/img/odoo/mainBG.jpg"
+                                                 data-original-title="" title="" alt=""
+                                                 aria-describedby="tooltip171258"/>
+                                        </div>
+                                        <div class="pt32 col-lg-6 pb0">
+                                            <div class="GridDisplay ac-GridDisplay-content">
+                                                <div class="GridColumn PadNone">
+                                                    <br/>
+                                                    <br/>
+                                                    <br/>
+                                                    <br/>
+                                                    <br/>
+                                                    <h2>
+                                                        <p class="accounting-subhead">
+                                                            ODOO ERP ?
+                                                        </p>
+                                                    </h2>
+                                                </div>
+                                                <div class="GridColumn PadNone">
+                                                    <p class="accounting-Content">
+                                                        Odoo is the superhero of business management software. It's an
+                                                        all-encompassing platform that streamlines everything from HR
+                                                        and accounting to club management and bookings. Integrating odoo
+                                                        solutions is like having one powerful tool that seamlessly
+                                                        connects all your operations – that's the magic of Odoo!
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- =====================================================                                                -->
+                            <!--                             Section 3                                                               -->
+                            <!-- =====================================================                                                -->
+
+                            <section class="s_text_block oe_img_bg oe_custom_bg pb80 pt0"
+                                     data-name="Text block">
+                                <div class="container">
+                                    <br/>
+                                    <br/>
+                                    <div class="row ">
+                                        <div class="col-lg-6 pb0">
+                                            <div class="GridDisplay">
+                                                <div class="GridColumn PadNone">
+                                                    <br/>
+                                                    <br/>
+                                                    <h2>
+                                                        <p class="accounting-subhead">
+                                                            WHY CHOOSE KLYSTRON FOR YOUR ODOO JOURNEY?
+                                                        </p>
+                                                    </h2>
+                                                </div>
+                                                <div class="GridColumn PadNone">
+                                                    <p class="accounting-Content">
+                                                        <b>Scale up your business with high-effective processes.</b>
+                                                        <br/>
+
+                                                        Odoo Specialists with Industry Focus: We're not just Odoo
+                                                        experts - we understand the unique needs of clubs, HR
+                                                        departments, accounting teams, and booking managers. Our
+                                                        tailored solutions address your specific pain points, ensuring a
+                                                        perfect fit for your business.
+                                                        Seamless Odoo Integration &amp; Implementation: Our team of
+                                                        certified Odoo developers are integration wizards. We'll
+                                                        seamlessly connect Odoo with your existing tools and data,
+                                                        creating a unified system that sings in perfect harmony.
+                                                        From Onboarding to Optimization: We're with you every step of
+                                                        the way! We don't just install Odoo, we configure it, train your
+                                                        staff, and offer ongoing support to ensure you maximize its
+                                                        benefits.
+                                                    </p>
+                                                    <button class="btn accounting-contactus-btn ac_contactus_scroll"
+                                                            style="width:150px;"
+                                                            type="button">
+                                                        <span class="ac-learnmore-btn">Learn More
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="pb8 col-lg-6 pt24">
+                                            <img class="ac-chartacc-img" loading="lazy"
+                                                 src="/kg_website/static/src/img/odoo/girl.png"
+                                                 data-original-title="" title="" alt=""
+                                                 aria-describedby="tooltip171258"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="pt32 pb32 kg-companies-imgs">
+                                <div class="container text-center">
+                                    <h2 style="font-weight: 800;font-size: 42px;">Top companies using Odoo</h2>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-12 col-lg-3 col-md-6 col-sm-12">
+                                            <img src="/kg_website/static/src/img/odoo/toyota.png"/>
+                                        </div>
+                                        <div class="col-12 col-lg-3 col-md-6 col-sm-12">
+                                            <img src="/kg_website/static/src/img/odoo/hyundai.png"/>
+                                        </div>
+                                        <div class="col-12 col-lg-3 col-md-6 col-sm-12">
+                                            <img src="/kg_website/static/src/img/odoo/trident.png"/>
+                                        </div>
+                                        <div class="col-12 col-lg-3 col-md-6 col-sm-12">
+                                            <img src="/kg_website/static/src/img/odoo/delmonte.png"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- =====================================================                                                -->
+                            <!--                             Section 4                                                               -->
+                            <!-- =====================================================                                                -->
+                            <section class="s_text_block oe_img_bg pb80 pt32 oe_custom_bg ac-tile-section"
+                                     data-name="Text block" data-anchor="true">
+                                <div class="container">
+                                    <div class="row pt80 pb32">
+                                        <div class="row col-lg-12 flex d-flex justify-content-center">
+                                            <p class="accounting-head-blue">
+                                                KLYSTRON'S ODOO EXPERTISE
+                                            </p>
+                                        </div>
+                                        <div class="row col-lg-12 flex d-flex justify-content-center">
+                                            <p class="accounting-Content" style="text-align:center;">
+                                                We have prior experience in these.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row d-flex flex-row justify-content-center col-lg-12">
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/club.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Club Management</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Streamline member management,
+                                                        automate billing, and boost engagement with a dedicated Odoo
+                                                        club management solution.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/hrms.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>HRMS</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Simplify your HR processes -
+                                                        from recruitment and onboarding to payroll management - with a
+                                                        user-friendly Odoo HRMS solution.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/accounting.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Accounting Software</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Ditch the spreadsheets! Our
+                                                        Odoo accounting solutions offer powerful features to manage your
+                                                        finances with ease and accuracy.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/Booking.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Booking Software</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Take control of your bookings
+                                                        and appointments with a robust Odoo booking solution, perfect
+                                                        for managing reservations and scheduling resources.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row d-flex flex-row justify-content-center col-lg-12">
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/pos.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Retail-POS</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Transform your point-of-sale
+                                                        with intuitive software, manage inventory, and boost sales.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/manufacturing.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Manufacturing Software</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Streamline production
+                                                        processes, optimize resource utilization, and gain real-time
+                                                        data on operations.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/marine.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Marine Service Solution</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Effectively manage vessels,
+                                                        crew, and logistics for a smooth maritime experience.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/project.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Project Management</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Plan, track, and collaborate
+                                                        seamlessly on projects, ensuring timely delivery and efficient
+                                                        execution.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row d-flex flex-row justify-content-center col-lg-12">
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/realestate.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Realestate Software</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Manage properties, automate
+                                                        listings, and streamline the rental process.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/faclity.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Facilty Management</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Optimize maintenance tasks,
+                                                        track assets, and create a comfortable workspace for your team.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/document.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Document Management</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Optimize maintenance tasks,
+                                                        track assets, and create a comfortable workspace for your team.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/digital marketing.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Digital Marketing</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Engage your audience, manage
+                                                        social media campaigns, and track results – all within Odoo.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row d-flex flex-row justify-content-center col-lg-12">
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/ecommerce.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Full Fledged eCommerce Kit</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Build a powerful online
+                                                        store, manage products, and offer a seamless shopping
+                                                        experience.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/multi vendor.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Multi-Vendor Market Place</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Create a vibrant online
+                                                        marketplace, connect with vendors, and manage transactions
+                                                        effortlessly.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/rental.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Rental Management</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Simplify rental processes,
+                                                        manage tenant information, and streamline rent collection.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3 col-sm-6 col-xs-6 d-flex flex-row justify-content-center pt32 ">
+                                            <div class="solution-btn" style="height:auto !important;">
+                                                <img src="/kg_website/static/src/img/odoo/digital marketing.png"
+                                                     data-original-title="" title="" loading="lazy"
+                                                     aria-describedby="tooltip17367" alt=""
+                                                     style="margin-left: auto;margin-right: auto;display: block;margin-bottom: 1.5rem;"/>
+                                                <p class="accounting-tile-head-blue">
+                                                    <font>Digital Marketing</font>
+                                                </p>
+                                                <p class="accounting-Content" style="margin-bottom:3rem;"
+                                                   data-original-title="" title="" aria-describedby="tooltip932475">
+                                                    <font data-original-title="" title=""
+                                                          aria-describedby="tooltip343260">Ability to send invoices
+                                                        directly to customers via email or other communication channels.
+                                                    </font>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="pt32 pb32 kg-odoo-certificates">
+                                <div class="col-12 text-center" style="height:84px;background-color:#d7d1d147;">
+                                    <img src="/kg_website/static/src/img/odoo/certificates.png"/>
+                                </div>
+                            </section>
+                            <section class="odoo_products pt32 pb32">
+                                <div class="container-fluid wrap">
+                                    <h2>
+                                        MORE THAN JUST ODOO
+                                    </h2>
+                                    <p class="text-center">We offer a comprehensive suite of Odoo services to empower
+                                        your success
+                                    </p>
+                                    <div class="row">
+                                        <div class="col-lg-3 col-sm-6 mb-3">
+                                            <div class="card_odoo_products">
+                                                <h6>
+                                                    Odoo Integration
+                                                </h6>
+                                                <p>
+                                                    Connect your existing systems with Odoo for a truly unified
+                                                    experience.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-sm-6 mb-3">
+                                            <div class="card_odoo_products">
+                                                <h6>
+                                                    Odoo Implementation
+                                                </h6>
+                                                <p>
+                                                    From initial planning to user training, we guide you through every
+                                                    step of the Odoo implementation process.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-sm-6 mb-3">
+                                            <div class="card_odoo_products">
+                                                <h6>
+                                                    Odoo Customization
+                                                </h6>
+                                                <p>
+                                                    We can tailor Odoo to fit your specific workflows and processes.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-sm-6 mb-3">
+                                            <div class="card_odoo_products">
+                                                <h6>
+                                                    Odoo Migration
+                                                </h6>
+                                                <p>
+                                                    Seamlessly transition from your current system to the powerful world of Odoo.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-sm-6 mb-3">
+                                            <div class="card_odoo_products">
+                                                <h6>
+                                                    Odoo Mobile App Development
+                                                </h6>
+                                                <p>
+                                                    Extend the power of Odoo to your fingertips with a custom mobile app.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-sm-6 mb-3">
+                                            <div class="card_odoo_products">
+                                                <h6>
+                                                    Odoo Training
+                                                </h6>
+                                                <p>
+                                                    Get your team up to speed with expert-led Odoo training sessions.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-sm-6 mb-3">
+                                            <div class="card_odoo_products">
+                                                <h6>
+                                                    Odoo Support
+                                                </h6>
+                                                <p>
+                                                    Never get stuck! Our dedicated support team is always here to answer your questions.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-sm-6 mb-3">
+                                            <div class="card_odoo_products">
+                                                <h6>
+                                                    Hire An Odoo Developer
+                                                </h6>
+                                                <p>
+                                                    Need a custom module or an extra set of hands? We have the perfect Odoo developer for you.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="s_text_block oe_img_bg oe_custom_bg pb80 pt32 ac-last-vio-div"
+                                     data-name="Text block">
+                                <div class="container">
+                                    <div class="AccountingBG-last">
+                                        <span class="accounting-head-last">Ready to sky rocket your business<br/> growth with streamlined operations?
+                                        </span>
+                                        <a href="/contactus">
+                                            <button id="bookyourdemo_google_ad_1"
+                                                    class="book-demo-1-module ac-book-now-btn">
+                                                <span>CONTACT US
+                                                </span>
+                                            </button>
+                                        </a>
+                                        <img src="/kg_website/static/src/img/odoo/circles.png"
+                                             data-original-title="" title="" loading="lazy"
+                                             aria-describedby="tooltip17367" alt="" class="ac-circle-img"/>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+        <record id="kg_odoo_page" model="website.page">
+            <field name="is_published">True</field>
+            <field name="url">/odoo-erp</field>
+            <field name="view_id" ref="kg_odoo"/>
+            <field name="track">True</field>
+        </record>
+    </data>
+</odoo>

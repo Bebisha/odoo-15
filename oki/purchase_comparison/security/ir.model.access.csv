@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_comparison_wizard,purchase_comparison_wizard,model_purchase_comparison_wizard,base.group_user,1,1,1,1
+access_purchase_comparison,purchase_comparison,model_purchase_comparison,base.group_user,1,1,1,1
+access_purchase_comparison_brand,purchase_comparison_brand,model_purchase_comparison_brand,base.group_user,1,1,1,1
+purchase_comparison.access_purchase_comparison_view,access_purchase_comparison_view,purchase_comparison.model_purchase_comparison_view,base.group_user,1,1,1,1

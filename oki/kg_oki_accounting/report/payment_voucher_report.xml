@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_payment_voucher">
+        <t t-call="web.html_container">
+            <!--            <t t-call="web.external_layout">-->
+            <t t-foreach="docs" t-as="doc">
+                <div class="header" style="font-size:14px;">
+                    <div class="col-2" align="left">
+                        <img t-att-src="image_data_uri(request.env.company.logo)"
+                             style="height:40px;width:150px;"
+                             alt="Company Logo"/>
+                    </div>
+                    <hr/>
+                    <h4 align="center">
+                        <b>PAYMENT VOUCHER</b>
+                    </h4>
+                    <div class="mb-4 mt-3 d-flex flex-wrap">
+                        <div class="w-50 pr-3 mb-3">
+
+                            <div name="acc" class="mb-2">
+                                Cr A/c:
+                                <span t-esc="doc.journal_id.name"></span>
+                            </div>
+                            <div name="paid" class="mb-2">
+                                Paid To:
+                                <span t-esc="doc.paid_to"></span>
+                            </div>
+                            <br/>
+                            <!--                                <div name="project" class="mb-2">-->
+                            <!--                                    Project:-->
+                            <!--                                </div>-->
+                        </div>
+
+                        <div class="w-50 pl-3 pr-3 mb-3">
+
+                            <div name="doc" class="mb-2">
+                                Doc NO:
+                                <span t-esc="doc.name"></span>
+                            </div>
+                            <div name="date" class="mb-2">
+                                Date:
+                                <span t-esc="doc.date"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page" style="position:relative; font-size:14px;">
+                    <t t-call="web.external_layout">
+                        <div name="chq_no" class="mb-2" style="float:left;width:33.33%;height:20px;">
+
+                            Cheque No:
+                            <span t-esc="doc.cheq_no"></span>
+                        </div>
+
+                        <div name="chq_date" class="mb-2" style="float:left;width:33.33%;height:20px">
+                            Cheque Date:
+                            <span t-esc="doc.date"></span>
+                        </div>
+
+                        <div name="amount" class="mb-2" style="float:right;width:17.33%;height:20px;">
+                            Amount:
+                            <span t-esc="'%.2f' % doc.amount"></span>
+                            <t t-if="doc.currency_id">
+                                <span t-esc="' %s' % doc.currency_id.symbol"/>
+                            </t>
+                        </div>
+
+                        <table class="table table-border" style="font-size:14px;">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <span>Sl.No</span>
+                                    </th>
+                                    <th>
+                                        <span>Account Name</span>
+                                    </th>
+                                    <th>
+                                        <span>Partner</span>
+                                    </th>
+                                    <th>
+                                        <span>Description</span>
+                                    </th>
+                                    <!-- Add a column if there are different currencies -->
+                                    <!--                                    <th t-if="otherCurrency" class="text-end">-->
+                                    <!--                                        <span>Amount In Currency</span>-->
+                                    <!--                                    </th>-->
+                                    <th class="text-end">
+                                        <span>Amount</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="1"/>
+                                <!--                                <tr>-->
+                                <t t-foreach="doc.line_id" t-as="lines">
+                                    <tr style="font-size:14px;">
+                                        <td>
+                                            <t t-esc="i"/>
+                                            <t t-set="i" t-value="i+1"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="lines.account_id.code"/>:
+                                            <t t-esc="lines.account_id.name"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="lines.partner_id.name"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="lines.label"/>
+                                        </td>
+                                        <td align="right">
+                                            <t t-esc="'%.2f' % lines.amount"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div style="text-align: right; font-size:14px;">
+                            <strong>Amount in words :</strong>
+                            <span t-esc="doc.currency_id.amount_to_text(doc.amount)"/>
+                        </div>
+
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="footer" style="font-size:14px;">
+
+                            <div class="last-page"
+                                 style="position: absolute; float: left; width:100%; margin-left: 10px; border-bottom: none; border: 1px solid white;">
+                                <div style="float: left; width:33%; padding-left: 1%; height: 80px; vertical-align: top;">
+                                    Prepared By
+                                    <br/>
+                                    <span t-field="doc.create_uid.partner_id.name"/>
+                                </div>
+                                <div style="float: left; width:33%; padding-left: 1%; height: 80px; vertical-align: top;">
+                                    Verified By
+                                    <br/>
+                                </div>
+                                <div style="float: left; width:33%; padding-left: 1%; height: 80px; vertical-align: top; text-align: right;">
+                                    Approved By
+                                    <br/>
+                                </div>
+                            </div>
+                        </div>
+
+                    </t>
+                </div>
+            </t>
+        </t>
+        <!--        </t>-->
+    </template>
+</odoo>

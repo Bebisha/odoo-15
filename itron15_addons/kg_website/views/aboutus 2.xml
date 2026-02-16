@@ -1,0 +1,137 @@
+<t t-name="website.about-us">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty">
+            <section class="s_cover parallax s_parallax_is_fixed bg-black-50 o_colored_level pt248 pb144"
+                     data-scroll-background-ratio="1" data-snippet="s_cover" data-name="Cover"
+                     style="background-image: none;">
+                <span class="s_parallax_bg oe_img_bg"
+                      style="background-image: url('/web/image/website.s_cover_default_image'); background-position: 50% 0;"/>
+                <div class="o_we_bg_filter bg-black-50"/>
+                <div class="container s_allow_columns">
+                    <h1 style="text-align: center;">
+                        <font style="font-size: 62px; font-weight: bold;">Klystron: Where innovation Breaks Through and
+                            Business Takes Flight
+                        </font>
+                        <br/>
+                    </h1>
+                    <p class="lead" style="text-align: center;">Klystron isn't just a name, it's a promise. Just as a
+                        'Klystron amplifier' amplifies power, we amplify your IT capabilities, propelling your business
+                        to new heights.
+                    </p>
+                    <p style="text-align: center;">
+                        <a class="btn btn-primary mb-2" href="/contactus" data-original-title="" title=""
+                           aria-describedby="popover862044">Learn more
+                        </a>
+                        <br/>
+                    </p>
+                </div>
+            </section>
+            <section class="s_title pt40 pb40 o_colored_level" data-vcss="001" data-snippet="s_title" data-name="Title"
+                     style="background-image: none;">
+                <div class="container s_allow_columns">
+                    <h1 style="text-align: center;">
+                        <font style="font-size: 32px;font-weight: 600;">FinTech Innovation That Makes Waves</font>
+                        <br/>
+                    </h1>
+                    <span style="text-align: center;">
+                        <font style="font-size: 22px;">Since 2009, we've been at the forefront of FinTech innovation,
+                            crafting robest payment solutions for 100+ clients across Asia and Middle East, including
+                            leading banks, telcos, insurance companies, and government sectors. Our dedicated technology
+                            specialists are passionate about building solutions that not only work but also empower your
+                            business to thrive.
+                        </font>
+                        <br/>
+                    </span>
+                </div>
+            </section>
+            <section class="s_call_to_action o_cc o_cc3 pt48 pb24 o_colored_level oe_img_bg o_bg_img_center"
+                     data-snippet="s_call_to_action" data-name="Call to Action"
+                     style="background-image: url(&quot;/kg_website/static/src/img/contactus/mainContactus.png&quot;);"
+                     data-original-id="729" data-original-src="/kg_website/static/src/img/contactus/mainContactus.png"
+                     data-mimetype="image/png" data-resize-width="1167" data-gl-filter="custom"
+                     data-filter-options="{&quot;brightness&quot;:&quot;-40&quot;}">
+                <div class="container">
+                    <div class="row">
+                        <div class="pb16 o_colored_level col-lg-9">
+                            <h3 style="text-align: center;">
+                                <strong>Discover your digital future Now !</strong>
+                            </h3>
+                        </div>
+                        <div class="pt8 o_colored_level col-lg-3">
+                            <p style="text-align: center;" data-original-title="" title=""
+                               aria-describedby="tooltip585242">
+                                <a class="btn btn-primary btn-lg mb-2 o_default_snippet_text" href="/contactus">Contact
+                                    us
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="s_title pt40 o_colored_level" data-vcss="001" data-snippet="s_title" data-name="Title"
+                     style="background-image: none;">
+                <div class="s_allow_columns container">
+                    <h1 style="text-align: center;">
+                        <span>
+                            <strong>Why Choose Klystron ?</strong>
+                        </span>
+                        <br/>
+                    </h1>
+                </div>
+            </section>
+            <section class="s_title pt40 pb40 o_colored_level KgAboutUs4Sections" data-vcss="001" data-snippet="s_title"
+                     data-name="Title"
+                     style="background-image: none;">
+                <div class="s_allow_columns container">
+                    <div class="row">
+                        <div class="pt8 o_colored_level col text-justify">
+                            <img src="/kg_website/static/src/img/aboutus/agile.png"/>
+                            <br/>
+                            <h3 class="text-center">Unmatched Agility</h3>
+                            <span>We understand the need for speed in the digital age. Our agile approach ensures faster
+                                go-to -market strategies, giving you a competitive edge.
+                            </span>
+                        </div>
+                        <div class="pt8 o_colored_level col text-justify">
+                            <img src="/kg_website/static/src/img/aboutus/agile.png"/>
+                            <br/>
+                            <h3 class="text-center">Deep Domain Expertise</h3>
+                            <span>We specialize in digital transformation within the BFSI domain, bringing a deep
+                                understanding of your industry's unique challenges and opportunities.
+                            </span>
+                        </div>
+                        <div class="pt8 o_colored_level col text-justify">
+                            <img src="/kg_website/static/src/img/aboutus/agile.png"/>
+                            <br/>
+                            <h3 class="text-center">Hardwired For Tomorrow</h3>
+                            <span>We continuously innovate to stay ahead of competition and provide cutting-edge
+                                solutions for customers.
+                            </span>
+                        </div>
+                        <div class="pt8 o_colored_level col text-justify">
+                            <img src="/kg_website/static/src/img/aboutus/agile.png"/>
+                            <br/>
+                            <h3 class="text-center">Proven Success</h3>
+                            <span>Our solutions are powering happy clients across Asia and Middle-East and their 100+
+                                customers, delivering innovation and results you can trust.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="s_title pt40 o_colored_level" data-vcss="001" data-snippet="s_title" data-name="Title"
+                     style="background-image: none;">
+                <div class="s_allow_columns container">
+                    <h1 style="text-align: center;">
+                        <span>
+                            <strong>Klystron Values</strong>
+                        </span>
+                        <br/>
+                    </h1>
+
+                </div>
+            </section>
+
+        </div>
+    </t>
+</t>

@@ -1,0 +1,63 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<odoo>
+
+    <record id="partner_sales_target_tree" model="ir.ui.view">
+        <field name="name">salesman.target.tree</field>
+        <field name="model">salesman.target</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sales_person_id" required="1"/>
+                 <field name="brand_id"  required="1"/>
+                 <field name="year"  required="1"/>
+                <field name="q1_target"/>
+                <field name="q2_target"/>
+                <field name="q3_target"/>
+                <field name="q4_target"/>
+                <field name="grand_total" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="partner_sales_target_form" model="ir.ui.view">
+        <field name="name">salesman.target.form</field>
+        <field name="model">salesman.target</field>
+        <field name="arch" type="xml">
+            <form string="Partner Industry Type Form">
+                <sheet>
+                    <group name="partner_sales_target main">
+                        <group name="partner_details">
+                            <field name="sales_person_id" required="1"/>
+                             <field name="grand_total" readonly="1" force_save="1"/>
+                             <field name="q1_target"/>
+                            <field name="q3_target"/>
+
+                        </group>
+                        <group name="partner_details">
+                            <field name="brand_id"  widget="many2many_tags"  required="1"/>
+                            <field name="year"  required="1"/>
+                            <field name="q2_target"/>
+                            <field name="q4_target"/>
+
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="partner_sales_target_menu_action" model="ir.actions.act_window">
+        <field name="name">Salesman Target</field>
+        <field name="res_model">salesman.target</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem name="Salesman Target" id="partner_sales_target_menu" action="partner_sales_target_menu_action" sequence="5" parent="sale.menu_sales_config"/>
+
+</odoo>
+

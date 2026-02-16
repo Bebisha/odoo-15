@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_stock_lot_tree_filter" model="ir.ui.view">
+            <field name="name">stock.production.lot</field>
+            <field name="model">stock.production.lot</field>
+            <field name="arch" type="xml">
+                <search string="Search">
+                   <field name="brand_id" string="Brand"/>
+                    <field name="vendor_id" readonly="1" force_save="1" />
+                    <separator/>
+                    <group expand="0" string="Group By...">
+                        <filter string="Brand" name="brand_id" domain="[]" context="{'group_by': 'brand_id'}"/>
+                        <filter string='Vendor' name="vendor_id" domain="[]" context="{'group_by' : 'vendor_id'}"/>
+                   </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_menu_inv_summary_report_tree" model="ir.ui.view">
+        <field name="name">stock.production.lot.tree</field>
+        <field name="model">stock.production.lot</field>
+        <field name="arch" type="xml">
+            <tree create="false" delete="false" expand="0">
+                <field name="vendor_id" optional="show"/>
+                <field name="brand_id"  optional="show"/>
+                <field name="rate_st" string="Cost" sum="Tot Rate"/>
+                <field name="other_cost_st" string="Landed Cost" sum="Tot oc"/>
+                <field name="landed_cost_st" string="Total" sum="Tot LC"/>
+                <field name="qty_st" sum="Tot qty" string="Quantity"/>
+                <field name="product" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="stock_lot_menu_action" model="ir.actions.act_window">
+        <field name="name">Inventory Summary</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.production.lot</field>
+         <field name="search_view_id" ref="view_stock_lot_tree_filter"/>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create"></p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="action_menu_inv_summary_report">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="action_menu_inv_summary_report_tree"/>
+        <field name="act_window_id" ref="stock_lot_menu_action"/>
+    </record>
+
+	  <menuitem id="menu_invn_summary_report_act"
+		name="Inventory Summary"
+		action="stock_lot_menu_action"
+		parent="stock.menu_warehouse_report"
+		sequence="8"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_cost_sheet">
+         <t t-call="web.external_layout">
+            <div class="page" style="margin-top:-5%">
+                <style>
+                .cust_tab {
+                height: 80px;
+                }
+                .noborder
+                {
+                border:none;
+                }
+                .nobottomborder
+                {
+                border-bottom: none;
+                }
+                .td_overflow
+                {
+                max-width: 60%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                }
+                    td
+                    {
+                    padding-left:1%;
+                    }
+                    p{
+                    line-height:1%
+                    }
+                    .cell-style
+                    {
+                        border:1px solid #484848;width:5mm;text-align:center;padding:3px;
+                    }
+                    .border_style
+                    {
+                        border-right:1px solid #484848;text-align:left;padding:5px;font-weight:bold
+                    }
+
+                </style>
+                <!-- <center><h5><b>ORDER ACKNOWLEDGMENT</b></h5></center> -->
+          <!--       <table width="80%" style="margin-top:5%;border-collapse:collapse;font-family:Times New Roman;font-size:12px;margin-left:10%"> -->
+                <table width="80%" style="border-collapse:collapse;font-size:14px;margin-left:10%">
+                    <tr>
+                        <th width="50%">
+                              <table width="100%">
+                                <tr><td><h5><p t-esc="doc.company_id.name"/></h5></td></tr>
+                                <tr><td><span t-field="doc.company_id.street" /></td></tr>
+                                <tr><td>P.O Box<span t-field="doc.company_id.zip" /><span style="margin-left:1%" t-field="doc.company_id.country_id.name" /></td></tr>
+                           <!--      <tr><td>Tel:<span t-field="doc.company_id.phone" /><span style="margin-left:1%">Fax:</span><span t-field="doc.company_id.fax" /></td></tr>
+                                <tr><td>Email:<span t-field="doc.company_id.email" /><span style="margin-left:1%">Website:</span><span t-field="doc.company_id.website" /></td></tr> -->
+                            </table>
+                        </th>
+                        <td width="50%">
+                            <table width="100%" >
+                                <tr><td></td><td></td></tr>
+                                <tr><td>Doc No:</td><td class="text-left"><span t-field="doc.name" /></td></tr>
+                                <tr><td>Date:</td><td class="text-left"><span t-field="doc.date" /></td></tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <h5 align="center">Cost Sheet</h5>
+                <br/>
+                <table width="80%" style="border-collapse: collapse;font-weight: bold;border: 1px solid #484848;font-size:14px;margin-left:10%">
+                <thead>
+                    <tr style="background:#ddcfcf" >
+                        <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px">
+                            <span class="print-style">GRV No</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:20mm;text-align:center;padding:3px">
+                            <span class="print-style">Part No</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:45mm;text-align:center;padding:3px">
+                            <span class="print-style">Item Description</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px">
+                            <span class="print-style">Wh</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:10mm;text-align:center;padding:3px">
+                            <span class="print-style">Qty</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:left;padding:3px">
+                            <span class="print-style">USD Cost</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px">
+                            <span class="print-style">AED Cost</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:left;padding:3px">
+                            <span class="print-style">Amount</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:left;padding:3px">
+                            <span class="print-style">Import Cost</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:left;padding:3px">
+                            <span class="print-style">Total Cost</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:15mm;text-align:left;padding:3px">
+                            <span class="print-style">Total Amount</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="qty" t-value="0"/>
+                    <t t-set="amt" t-value="0"/>
+                    <t t-set="t_amt" t-value="0"/>
+                    <t t-foreach="doc.cost_lines" t-as="line">
+<!--                        <t t-if="not line.display_type">-->
+                            <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                     <span class="print-style" t-field="line.grv_no"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                    <span class="print-style" t-field="line.part_no"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                   <span class="print-style" t-field="line.product_id.name"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                     <span class="print-style" t-field="line.warehouse_id.name"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:center;padding:5px">
+                                     <span class="print-style" t-field="line.qty"/>
+                                    <t t-set="qty" t-value="qty+line.qty"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.usd_org_cost)"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.aed_price)"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.aed_cost)"/>
+                                    <t t-set="amt" t-value="amt+line.aed_cost"/>
+                                </td>
+                                 <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.import_cost)"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.total_cost)"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span t-esc="'{:,.2f}'.format(line.total_amount)"/>
+                                    <t t-set="t_amt" t-value="t_amt+line.total_amount"/>
+                                </td>
+                            </tr>
+<!--                        </t>-->
+                    </t>
+                    <t t-if="len(doc.cost_lines)&lt;23">
+                        <tr t-foreach="range(23-len(doc.cost_lines))" t-as="k" style="height: 20px" >
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                        </tr>
+                    </t>
+                    <tr>
+                        <td colspan="4" class="text-right" style="border:1px solid #484848;">Total Quantity</td>
+                        <td style="border:1px solid #484848;font-size:14px;"><t t-esc="qty"/></td>
+                        <td style="border:1px solid #484848;" colspan="2"></td>
+                        <td style="border:1px solid #484848;font-size:14px;"><t t-esc="'{:,.2f}'.format(amt)"/></td>
+                        <td style="border:1px solid #484848;" colspan="2"></td>
+                        <td style="border:1px solid #484848;font-size:14px;"><t t-esc="'{:,.2f}'.format(t_amt)"/></td>
+                    </tr>
+                </tbody>
+
+            </table>
+                <br/>
+                <p style="margin-left:10%"><u>Service Suppliers</u></p>
+                <table width="80%" style="border-collapse: collapse;font-weight: bold;border: 1px solid #484848;font-size:14px;margin-left:10%">
+                <thead>
+                    <tr style="background:#ddcfcf" >
+                        <th style="border:1px solid #484848;width:5mm;text-align:center;padding:3px">
+                            <span class="print-style">Supplier Name</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:20mm;text-align:center;padding:3px">
+                            <span class="print-style">Description</span>
+                        </th>
+                        <th style="border:1px solid #484848;width:45mm;text-align:center;padding:3px">
+                            <span class="print-style">Amount</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="doc.supplier_lines" t-as="line">
+
+                            <tr class="nobottomborder" style="font-weight: normal;font-size:14px;">
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                     <span class="print-style" t-field="line.supplier_id.name"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:left;padding:5px">
+                                    <span class="print-style" t-field="line.name"/>
+                                </td>
+                                <td style="border-right:1px solid #484848;text-align:right;padding:5px">
+                                    <span class="print-style"><t t-esc="'{:,.2f}'.format(line.amount)"/></span>
+                                </td>
+                            </tr>
+
+                    </t>
+                    <t t-if="len(doc.cost_lines)&lt;5">
+                        <tr t-foreach="range(5-len(doc.cost_lines))" t-as="k" style="height: 20px;font-size:14px;" >
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:left;padding:5px"/>
+                            <td style="border-right:1px solid #484848;text-align:right;padding:5px"/>
+                        </tr>
+                    </t>
+                     <tr>
+                        <td style="border:1px solid #484848;"></td>
+                        <td style="border:1px solid #484848;"></td>
+                        <td style="border:1px solid #484848;text-align:right;font-size:14px;"><t t-esc="'{:,.2f}'.format(doc.service_total)"/></td>
+                    </tr>
+                </tbody>
+
+            </table>
+            </div>
+         </t>
+    </template>
+
+
+    <template id="report_saleorder">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_purchase.report_cost_sheet" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_purchase_cost">
+        <t t-call="web.html_container">
+            <t t-set="is_pro_forma" t-value="True"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_oki_purchase.report_cost_sheet" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

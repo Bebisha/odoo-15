@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_reserved_qty_view" model="ir.ui.view">
+        <field name="name">Reserved Qty</field>
+        <field name="model">kg.reserved.qty</field>
+        <field name="arch" type="xml">
+            <form string="Reserved Quantity">
+                <div>
+                    <group>
+                        <field name="product_id" string="Product" readonly="1"/>
+                    </group>
+                    <field name="reserved_qty" mode="tree" nolabel="1" readonly="1">
+                        <tree string="INfo">
+                            <field name="date"/>
+                            <field name="sale_ref" string="Order Number"/>
+                            <field name="customer_po_number"/>
+                            <field name="customer_id"/>
+                            <field name="company_id" string="Company"/>
+                            <field name="unit_price"/>
+                            <field name="qty_ordered" sum="Total"/>
+                            <field name="qty_dlvr" sum="Total"/>
+                            <field name="qty" sum="Total"/>
+                            <field name="total"  sum="Total"/>
+
+                        </tree>
+                    </field>
+                </div>
+                <footer>
+                    <button string="Export"  name="print_xlsx" class="oe_highlight" type="object"/>
+                    <button string="Cancel" class="btn btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_reserved_qty_info" model="ir.actions.act_window">
+        <field name="name">Reserved Quantity</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">kg.reserved.qty</field>
+        <field name="view_id" ref="action_grn_view"/>
+        <field name="view_mode">tree</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

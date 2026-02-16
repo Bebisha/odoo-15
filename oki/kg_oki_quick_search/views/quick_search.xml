@@ -1,0 +1,175 @@
+<odoo>
+    <data>
+
+        <record id="qiuck_search_form" model="ir.ui.view">
+            <field name="name">quick.search.form</field>
+            <field name="model">quick.search</field>
+            <field name="arch" type="xml">
+                <form string="Quick Search Form">
+                    <sheet>
+                        <group name="quick main">
+                            <group name="quick_child">
+                                <field name="company_wise_sup" invisible="1"/>
+                                <field name="customer_id" attrs="{'invisible':[('is_purchase','=',True)]}"
+                                       options="{'no_open': True, 'no_create': True,'no_create_edit':True}"
+                                       domain="[('id', 'in', company_wise_cus)]"/>
+                                <field name="supplier_id" attrs="{'invisible':[('is_purchase','=',False)]}"
+                                       options="{'no_open': True, 'no_create': True,'no_create_edit':True}"
+                                       domain="[('id', 'in', company_wise_sup)]"/>
+                                <field name="company_wise_cus" widget="many2many_tags" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="product_id"
+                                       options="{'no_open': True, 'no_create': True,'no_create_edit':True}"
+                                       required="1"/>
+                                <field name="data_status" invisible="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="fze_onhand_qty"/>
+                                <field name="llc_onhand_qty"/>
+                                <field name="third_party"/>
+                                <field name="onhand_qty" string="Total On Hand Qty" readonly="1" force_save="1"/>
+                                <field name="order_qty" readonly="1" force_save="1"/>
+                                <field name="total_reserve_qty" readonly="1" force_save="1"/>
+                                <field name="is_purchase" widget="boolean_toggle"/>
+                            </group>
+                            <!--                            <group>-->
+                            <!--                                <field name="margin"/>-->
+                            <!--                                <field name="sale_price"/>-->
+                            <!--                                <field name="cost"/>-->
+                            <!--                            </group>-->
+                        </group>
+                        <p align="center">
+                            <button name="get_search_details" string="Search" type="object" class='oe_highlight'/>
+                        </p>
+                        <p align="center" attrs="{'invisible':[('data_status','=',False)]}" style="color:red">No Data
+                            Available
+                        </p>
+
+                        <notebook>
+                            <page string="Cost Sheet">
+                                <field name="search_lot_line_ids" force_save="1">
+                                    <tree editable="bottom" create="false" delete="false">
+                                        <field name="lot_number" readonly="1" force_save="1"/>
+                                        <field name="balance_qty" sum="Total" readonly="1" force_save="1"/>
+                                        <field name="purchase_rate" readonly="1" force_save="1"/>
+                                        <field name="landed_cost" readonly="1" force_save="1"/>
+                                        <field name="margin" force_save="1"/>
+                                        <field name="sale_price" readonly="1" force_save="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                        <notebook>
+                            <page string="Outstanding Sales Orders"
+                                  attrs="{'invisible':[('is_purchase','=',True)]}">
+                                <field name="search_line_ids">
+                                    <tree editable="bottom" create="false" delete="false">
+                                        <field name="company" readonly="1" force_save="1"/>
+                                        <field name="date_order" string="Order Date" readonly="1" force_save="1"/>
+                                        <field name="sale_order" width="0.75" readonly="1" force_save="1"/>
+                                        <field name="lpo" width="0.75" readonly="1" force_save="1"/>
+                                        <field name="customer_id" readonly="1"
+                                               attrs="{'column_invisible':[('parent.customer_id','!=',False)]}"
+                                               force_save="1"/>
+                                        <field name="sale_qty" sum="Total" string="Ordered Qty" readonly="1"
+                                               force_save="1"/>
+                                        <field name="dlvr_qty" string="Delivered Qty" readonly="1" force_save="1"/>
+                                        <field name="inv_qty" invisible="1" string="Invoiced Qty" readonly="1"
+                                               force_save="1"/>
+                                        <field name="blnc_qty" string="Balance Qty" readonly="1" force_save="1"/>
+
+                                        <field name="currency_id" invisible="1" force_save="1"/>
+                                        <field name="sale_price" string="Unit Price" force_save="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                        <field name="total" readonly="1" sum="Total" force_save="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Customer Product Sales History"
+                                  attrs="{'invisible':['|',('customer_id','=',False),('is_purchase','=',True)]}">
+                                <field name="search_inv_line_ids">
+                                    <tree editable="bottom" create="false" delete="false">
+
+                                        <field name="inv_date" width="0.75" readonly="1" force_save="1"/>
+                                        <field name="inv_no" width="0.75" readonly="1" force_save="1"/>
+                                        <field name="lpo" width="0.75" readonly="1" force_save="1"/>
+                                        <field name="inv_qty" string="Invoiced Qty" readonly="1" force_save="1"/>
+                                        <field name="currency_id" invisible="1" force_save="1"/>
+                                        <field name="unit_price" string="Unit Price" force_save="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                        <field name="total" readonly="1" sum="Total" force_save="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Outstanding Purchase Orders"
+                                  attrs="{'invisible':[('is_purchase','=',False)]}">
+                                <field name="search_purchase_line_ids">
+                                    <tree editable="bottom" create="false" delete="false">
+                                        <field name="date_order" string="Order Date" readonly="1" force_save="1"/>
+                                        <field name="purchase_order" readonly="1" force_save="1"/>
+                                        <field name="vendor_id" readonly="1" force_save="1"/>
+                                        <field name="purchase_qty" sum="Total" readonly="1" force_save="1"/>
+                                        <field name="rcv_qty" string="Received Qty" sum="Total" readonly="1"
+                                               force_save="1"/>
+                                        <field name="blnc_qty" string="Balance Qty" sum="Total" readonly="1"
+                                               force_save="1"/>
+                                        <field name="billed_qty" sum="Total" readonly="1" force_save="1" optional="hide"/>
+                                        <field name="currency_id" invisible="1" force_save="1"/>
+                                        <field name="purchase_price" widget="monetary" force_save="1"
+                                               options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                        <field name="total" readonly="1" sum="Total" force_save="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                        <button string="Export" name="print_xlsx" class="oe_highlight" type="object"/>
+
+                        <div style="height:30px">
+
+                        </div>
+
+                        <notebook>
+                            <page string="Goods in Transit">
+                                <field name="search_git_line_ids">
+                                    <tree editable="bottom" create="false" delete="false">
+
+                                        <!--                                <field name="eta_date" string="ETA" readonly="1"/>-->
+                                        <!--                                <field name="onordered" string="On ordered" readonly="1"/>-->
+                                        <!--                                <field name="reserved" string="Reserved" sum="Total" readonly="1"/>-->
+                                        <field name="git_no" readonly="1" force_save="1"/>
+                                        <field name="purchase_id" readonly="1" force_save="1"/>
+                                        <field name="arrival_date" readonly="1" force_save="1"/>
+                                        <field name="create_date" readonly="1" force_save="1"/>
+                                        <field name="git" string="Shipped Qty" readonly="1" total="sum" force_save="1"/>
+                                        <field name="cost" readonly="1" force_save="1"/>
+                                        <field name="margin" force_save="1"/>
+                                        <field name="sale_price" readonly="1" force_save="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer></footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="quick_search_action2" model="ir.actions.act_window">
+            <field name="name">Quick Search Form</field>
+            <field name="res_model">quick.search</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+        <!-- <menuitem name="Quick Search" id="quick_search_menu2" action="quick_search_action2" sequence="4" parent="sale.sale_menu_root"/> -->
+
+
+    </data>
+</odoo>

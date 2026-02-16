@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="stock_ageing_temp">
+        <div class="o_control_panel" style="position: sticky; top: 0; z-index: 1;">
+            <div class="o_cp_right" style="float:right;padding-right:300px;">
+                <div class="btn-group o_search_options position-static" role="search">
+                    <div>
+                        <div class="btn-group o_dropdown" style="display: block ruby">
+                            <div>
+                                <button class="year_menu_button o_dropdown_toggler_btn btn btn-secondary dropdown-toggle "
+                                        data-toggle="dropdown" aria-expanded="false" tabindex="-1" data-flip="false"
+                                        data-boundary="viewport" style="font-size: 9px;">
+                                    <span class="fa fa-filter"/>
+                                    Filters
+                                </button>
+                                <div class="dropdown-menu o_dropdown_menu o_filters_menu" role="menu">
+                                    <div role="separator" class="dropdown-divider"
+                                         data-removable="1"/>
+
+                                    <div class="o_menu_item custom_date" id="start" data-id="custom_date">
+                                        <a role="menuitemcheckbox" aria-checked="false"
+                                           class="dropdown-item custom_picker" style="font-size: 9px;">
+                                            Interval
+                                            <input type="number" id="custom_interval" name="custominterval" value="30"/>
+                                            <label>Start Date</label>
+                                            <div id="custom_date_from"/>
+                                            Location
+                                            <div id="location_res"/>
+                                            <select id="select_location" name="loctns[]" multiple="multiple">
+                                                <t t-foreach="locations" t-as="loc">
+                                                    <option t-att-value="loc['loc_display_name']" t-att-id="loc['loc_id']">
+                                                        <t t-esc="loc['loc_display_name']"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+
+                                            <div id="apply_btn"/>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="main_report">
+            <div class="report_header">
+                <h3>
+                    STOCK AGEING REPORT
+                </h3>
+            </div>
+            <br/>
+            <div class="report-content" style="width:100%;">
+                <table style="width:inherit;">
+                    <thead id="ageing_table_thead" style="position: sticky;top: 0;"/>
+                    <tbody id="ageing_table_tbody"/>
+                </table>
+            </div>
+        </div>
+    </t>
+
+</templates>

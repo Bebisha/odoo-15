@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="view_sub_git_form" model="ir.ui.view">
+            <field name="name">Invoice Orders</field>
+            <field name="model">sub.git.wizard</field>
+            <field name="arch" type="xml">
+                <form string="SUB GIT">
+                    <sheet>
+                        <p class="oe_grey">
+                            GIT will be created in draft so that you can review
+                            them before Confirm.
+                        </p>
+                        <group>
+                            <group>
+                                <field name="sub_ids"  string="Sub GIT" widget="many2many_tags"/>
+                                <field name="bill_no"  string="Bill No"/>
+                                <field name="arrival_date"  string="Arrival Date"/>
+                            </group>
+                            <group>
+                                <field name="shipment_no"  string="Shipment No"/>
+                                <field name="container_no"  string="Container No"/>
+                                <field name="container_title"  string="Container Title"/>
+                            </group>
+                        </group>
+                        <footer>
+                            <button name="create_draft_git" id="create_draft_git" string="Create GIT" type="object"
+                                class="btn-primary"/>
+                            <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_view_sub_git_wizard" model="ir.actions.act_window">
+            <field name="name">Create GIT</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sub.git.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="kg_oki_purchase.model_sub_shipment_advice" />
+            <field name="binding_view_types">list</field>
+        </record>
+</odoo>

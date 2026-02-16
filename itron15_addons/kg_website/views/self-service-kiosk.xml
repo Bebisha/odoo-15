@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="kg_self_service_kiosk" model="ir.ui.view">
+            <field name="name">Klystron - Self Service Kiosk</field>
+            <field name="type">qweb</field>
+            <field name="key">website.kg_self_service_kiosk</field>
+            <field name="arch" type="xml">
+                <t name="Self Service Kiosk" t-name="website.kg_self_service_kiosk">
+                    <t t-call="website.layout">
+                        <div id="wrap" class="oe_structure oe_empty kg_home_page">
+                            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"/>
+                            <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.0/dist/jquery.min.js"/>
+                            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"/>
+                            <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <section
+                                    class="s_cover parallax s_parallax_is_fixed bg-black-50 pb96 o_colored_level pt232"
+                                    data-scroll-background-ratio="1" data-snippet="s_cover" data-name="Cover"
+                                    style="background-image: none;">
+                                <span class="s_parallax_bg oe_img_bg"
+                                      style="background-image: url('/kg_website/static/src/img/self-service-kiosk/mainBG.jpg'); background-position: 50% 0;"/>
+                                <div class="o_we_bg_filter bg-black-50"/>
+                                <div class="container s_allow_columns">
+                                    <h1 style="text-align: center;">
+                                        <font style="font-size: 42px; font-weight: bold;">Unlock the future Now:
+                                            Access
+                                            branch services Anytime, in convenience outside the&amp;nbsp;branch
+                                        </font>
+                                        <br/>
+                                    </h1>
+                                    <p class="lead" style="text-align: center;">At Klystron Global, We
+                                        revolutionizes
+                                        branch operations with digital solutions, offering seamless self-service for
+                                        various industry based on your unique business needs.&amp;nbsp;
+                                    </p>
+                                    <p style="text-align: center;" data-original-title="" title=""
+                                       aria-describedby="tooltip249589">
+                                        <a class="btn btn-primary mb-2" href="/contactus">Contact us</a>
+                                    </p>
+                                </div>
+                            </section>
+                            <section class="pt32 pb32 kg-slider text-center kg-self-kiosk-slider"
+                                     data-name="Kiosk Slider">
+                                <h1 class="pb32">Choose from our Advanced Kiosks!</h1>
+                                <div class="slider-container pt32">
+                                    <div class="left-slide">
+                                        <div style="background-color: #C66935">
+                                            <h1>Insurance Kiosk</h1>
+                                            <p class="text-justify">Skip long phone calls and frequent
+                                                agent visits to get
+                                                the right insurance coverage. Klystron’s smart insurance
+                                                kiosks bring you a convenient, self-service option to
+                                                your fingertips. Compare plans instantly, get
+                                                personalized assistance, quotes, and insurance, all
+                                                within minutes and on your own schedule.
+                                            </p>
+                                        </div>
+                                        <div style="background-color: #1D254F;">
+                                            <h1>Finance Kiosk</h1>
+                                            <p class="text-justify">Take a break from running from
+                                                branch to branch to get
+                                                your loans and other finance services. Access Klystron’s
+                                                Digital finance kiosk for easy finance services. Get
+                                                instant financial approvals and complete your
+                                                transactions instantly, at your convenience.
+                                            </p>
+                                        </div>
+                                        <div style="background-color: #6F3262;">
+                                            <h1>Banking Kiosk</h1>
+                                            <p class="text-justify">Forget waiting in line! Klystron
+                                                brings to you our Smart
+                                                Banking kiosks, your personal 24/7 tellers, conveniently
+                                                located for on-the-go banking. These interactive digital
+                                                kiosks let execute all your banking services through
+                                                your busy schedule.
+                                            </p>
+                                        </div>
+                                        <div style="background-color: #D8815Bl;color:#000000d9;">
+                                            <h1>Remitance Kiosk</h1>
+                                            <p class="text-justify">Walk up to our kiosk, select your
+                                                beneficiary and
+                                                destination, and send money securely to your loved ones
+                                                worldwide. Klystron’s digital remittance kiosks offer a
+                                                user-friendly way to provide timely and reliable
+                                                financial support from anywhere.
+                                            </p>
+                                        </div>
+                                        <div style="background-color: #C2C7CE;color:#000000d9;">
+                                            <h1>Hospitality Kiosk</h1>
+                                            <p class="text-justify">Elevate your customer experience
+                                                with the brand-new
+                                                self-check-in/ check-out kiosk solutions from Klystron
+                                                Global. Our self-service companion, allows you to breeze
+                                                through check-in, explore hotel amenities, and even
+                                                customize your stay – all at your own pace.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="right-slide">
+                                        <div style="background-image: url('/kg_website/static/src/img/self-service-kiosk/ins-kiosk.png');"></div>
+                                        <div style="background-image: url('/kg_website/static/src/img/self-service-kiosk/finance-kiosk.png');"></div>
+                                        <div style="background-image: url('/kg_website/static/src/img/self-service-kiosk/bank.png');"></div>
+                                        <div style="background-image: url('/kg_website/static/src/img/self-service-kiosk/remitance.png');"></div>
+                                        <div style="background-image: url('/kg_website/static/src/img/self-service-kiosk/remitance.png');"></div>
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="down-button">
+                                            <i class="fa fa-arrow-down"></i>
+                                        </button>
+                                        <button class="up-button">
+                                            <i class="fa fa-arrow-up"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="s_text_block pt40 pb40 text-center" data-snippet="s_text_block"
+                                     data-name="Text"
+                                     style="background-image: none;">
+                                <div class="container s_allow_columns">
+                                    <p class="o_default_snippet_text kg-self-kiosk-para"
+                                       style="width:900px;margin:auto;font-size:24px;">
+                                        Klystron offers diverse <b>kiosk design</b> based on customer needs and
+                                        functionalities. We work with our customers in choosing the unique designs
+                                        based on their <b>unique customizations</b> and requiremnets.
+                                    </p>
+                                    <br/>
+                                    <h2 style="font-weight:700;">KLYSTRON KIOSK DEVICES</h2>
+                                    <p class="o_default_snippet_text kg-self-kiosk-para"
+                                       style="width:900px;margin:auto;font-size:24px;">
+                                        From the initial years, klystron global uses industry accredited
+                                        international devices for our designs for our kiosks. Thus, making us the
+                                        client's favourite across the globe for over 15 years!
+                                    </p>
+                                </div>
+                            </section>
+
+                            <section
+                                    class="s_call_to_action o_cc o_cc3 pt48 pb24 o_colored_level oe_img_bg o_bg_img_center"
+                                    data-snippet="s_call_to_action" data-name="Call to Action"
+                                    style="background-image: url(&quot;/kg_website/static/src/img/contactus/mainContactus.png&quot;);"
+                                    data-original-id="729"
+                                    data-original-src="/kg_website/static/src/img/contactus/mainContactus.png"
+                                    data-mimetype="image/png" data-resize-width="1167" data-gl-filter="custom"
+                                    data-filter-options="{&quot;brightness&quot;:&quot;-40&quot;}">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="pb16 o_colored_level col-lg-9">
+                                            <h3 style="text-align: center;">
+                                                <strong>Discover your digital future Now !</strong>
+                                            </h3>
+                                        </div>
+                                        <div class="pt8 o_colored_level col-lg-3">
+                                            <p style="text-align: center;" data-original-title="" title=""
+                                               aria-describedby="tooltip585242">
+                                                <a class="btn btn-primary btn-lg mb-2 o_default_snippet_text"
+                                                   href="/contactus">Contact
+                                                    us
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="pt32 pb32 text-center">
+                                <h2>Know Our Kiosk Features!</h2>
+                                <br/>
+                                <div id="cCarousel">
+                                    <div class="arrow" id="prev">
+                                        <i class="fa fa-chevron-left"/>
+                                    </div>
+                                    <div class="arrow" id="next">
+                                        <i class="fa fa-chevron-right"/>
+                                    </div>
+                                    <div id="carousel-vp">
+                                        <div id="cCarousel-inner" style="left: -900px;">
+                                            <article class="cCarousel-item">
+                                                <div class="infos">
+                                                    <h3>BANKING</h3>
+                                                    <ul>
+                                                        <li>Instant Account Opening</li>
+                                                        <li>Easy Account Opening</li>
+                                                        <li>Easy Agency Banking Services</li>
+                                                        <li>Instant Cheque book Issuance</li>
+                                                        <li>Bill Payments (Utility/Traffic fines)</li>
+                                                        <li>Statement Printing</li>
+                                                        <li>Easy Replacement/expiry of cards</li>
+                                                        <li>Card Collection (Top-up prepaid cards)</li>
+                                                        <li>Money Transfers</li>
+                                                        <li>Instant Card Issuance (Debit/Credit/Pre-paid with
+                                                            embossing and indenting)
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </article>
+                                            <article class="cCarousel-item">
+                                                <div class="infos">
+                                                    <h3>FINANCE</h3>
+                                                    <ul>
+                                                        <li>Instant Loan Approvals</li>
+                                                        <li>e KYC Updates</li>
+                                                        <li>Insurance Purchase</li>
+                                                        <li>Loan Requirements</li>
+                                                        <li>Statements</li>
+                                                        <li>Official Letters</li>
+                                                        <li>Compliance and Regulatory Information</li>
+                                                        <li>Remote Assistance</li>
+                                                        <li>Get a quote</li>
+                                                    </ul>
+                                                </div>
+                                            </article>
+                                            <article class="cCarousel-item">
+                                                <div class="infos">
+                                                    <h3>REMITTANCE</h3>
+                                                    <ul>
+                                                        <li>Register Beneficiaries</li>
+                                                        <li>Digital Onboarding Customers</li>
+                                                        <li>Speedy International Money Transfers(INTs)</li>
+                                                        <li>Instant Remittance to banks</li>
+                                                        <li>Payment via Cash, Cards or Bank transfers</li>
+                                                        <li>Instant Salary Card Issuance</li>
+                                                        <li>Speedy transfer for Cash Collection</li>
+                                                        <li>Instant Salary Card Issuance</li>
+                                                        <li>Support for Salary Process Services/ Wage Process
+                                                            Services (SPS/WPS)
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </article>
+                                            <article class="cCarousel-item">
+                                                <div class="infos">
+                                                    <h3>INSURANCE</h3>
+                                                    <ul>
+                                                        <li>Insurance Policy Management</li>
+                                                        <li>Document scan and drop</li>
+                                                        <li>Motor Insurance(New &amp;amp; Renewal)</li>
+                                                        <li>Payment via Cash/Cards</li>
+                                                        <li>Official Letters</li>
+                                                        <li>Travel Insurance(New &amp;amp; Renewal)</li>
+                                                        <li>Medical Insurance Card Issuance(New &amp;amp; Renewal)
+                                                        </li>
+                                                        <li>Domestic Help Insurance(New &amp;amp; Renewal)</li>
+                                                        <li>Instant Document printing</li>
+                                                        <li>Official Letters</li>
+                                                        <li>Video Conferencing</li>
+                                                    </ul>
+                                                </div>
+                                            </article>
+                                            <article class="cCarousel-item">
+                                                <div class="infos">
+                                                    <h3>HEALTHCARE</h3>
+                                                    <ul>
+                                                        <li>Appointment Check-In</li>
+                                                        <li>Vital Check-ups</li>
+                                                        <li>Patient Registration</li>
+                                                        <li>Appointment Scheduling</li>
+                                                        <li>Wayfinding Assistance</li>
+                                                        <li>Payment for various Services</li>
+                                                        <li>Health Information Access</li>
+                                                        <li>Telemedicine Consultations</li>
+                                                        <li>Video Conferencing</li>
+                                                    </ul>
+                                                </div>
+                                            </article>
+                                            <article class="cCarousel-item">
+                                                <div class="infos">
+                                                    <h3>HOSPITALITY</h3>
+                                                    <ul>
+                                                        <li>Self Check-in and Check-out</li>
+                                                        <li>Food Voucher Issuance</li>
+                                                        <li>Access Card Issuance</li>
+                                                        <li>Room Reservation</li>
+                                                        <li>Room Upgrades</li>
+                                                        <li>Room Add-ons</li>
+                                                        <li>Payment Processing</li>
+                                                        <li>Feedback and Surveys</li>
+                                                        <li>Emergency Assistance</li>
+                                                    </ul>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section
+                                    class="h1-section-pro s_title pt40 pb40 o_colored_level oe_img_bg o_bg_img_center"
+                                    data-vcss="001" data-snippet="s_title" data-name="Title"
+                                    style="background-color: rgb(46, 68, 141) !important; background-image: url(&quot;/kg_website/static/src/img/contactus/mainContactus.png&quot;);"
+                                    data-original-id="729"
+                                    data-original-src="/kg_website/static/src/img/contactus/mainContactus.png"
+                                    data-mimetype="image/png" data-resize-width="1167" data-gl-filter="xpro">
+                                <div class="container s_allow_columns">
+                                    <h1 style="text-align: center;">
+                                        <font style="font-size: 62px;" class="text-o-color-4">
+                                            <strong>Discover your digital future now!</strong>
+                                        </font>
+                                    </h1>
+                                    <br/>
+                                    <a href="/contactus">Contact Us</a>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+        <record id="kg_self_service_kiosk_page" model="website.page">
+            <field name="is_published">True</field>
+            <field name="url">/self-service-kiosk</field>
+            <field name="view_id" ref="kg_self_service_kiosk"/>
+            <field name="track">True</field>
+        </record>
+    </data>
+</odoo>

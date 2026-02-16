@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="kg_loyalty" model="ir.ui.view">
+            <field name="name">Klystron - Loyalty</field>
+            <field name="type">qweb</field>
+            <field name="key">website.kg_loyalty</field>
+            <field name="arch" type="xml">
+                <t name="Loyalty" t-name="website.kg_loyalty">
+                    <t t-call="website.layout">
+                        <div id="wrap" class="oe_structure oe_empty">
+                            <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;0,700;0,800;0,900;1,600;1,700;1,800&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"/>
+                            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"/>
+                            <script src="https://cdn.jsdelivr.net/npm/jquery@3.4.0/dist/jquery.min.js"/>
+                            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"/>
+                            <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&amp;display=swap"
+                                  rel="stylesheet"/>
+                            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+                            <section
+                                    class="kgLoyaltySection1 s_cover parallax s_parallax_is_fixed bg-black-50 pb96 o_colored_level pt192"
+                                    data-scroll-background-ratio="1" data-snippet="s_cover" data-name="Cover"
+                                    style="background-image: none;">
+                                <span class="s_parallax_bg oe_img_bg"
+                                      style="background-image: url('/kg_website/static/src/img/loyalty/mainBG.jpg'); background-position: 50% 0;"/>
+                                <div class="o_we_bg_filter bg-black-50"/>
+                                <div class="s_allow_columns container" style="width:1000px;">
+                                    <h1 style="text-align: center;">
+                                        <font style="font-size: 27px; font-weight: bold;">Get a step ahead in building
+                                            Lasting Relationships with Klystron Loyalty Solutions - iReward
+                                        </font>
+                                        <br/>
+                                    </h1>
+                                    <p class="lead" style="text-align: center;font-size: 24px;">In today's competitive
+                                        market, customer loyalty is the golden key to success. Klystron empowers
+                                        businesses with innovative loyalty management systems, transforming simple
+                                        transactions into powerful connections.
+                                    </p>
+                                    <p style="text-align: center;" data-original-title="" title=""
+                                       aria-describedby="tooltip249589">
+                                        <a class="btn btn-primary mb-2" href="/contactus" data-original-title=""
+                                           title="" aria-describedby="popover931590">Learn More&amp;nbsp;
+                                        </a>
+                                        <br/>
+                                    </p>
+                                </div>
+                            </section>
+                            <section class="pt32 pb32 text-center">
+                                <div style="padding: 10px 200px;">
+                                    <h2 style="font-weight: 700;">WHAT IS IREWARDS?</h2>
+                                    <br/>
+                                    <p style="font-size: 24px;">iRewards is Klystron’s indigenous Loyalty Management
+                                        System. This Program is
+                                        versatile in understanding customer preferences and spending habits through
+                                        constant
+                                        monitoring to reinforce repetitive customer behaviour by rewarding Loyalty
+                                        Points
+                                        for each transaction.
+                                    </p>
+                                </div>
+                                <br/>
+                                <br/>
+                                <h2 style="font-weight: 700;">iRewards has a simple Lifecycle</h2>
+                                <br/>
+                                <img style="width:500px;" src="/kg_website/static/src/img/loyalty/lifecycle.png"/>
+                                <br/>
+                                <ul style="font-size: 24px;text-align:left;padding-left: 90px;">
+                                    <li>Customer pays for a transaction at Merchant-A and gets registered for the
+                                        iRewards.
+                                    </li>
+                                    <li>Loyalty Point is calculated based on certain rules and it is added to his
+                                        iRewards card.
+                                    </li>
+                                    <li>Based on the points gained, he becomes eligible for the iReward.</li>
+                                    <li>The Loyalty Points earned from transacting at Merchant A may be Redeemed even at
+                                        Merchant-B.
+                                    </li>
+                                    <li>If the customer chooses to redeem his iReward points from Merchant B, the
+                                        payment in lieu of the loyalty points redeemed by the customer, can be paid to
+                                        Merchant-B from the Loyalty Program.
+                                    </li>
+                                    <li>The customer has the option to earn or to redeem the loyalty points.</li>
+                                </ul>
+                            </section>
+                            <section class="s_three_columns kgIRewards text-center pt32 pb32"
+                                     data-vcss="001"
+                                     data-snippet="s_three_columns" data-name="Columns" style="background-image: none;">
+                                <div class="container">
+                                    <h3 style="font-weight:700;">iReward Features</h3>
+                                    <br/>
+                                    <h4>Our Loyalty Program revolves around the philosophy Spend – Earn - Burn</h4>
+                                    <div class="row d-flex align-items-stretch">
+                                        <div class="s_col_no_bgcolor pt16 col-lg-3 pb32">
+                                            <div class="card bg-white hover-black" style="padding:unset;">
+                                                <img class="card-img-top"
+                                                     src="/kg_website/static/src/img/loyalty/men.jpg" alt=""
+                                                     loading="lazy" data-original-id="251"
+                                                     data-original-src="/kg_website/static/src/img/loyalty/men.jpg"
+                                                     data-mimetype="image/jpeg"/>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 col-lg-3 pb32">
+                                            <div class="card hover-black">
+                                                <h3>Spend</h3>
+                                                <br/>
+                                                <ul>
+                                                    <li>Cash</li>
+                                                    <li>Card</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 col-lg-3 pb32">
+                                            <div class="card hover-black">
+                                                <h3>Earn</h3>
+                                                <br/>
+                                                <ul>
+                                                    <li>Transaction</li>
+                                                    <li>Bonus Point</li>
+                                                    <li>Rules</li>
+                                                    <li>Exceptions</li>
+                                                    <li>Expiry</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="s_col_no_bgcolor pt16 col-lg-3 pb32">
+                                            <div class="card hover-black">
+                                                <h3>Burn</h3>
+                                                <br/>
+                                                <ul>
+                                                    <li>Flights</li>
+                                                    <li>Hotels</li>
+                                                    <li>Car Rentals</li>
+                                                    <li>E-Vouchers</li>
+                                                    <li>Online Shop</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="pt32 pb32 kg-loyalty-img-section">
+                                <div class="text-center">
+                                    <br/>
+                                    <h2>Potential Customers for iRewards Program include</h2>
+                                    <br/>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="col-9">
+                                            <div class="row col-12">
+                                                <div class="col-4">
+                                                    <div class="box-card">
+                                                        <h3>Banks</h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="box-card">
+                                                        <h3>Telco’s</h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="box-card">
+                                                        <h3>Retail</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row col-12">
+                                                <div class="col-4">
+                                                    <div class="box-card">
+                                                        <h3>Hospitals</h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="box-card">
+                                                        <h3>Airlines</h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="box-card">
+                                                        <h3>Insurance</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row col-12">
+                                                <div class="col-4">
+                                                    <div class="box-card">
+                                                        <h3>Hotels</h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="box-card">
+                                                        <h3>Malls</h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="box-card">
+                                                        <h3>Exchange Houses</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-3">
+                                            <img src="/kg_website/static/src/img/loyalty/men_women.jpg" loading="lazy"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section
+                                    class="s_call_to_action o_cc o_cc3 pt48 pb24 o_colored_level oe_img_bg o_bg_img_center"
+                                    data-snippet="s_call_to_action" data-name="Call to Action"
+                                    style="background-image: url(&quot;/kg_website/static/src/img/contactus/mainContactus.png&quot;);"
+                                    data-original-id="729" data-original-src="/kg_website/static/src/img/contactus/mainContactus.png"
+                                    data-mimetype="image/png" data-resize-width="1167" data-gl-filter="custom"
+                                    data-filter-options="{&quot;brightness&quot;:&quot;-40&quot;}">
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="pb16 o_colored_level col-lg-9">
+                                            <h3 style="text-align: center;">
+                                                <strong>Ready to join the i-reward trend ?</strong>
+                                            </h3>
+                                        </div>
+                                        <div class="pt8 o_colored_level col-lg-3">
+                                            <p style="text-align: center;" data-original-title="" title=""
+                                               aria-describedby="tooltip585242">
+                                                <a class="btn btn-primary btn-lg mb-2 o_default_snippet_text"
+                                                   href="/contactus">Contact Us
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+        <record id="kg_loyalty_page" model="website.page">
+            <field name="is_published">True</field>
+            <field name="url">/loyalty-management</field>
+            <field name="view_id" ref="kg_loyalty"/>
+            <field name="track">True</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,57 @@
+<odoo>
+
+    <record id="view_rebate_tree_po" model="ir.ui.view">
+        <field name="name">supplier.rebate.tree</field>
+        <field name="model">supplier.rebate</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" duplicate="false">
+<!--                <field name="partner_id"/>-->
+                <field name="name" />
+                <field name="q1"  string="Q1" optional="show"/>
+                <field name="q2"  string="Q2" optional="show"/>
+                <field name="q3"  string="Q3" optional="show"/>
+                <field name="q4"  string="Q4" optional="show"/>
+                <field name="total"  optional="show"/>
+                <field name="rebate_100" optional="show"/>
+                <field name="rebate_120"  string="REBATE % 2" optional="show"/>
+                <field name="rebate_130"  string="REBATE % 3" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_rebate_pivot" model="ir.ui.view">
+        <field name="name">supplier.rebate.tree</field>
+        <field name="model">supplier.rebate</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="partner_id" type="row"/>
+                <field name="target"  type="measure"/>
+                <field name="till_date_billing"  type="measure"/>
+                <field name="balance"  type="measure"/>
+                <field name="open_orders"  type="measure"/>
+                <field name="rebate_per"  type="measure"/>
+                <field name="rebate_amount"  type="measure"/>
+                <field name="achievement"  type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+
+<!--    <record id="action_rebate_action" model="ir.actions.server">-->
+<!--        <field name="name">Supplier Performance Report</field>-->
+<!--        <field name="model_id" ref="sales_reports.model_supplier_rebate"/>-->
+<!--        <field name="state">code</field>-->
+<!--&lt;!&ndash;        <field name="view_mode">tree,pivot</field>&ndash;&gt;-->
+<!--        <field name="code">-->
+<!--                action = model.load_supplier_tree()-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+
+<!--    <menuitem id="rebate_target_menu"-->
+<!--              name="Supplier Performance Report" parent="purchase.purchase_report_main"-->
+<!--              sequence="5" action="action_rebate_action"/>-->
+
+
+</odoo>

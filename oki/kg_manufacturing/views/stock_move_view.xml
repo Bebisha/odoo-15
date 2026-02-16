@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record model="ir.actions.act_window" id="action_mrp_production_moves">
+            <field name="name">Inventory Moves</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.move.line</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">['|', ('move_id.raw_material_production_id', '=', active_id), ('move_id.production_id', '=', active_id)]</field>
+        </record>
+
+       <record id="view_stock_production_lot_n" model="ir.ui.view">
+          <field name="name">stock.production.lot.inherit</field>
+          <field name="model">stock.production.lot</field>
+          <field name="type">form</field>
+          <field name="inherit_id" ref="stock.view_production_lot_form"/>
+          <field name="arch" type="xml">
+              <xpath expr="//field[@name='company_id']" position="after">
+                  <field name="kitting_id" attrs="{'invisible':[('kitting_id','=',False)]}" readonly="1" force_save="1"/>
+                  <field name="unkitting_id"  readonly="1"  attrs="{'invisible':[('unkitting_id','=',False)]}" force_save="1"/>
+              </xpath>
+          </field>
+       </record>
+
+</odoo>

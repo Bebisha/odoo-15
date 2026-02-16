@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- wizard view -->
+        <record id="batch_screening_wizard_view" model="ir.ui.view">
+            <field name="name">Batch Screening</field>
+            <field name="model">batch.screening</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <group name="main_info">
+                            <field name="date_start" required="1"/>
+                        </group>
+                        <group name="date_to">
+                            <field name="date_end" required="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_view_tree" string="View" type="object"
+                                class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View  -->
+        <record id="batch_screening_tree_view_id" model="ir.ui.view">
+            <field name="name">batch.screening.Report.Tree</field>
+            <field name="model">batch.screening</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false" duplicate="false" expand="1">
+                    <field name="partner_id" optional="show"/>
+                    <field name="street" optional="show"/>
+                    <field name="street2" optional="show"/>
+                    <field name="city" optional="show"/>
+                    <field name="state_id" optional="show"/>
+                    <field name="country_id" optional="show"/>
+                    <field name="country_code" optional="show"/>
+                    <field name="email" optional="show"/>
+                    <field name="phone" optional="show"/>
+                    <field name="bank_details" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Tree View  -->
+        <record id="batch_screening_wizard_tree_view_id" model="ir.ui.view">
+            <field name="name">batch.screening.SummaryReport.Tree</field>
+            <field name="model">batch.screening</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false" duplicate="false" expand="1">
+                    <field name="partner_id" optional="show"/>
+                    <field name="street" optional="show"/>
+                    <field name="street2" optional="show"/>
+                    <field name="city" optional="show"/>
+                    <field name="state_id" optional="show"/>
+                    <field name="country_id" optional="show"/>
+                    <field name="country_code" optional="show"/>
+                    <field name="email" optional="show"/>
+                    <field name="phone" optional="show"/>
+                    <field name="bank_details" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--          filter and group by -->
+        <record id="batch_search_view_id" model="ir.ui.view">
+            <field name="name">batch.screening.search</field>
+            <field name="model">batch.screening</field>
+            <field name="arch" type="xml">
+                <search string="Batch Screening Report Search">
+                    <field name="partner_id"/>
+<!--                    <field name="contact_person"/>-->
+                    <field name="email"/>
+                    <field name="phone"/>
+                    <field name="street" optional="show"/>
+                    <field name="street2" optional="show"/>
+                    <field name="city" optional="show"/>
+                    <field name="state_id" optional="show"/>
+                    <field name="country_id" optional="show"/>
+                    <field name="country_code" optional="show"/>
+                    <field name="bank_details"/>
+                    <group expand="1" string="Group By...">
+                        <filter string="Customer" name="partner_id" domain="[]" context="{'group_by': 'partner_id'}"/>
+                        <filter  name="city" domain="[]" context="{'group_by': 'city'}"/>
+                        <filter  name="country" domain="[]" context="{'group_by': 'country_id'}"/>
+                        <filter name="state" domain="[]" context="{'group_by': 'state_id'}"/>
+                        <filter  name="country_code" domain="[]" context="{'group_by': 'country_code'}"/>
+<!--                        <filter string="contact person" name="contact_person" domain="[]"-->
+<!--                                context="{'group_by': 'contact_person'}"/>-->
+                        <filter string="Bank Details" name="bank_details" domain="[]"
+                                context="{'group_by': 'bank_details'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="batch_report_action" model="ir.actions.act_window">
+            <field name="name">Batch Screening</field>
+            <field name="res_model">batch.screening</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+
+        <menuitem id="menu_batch_screening_report"
+                  name="Batch Screening"
+                  action="batch_report_action"
+                  parent="account_reports.account_reports_partners_reports_menu"
+                  sequence="9"/>
+    </data>
+</odoo>

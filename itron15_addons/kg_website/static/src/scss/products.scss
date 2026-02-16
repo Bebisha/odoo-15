@@ -1,0 +1,24 @@
+.pro-hide-div1{display:none;}
+.pro-hide-div2{display:none;}
+.h1-section-pro a{
+    background-color: white;
+    color: black !important;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-weight:600;
+    text-decoration:none;
+    display:inline-block;
+}
+.KgProductBanner{font-family: "Red Hat Display", sans-serif !important;}
+.KgProductBanner h1{font-family: "Red Hat Display", sans-serif !important;}
+.h1-section-pro .container{text-align:center;}
+.h1-section-pro a:hover{
+    width:130px;
+}
+.hover-div-pro1 img{height:350px;}
+.hover-div-pro2 img{height:350px;}
+.kg-img-cards-section img:hover{filter:brightness(0.5);}
+.KgProductBanner .lead{width:70%; margin:auto;}
+.KgProductBanner .btn-primary{background-color:#2E448D !important;border-color:#2E448D !important;color:white !important;width: 150px !important;height:50px !important;line-height:35px !important;}
+.KgProductBanner .btn-primary:focus{box-shadow:0 0 0 0.2rem rgba(51, 77, 115, 0.5) !important;}
+.KgProductBanner .btn-primary:hover{background-color:white !important;color:#2E448D !important;}

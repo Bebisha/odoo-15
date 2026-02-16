@@ -1,0 +1,277 @@
+<t name="Contact Us" t-name="website.contactus">
+    <t t-call="website.layout">
+        <t t-set="logged_partner" t-value="request.env['website.visitor']._get_visitor_from_request().partner_id"/>
+        <t t-set="contactus_form_values"
+           t-value="{'email_to': res_company.email,'name': request.params.get('name', ''),                 'phone': request.params.get('phone', ''),                 'email_from': request.params.get('email_from', ''),                 'company': request.params.get('company', ''),                 'subject': request.params.get('subject', ''),             }"/>
+        <span class="hidden" data-for="contactus_form" t-att-data-values="contactus_form_values"/>
+        <div id="wrap" class="oe_structure oe_empty KgContactUsPage">
+            <section class="s_cover parallax s_parallax_is_fixed bg-black-50 o_colored_level pt256 pb208"
+                     data-scroll-background-ratio="1" data-snippet="s_cover" data-name="Cover"
+                     style="background-image: none;">
+                <span class="s_parallax_bg oe_img_bg"
+                      style="background-image: url('/kg_website/static/src/img/contactus/main.jpg'); background-position: 50% 0;"/>
+                <div class="o_we_bg_filter bg-black-50"/>
+                <div class="s_allow_columns container">
+                    <h1 style="text-align: center;">
+                        <font style="font-size: 62px; font-weight: bold;">Ready to step-up your business journey ?
+                        </font>
+                    </h1>
+                    <p style="text-align: center;">
+                        <br/>
+                    </p>
+                    <p style="text-align: center;">
+                        <br/>
+                    </p>
+                    <p style="text-align: center;">
+                        <a class="mb-2 btn ContactUsBtn" data-original-title="" title=""
+                           aria-describedby="popover146334"
+                           href="/contactus">Transform your business Now!
+                        </a>
+                        <br/>
+                    </p>
+                </div>
+            </section>
+            <section class="s_website_form pt32 pb32" data-vcss="001" data-snippet="s_website_form"
+                     data-name="Form">
+                <div class="container">
+                    <div class="contact-box p-40">
+                        <span style="font-size: 34px;">Get In Touch
+                        </span>
+                        <br/>
+                        <form action="/website/form/" method="post" data-model_name="crm.lead"
+                              data-success_page="/contactus-thank-you"
+                              class="s_website_form kg-contactus-form contact-form form-horizontal col-md-12"
+                              enctype="multipart/form-data" data-editable-form="false" data-name="Form">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="form-group m-t-20 row form-field o_website_form_required_custom">
+                                        <input placeholder="Name"
+                                               style="box-shadow: inset 0 0.02rem 2px #ced4da;"
+                                               name="contact_name" required="True" type="text"
+                                               class="o_website_form_input form-control" value=""/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="form-group m-t-20 row form-field o_website_form_required_custom">
+                                        <input name="email_from" placeholder="Email" required="True"
+                                               value=""
+                                               type="email" class="o_website_form_input form-control"
+                                               style="box-shadow: inset 0 0.02rem 2px #ced4da;"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="form-group  row m-t-20 form-field o_website_form_required_custom">
+                                            <input type="text" class="o_website_form_input form-control"
+                                                   placeholder="Phone" name="phone"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="form-group row form-field m-t-20 o_website_form_required_custom">
+                                            <input type="text" class="o_website_form_input form-control"
+                                                   placeholder="Subject" name="name" required="True"/>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="form-group m-t-20">
+                                        <div class="row">
+                                            <textarea name="description" placeholder="Message"
+                                                      style="box-shadow: inset 0 0.02rem 2px #ced4da;"
+                                                      class="o_website_form_input form-control"
+                                                      value=""/>
+                                        </div>
+                                        <div class="reserve-submit mt-40">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12" style="text-align:center;">
+                                        <button class="o_website_form_send btn btn-md m-t-20"
+                                                type="submit">
+                                            Submit
+                                            <i class="fa fa-1x fa-fw fa-long-arrow-right ml-1"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <section class="s_title o_colored_level pt32 pb32" data-vcss="001" data-snippet="s_title" data-name="Title"
+                     style="background-image: none;">
+                <div class="container s_allow_columns">
+                    <h1 style="text-align: center;">
+                        <span style="font-size: 48px;">
+                            <strong>OUR BRANCHES</strong>
+                        </span>
+                        <br/>
+                        <hr id="ourBranchHR"/>
+                    </h1>
+                </div>
+            </section>
+            <section class="kgAboutusBranches container s_title o_colored_level pt8 pb16" data-vcss="001"
+                     data-snippet="s_title" data-name="Title"
+                     style="background-image: none;">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                        <div class="branchMain row">
+                            <div class="round-sm">
+                                <img src="/kg_website/static/src/img/contactus/BAHRAIN.jpg"/>
+                            </div>
+                            <span class="col">
+                                Klystron Global WLL
+                                <br/>
+                                Blk 321, Road 2124, Bldg. 1913,
+                                <br/>
+                                2nd floor, Al Ansari Group Building
+                                <br/>
+                                Exhibitions Avenue, Manama, Bahrain
+                                <br/>
+                                Email: sales@klystronglobal.com
+                                <br/>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-12"></div>
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                        <div class="branchMain row">
+                            <div class="round-sm">
+                                <img src="/kg_website/static/src/img/contactus/OMAN.jpg"/>
+                            </div>
+                            <span class="col">
+                                Klystron Global LLC
+                                <br/>
+                                Office #507
+                                <br/>
+                                The Office, Al Ghoubra
+                                <br/>
+                                Sultanate of Oman
+                                <br/>
+                                Mob: +968 954 21 521
+                                <br/>
+                                Email: sales.om@klystronglobal.com
+                                <br/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-12"></div>
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+                        <div class="branchMain row">
+                            <div class="round-bg">
+                                <img src="/kg_website/static/src/img/contactus/UAE.jpg"/>
+                            </div>
+                            <span class="col">
+                                Klystron Global
+                                <br/>
+                                1004, Mazaya Business Avenue,
+                                <br/>
+                                Jumeirah Lakes Towers, Dubai,
+                                <br/>
+                                United Arab Emirates
+                                <br/>
+                                Tele: +971 4 577 6263
+                                <br/>
+                                Mob: +971 52 597 0231
+                                <br/>
+                                Email: sales.ae@klystronglobal.com
+                                <br/>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-12 col-12"></div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+                        <div class="branchMain row">
+                            <div class="round-sm">
+                                <img src="/kg_website/static/src/img/contactus/INDIA.jpg"/>
+                            </div>
+                            <span class="col">
+                                Klystron Technologies Private Limited
+                                <br/>
+                                2210, Yamuna Building Technopark Phase 3, Thiruvananthapuram
+                                <br/>
+                                Kerala, India - 695 581
+                                <br/>
+                                Tele: +91 471 2720042
+                                <br/>
+                                Mob: +91 96458 50883
+                                <br/>
+                                Email: sales@klystronglobal.com
+                                <br/>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-12 col-12"></div>
+                    <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                        <div class="branchMain row">
+                            <div class="round-sm">
+                                <img src="/kg_website/static/src/img/contactus/US.jpg"/>
+                            </div>
+                            <span class="col">
+                                Klystron Inc.
+                                <br/>
+                                3020 Bernal Ave,
+                                <br/>
+                                Ste 110-404,
+                                <br/>
+                                Pleasanton,CA 94566
+                                <br/>
+                                Email: sales.us@klystronglobal.com
+                                <br/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="s_title pt40 pb40 o_colored_level pt32 pb32" data-vcss="001" data-snippet="s_title"
+                     data-name="Title"
+                     style="background-image: none;">
+                <div class="container s_allow_columns">
+                    <h1 style="text-align: center;">
+                        <font class="kg-contactus-sales-mail">
+                            <i class="fa fa-envelope"/> &amp;nbsp;&amp;nbsp;sales@klystronglobal.com
+                        </font>
+                        <br/>
+                    </h1>
+                </div>
+            </section>
+            <section class="s_title KGSocialLinksContactus pt40 pb40 o_colored_level" data-vcss="001"
+                     data-snippet="s_title" data-name="Title"
+                     style="background-image: none;">
+                <div class="container s_allow_columns">
+                    <h2 style="text-align: center;">
+                        <font style="font-size: 52px;font-weight: 600;color:white;">SOCIAL LINKS
+                        </font>
+                        <br/>
+                    </h2>
+                    <ul class="ULSocial">
+                        <li>
+                            <a href="https://www.facebook.com/klystronglobal/" target="blank">
+                                <i class="fa fa-facebook"/>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/klystronglobal/" target="blank">
+                                <i class="fa fa-instagram"/>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com/Klystronglobal" target="blank">
+                                <i class="fa fa-twitter"/>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7189197712318189568/"
+                               target="blank">
+                                <i class="fa fa-linkedin"/>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </t>
+</t>

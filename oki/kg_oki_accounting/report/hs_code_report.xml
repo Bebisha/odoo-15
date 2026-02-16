@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_hs_data" model="ir.actions.report">
+            <field name="name">HS CODE </field>
+            <field name="model">hs.data</field>
+            <field name="report_type">qweb-html</field>
+            <field name="print_report_name">'HS CODE'</field>
+            <field name="report_name">kg_oki_accounting.report_hs</field>
+            <field name="report_file">kg_oki_accounting.report_hs</field>
+            <field name="binding_model_id" ref="kg_oki_accounting.model_hs_data"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="kg_oki_sale.paperformat_oki"/>
+        </record>
+    </data>
+</odoo>

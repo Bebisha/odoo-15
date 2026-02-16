@@ -1,0 +1,19 @@
+<template id="kg_website.header_call_to_action" inherit_id="website.placeholder_header_call_to_action"
+          name="Header Call to Action" active="True">
+    <xpath expr="." position="inside">
+        <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&amp;display=swap"
+                              rel="stylesheet"/>
+        <div t-attf-class="oe_structure oe_structure_solo #{_div_classes}">
+            <section class="s_text_block navbar-section-cta" data-snippet="s_text_block" data-name="Text">
+                <div class="container">
+                    <a href="/contactus" class="btn btn_cta">Get in Touch
+                        <svg xmlns="http://www.w3.org/2000/svg" style="margin-left:10px;" width="12" height="12" viewbox="0 0 12 12">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                  d="M10.1865 1.06237L0 11.2484L0.751627 12L10.9376 1.81347V8.85645H12V0H3.14355V1.06237H10.1865Z"/>
+                        </svg>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </xpath>
+</template>

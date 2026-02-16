@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kg_oki_inventory_kg_oki_inventory,kg_oki_inventory.kg_oki_inventory,model_kg_oki_inventory_kg_oki_inventory,base.group_user,1,1,1,1
